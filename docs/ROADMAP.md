@@ -23,3 +23,17 @@ Metrics of the final run: output code tokens (first attempt), hidden/total gener
 where the API reports them, input tokens, wall-clock generation time, tokens per second,
 first-try and final success on hidden tests (dev/test halves and held-out suites), attempts,
 retry tokens, run time of the programs, compile time.
+
+## Later goals (moved from the README)
+
+Goals 1-12 (language, tokens, errors, speed, benchmarks) are the v1 content. Next:
+
+13. Server runtime (an HTTP server from a few tokens)
+14. Web backend
+15. Web frontend
+16. GUI applications
+17. Networking and concurrency
+18. Foreign libraries (FFI)
+19. Application benchmark: the same measurement method (hidden tests, tokens, errors before run, speed) applied to apps instead of console tasks
+
+Design notes for the web layer: [WEB_LAYER.md](WEB_LAYER.md) (a proposal; nothing is implemented).
