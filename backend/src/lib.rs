@@ -2618,7 +2618,14 @@ fn isa(pic: bool) -> Result<OwnedTargetIsa, String> {
 }
 
 /// Compile all eligible functions to native code in memory.
+/// The in-process loader handles x86-64 relocations and Windows/Linux memory mapping only;
+/// elsewhere (macOS, Apple Silicon, other arches) `--jit` falls back to the interpreter.
+pub const JIT_SUPPORTED: bool = cfg!(all(target_arch = "x86_64", any(target_os = "windows", target_os = "linux")));
+
 pub fn jit(m: &ir::Module) -> Result<Jit, String> {
+    if !JIT_SUPPORTED {
+        return Err(format!("JIT is not supported on {}-{} yet; running in the interpreter", std::env::consts::OS, std::env::consts::ARCH));
+    }
     let tp0 = std::time::Instant::now();
     let lowered = hof::lower(m);
     let m = lowered.as_ref().unwrap_or(m);

@@ -592,7 +592,7 @@ fn cmd_doctor() {
             println!("backend llvm (deem build --llvm): unavailable; install Rust for maximum speed: https://rustup.rs");
         }
     }
-    println!("backend cranelift (deem build, deem run --jit): available");
+    println!("backend cranelift (deem build, deem run --jit): {}", if deem_backend::JIT_SUPPORTED { "available" } else { "not on this platform yet (programs run in the interpreter)" });
     println!("build default: {}", if find_rustc().is_some() { "llvm, then cranelift" } else { "cranelift runner (no Rust toolchain needed)" });
 }
 
