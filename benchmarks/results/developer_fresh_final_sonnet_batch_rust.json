@@ -1,0 +1,276 @@
+{
+ "suite": "fresh",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "final_sonnet",
+ "pack": "spec/prompt_concepts.txt",
+ "summary": {
+  "solved": "20/20",
+  "solved_dev": "10/10",
+  "solved_test": "10/10",
+  "first_try": 20,
+  "completion_tokens_est": 5064,
+  "prompt_tokens_est": 2618
+ },
+ "results": [
+  {
+   "task": "rle_codec",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let s = s.trim();\n    let (cmd, rest) = match s.split_once(' ') {\n        Some((a, b)) => (a, b.trim()),\n        None => (s, \"\"),\n    };\n    let chars: Vec<char> = rest.chars().collect();\n    let mut out = String::new();\n    if cmd == \"enc\" {\n        let mut i = 0;\n        while i < chars.len() {\n            let mut j = i;\n            while j < chars.len() && chars[j] == chars[i] {\n                j += 1;\n            }\n            out.push(chars[i]);\n            out.push_str(&(j - i).to_string());\n            i = j;\n        }\n    } else {\n        let mut i = 0;\n        while i < chars.len() {\n            let c = chars[i];\n            i += 1;\n            let mut n = 0usize;\n            while i < chars.len() && chars[i].is_ascii_digit() {\n                n = n * 10 + chars[i].to_digit(10).unwrap() as usize;\n                i += 1;\n            }\n            for _ in 0..n {\n                out.push(c);\n            }\n        }\n    }\n    println!(\"{}\", out);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 290,
+   "prompt_tokens": 149
+  },
+  {
+   "task": "edit_distance",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let mut it = s.split_whitespace();\n    let a: Vec<char> = it.next().unwrap_or(\"\").chars().collect();\n    let b: Vec<char> = it.next().unwrap_or(\"\").chars().collect();\n    let mut prev: Vec<usize> = (0..=b.len()).collect();\n    for i in 1..=a.len() {\n        let mut cur = vec![0; b.len() + 1];\n        cur[0] = i;\n        for j in 1..=b.len() {\n            let cost = if a[i - 1] == b[j - 1] { 0 } else { 1 };\n            cur[j] = (prev[j] + 1).min(cur[j - 1] + 1).min(prev[j - 1] + cost);\n        }\n        prev = cur;\n    }\n    println!(\"{}\", prev[b.len()]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 220,
+   "prompt_tokens": 111
+  },
+  {
+   "task": "lis_len",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let v: Vec<i64> = s.split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let mut dp = vec![1usize; v.len()];\n    let mut best = 0;\n    for i in 0..v.len() {\n        for j in 0..i {\n            if v[j] < v[i] && dp[j] + 1 > dp[i] {\n                dp[i] = dp[j] + 1;\n            }\n        }\n        if dp[i] > best {\n            best = dp[i];\n        }\n    }\n    println!(\"{}\", best);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 156,
+   "prompt_tokens": 107
+  },
+  {
+   "task": "coin_ways",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let (a, c) = s.split_once('|').unwrap();\n    let amount: usize = a.trim().parse().unwrap();\n    let coins: Vec<usize> = c.split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let mut dp = vec![0u128; amount + 1];\n    dp[0] = 1;\n    for &c in &coins {\n        if c == 0 {\n            continue;\n        }\n        for i in c..=amount {\n            dp[i] += dp[i - c];\n        }\n    }\n    println!(\"{}\", dp[amount]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 158,
+   "prompt_tokens": 123
+  },
+  {
+   "task": "task_order",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::collections::*;\nuse std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let mut adj: BTreeMap<String, Vec<String>> = BTreeMap::new();\n    let mut indeg: BTreeMap<String, usize> = BTreeMap::new();\n    for p in s.trim().split(',') {\n        let p = p.trim();\n        if p.is_empty() {\n            continue;\n        }\n        if let Some((a, b)) = p.split_once('>') {\n            let a = a.trim().to_string();\n            let b = b.trim().to_string();\n            indeg.entry(a.clone()).or_insert(0);\n            *indeg.entry(b.clone()).or_insert(0) += 1;\n            adj.entry(a).or_default().push(b);\n        }\n    }\n    let mut avail: BTreeSet<String> = BTreeSet::new();\n    for (k, v) in &indeg {\n        if *v == 0 {\n            avail.insert(k.clone());\n        }\n    }\n    let mut order: Vec<String> = Vec::new();\n    while let Some(x) = avail.iter().next().cloned() {\n        avail.remove(&x);\n        order.push(x.clone());\n        if let Some(list) = adj.get(&x) {\n            for y in list {\n                let d = indeg.get_mut(y).unwrap();\n                *d -= 1;\n                if *d == 0 {\n                    avail.insert(y.clone());\n                }\n            }\n        }\n    }\n    if order.len() < indeg.len() {\n        println!(\"cycle\");\n    } else {\n        println!(\"{}\", order.join(\" \"));\n    }\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 363,
+   "prompt_tokens": 155
+  },
+  {
+   "task": "friend_groups",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn find(p: &mut Vec<usize>, x: usize) -> usize {\n    let mut r = x;\n    while p[r] != r {\n        r = p[r];\n    }\n    let mut c = x;\n    while p[c] != r {\n        let n = p[c];\n        p[c] = r;\n        c = n;\n    }\n    r\n}\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let (a, b) = match s.split_once('|') {\n        Some((a, b)) => (a, b),\n        None => (s.as_str(), \"\"),\n    };\n    let n: usize = a.trim().parse().unwrap_or(0);\n    let mut p: Vec<usize> = (0..=n).collect();\n    for e in b.trim().split(',') {\n        let e = e.trim();\n        if e.is_empty() {\n            continue;\n        }\n        if let Some((u, v)) = e.split_once('-') {\n            let u: usize = u.trim().parse().unwrap();\n            let v: usize = v.trim().parse().unwrap();\n            let ru = find(&mut p, u);\n            let rv = find(&mut p, v);\n            if ru != rv {\n                p[ru] = rv;\n            }\n        }\n    }\n    let mut cnt = vec![0usize; n + 1];\n    for i in 1..=n {\n        let r = find(&mut p, i);\n        cnt[r] += 1;\n    }\n    let groups = cnt.iter().filter(|&&c| c > 0).count();\n    let mx = cnt.iter().cloned().max().unwrap_or(0);\n    println!(\"{} {}\", groups, mx);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 388,
+   "prompt_tokens": 142
+  },
+  {
+   "task": "spiral",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let m: Vec<Vec<String>> = s\n        .trim()\n        .split(';')\n        .map(|r| r.split_whitespace().map(|x| x.to_string()).collect())\n        .collect();\n    let rows = m.len() as i64;\n    let cols = m[0].len() as i64;\n    let (mut top, mut bot, mut left, mut right) = (0i64, rows - 1, 0i64, cols - 1);\n    let mut out: Vec<String> = Vec::new();\n    while top <= bot && left <= right {\n        for j in left..=right {\n            out.push(m[top as usize][j as usize].clone());\n        }\n        top += 1;\n        for i in top..=bot {\n            out.push(m[i as usize][right as usize].clone());\n        }\n        right -= 1;\n        if top <= bot {\n            let mut j = right;\n            while j >= left {\n                out.push(m[bot as usize][j as usize].clone());\n                j -= 1;\n            }\n            bot -= 1;\n        }\n        if left <= right {\n            let mut i = bot;\n            while i >= top {\n                out.push(m[i as usize][left as usize].clone());\n                i -= 1;\n            }\n            left += 1;\n        }\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 329,
+   "prompt_tokens": 139
+  },
+  {
+   "task": "rotate_matrix",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let (k, mt) = s.split_once('|').unwrap();\n    let k: usize = k.trim().parse::<usize>().unwrap() % 4;\n    let mut m: Vec<Vec<String>> = mt\n        .trim()\n        .split(';')\n        .map(|r| r.split_whitespace().map(|x| x.to_string()).collect())\n        .collect();\n    for _ in 0..k {\n        let r = m.len();\n        let c = m[0].len();\n        let mut n: Vec<Vec<String>> = vec![vec![String::new(); r]; c];\n        for i in 0..c {\n            for j in 0..r {\n                n[i][j] = m[r - 1 - j][i].clone();\n            }\n        }\n        m = n;\n    }\n    let rows: Vec<String> = m.iter().map(|r| r.join(\" \")).collect();\n    println!(\"{}\", rows.join(\";\"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 235,
+   "prompt_tokens": 127
+  },
+  {
+   "task": "rpn_eval",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let mut st: Vec<i64> = Vec::new();\n    for t in s.split_whitespace() {\n        match t {\n            \"+\" | \"-\" | \"*\" | \"/\" => {\n                let b = st.pop().unwrap();\n                let a = st.pop().unwrap();\n                let r = match t {\n                    \"+\" => a + b,\n                    \"-\" => a - b,\n                    \"*\" => a * b,\n                    _ => {\n                        let mut q = a / b;\n                        if a % b != 0 && ((a < 0) != (b < 0)) {\n                            q -= 1;\n                        }\n                        q\n                    }\n                };\n                st.push(r);\n            }\n            _ => st.push(t.parse().unwrap()),\n        }\n    }\n    println!(\"{}\", st.pop().unwrap_or(0));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 197,
+   "prompt_tokens": 107
+  },
+  {
+   "task": "day_of_week",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let p: Vec<i64> = s.trim().split('-').map(|x| x.parse().unwrap()).collect();\n    let (mut y, m, d) = (p[0], p[1], p[2]);\n    let t = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];\n    if m < 3 {\n        y -= 1;\n    }\n    let w = (y + y / 4 - y / 100 + y / 400 + t[(m - 1) as usize] + d) % 7;\n    let names = [\n        \"Sunday\",\n        \"Monday\",\n        \"Tuesday\",\n        \"Wednesday\",\n        \"Thursday\",\n        \"Friday\",\n        \"Saturday\",\n    ];\n    println!(\"{}\", names[w as usize]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 217,
+   "prompt_tokens": 109
+  },
+  {
+   "task": "islands",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let g: Vec<Vec<u8>> = s.trim().split(';').map(|r| r.trim().bytes().collect()).collect();\n    let h = g.len();\n    let mut seen: Vec<Vec<bool>> = g.iter().map(|r| vec![false; r.len()]).collect();\n    let mut count = 0;\n    let mut best = 0;\n    for i in 0..h {\n        for j in 0..g[i].len() {\n            if g[i][j] == b'1' && !seen[i][j] {\n                count += 1;\n                let mut area = 0;\n                let mut st = vec![(i, j)];\n                seen[i][j] = true;\n                while let Some((x, y)) = st.pop() {\n                    area += 1;\n                    let mut nb: Vec<(usize, usize)> = Vec::new();\n                    if x > 0 {\n                        nb.push((x - 1, y));\n                    }\n                    if x + 1 < h {\n                        nb.push((x + 1, y));\n                    }\n                    if y > 0 {\n                        nb.push((x, y - 1));\n                    }\n                    nb.push((x, y + 1));\n                    for (a, b) in nb {\n                        if b < g[a].len() && g[a][b] == b'1' && !seen[a][b] {\n                            seen[a][b] = true;\n                            st.push((a, b));\n                        }\n                    }\n                }\n                if area > best {\n                    best = area;\n                }\n            }\n        }\n    }\n    println!(\"{} {}\", count, best);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 384,
+   "prompt_tokens": 136
+  },
+  {
+   "task": "ranges",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let v: Vec<i64> = s\n        .trim()\n        .split(',')\n        .filter(|x| !x.trim().is_empty())\n        .map(|x| x.trim().parse().unwrap())\n        .collect();\n    let mut out: Vec<String> = Vec::new();\n    let mut i = 0;\n    while i < v.len() {\n        let mut j = i;\n        while j + 1 < v.len() && v[j + 1] == v[j] + 1 {\n            j += 1;\n        }\n        if j > i {\n            out.push(format!(\"{}-{}\", v[i], v[j]));\n        } else {\n            out.push(format!(\"{}\", v[i]));\n        }\n        i = j + 1;\n    }\n    println!(\"{}\", out.join(\",\"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 199,
+   "prompt_tokens": 151
+  },
+  {
+   "task": "tictactoe",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let g: Vec<Vec<char>> = s.trim().split(';').map(|r| r.chars().collect()).collect();\n    let lines = [\n        [(0, 0), (0, 1), (0, 2)],\n        [(1, 0), (1, 1), (1, 2)],\n        [(2, 0), (2, 1), (2, 2)],\n        [(0, 0), (1, 0), (2, 0)],\n        [(0, 1), (1, 1), (2, 1)],\n        [(0, 2), (1, 2), (2, 2)],\n        [(0, 0), (1, 1), (2, 2)],\n        [(0, 2), (1, 1), (2, 0)],\n    ];\n    for l in lines.iter() {\n        let c = g[l[0].0][l[0].1];\n        if c != '.' && g[l[1].0][l[1].1] == c && g[l[2].0][l[2].1] == c {\n            println!(\"{}\", c);\n            return;\n        }\n    }\n    let full = g.iter().all(|r| r.iter().all(|&c| c != '.'));\n    if full {\n        println!(\"draw\");\n    } else {\n        println!(\"none\");\n    }\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 334,
+   "prompt_tokens": 139
+  },
+  {
+   "task": "bowling",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let r: Vec<i64> = s.split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let g = |i: usize| -> i64 { if i < r.len() { r[i] } else { 0 } };\n    let mut total = 0;\n    let mut i = 0;\n    for _ in 0..10 {\n        if g(i) == 10 {\n            total += 10 + g(i + 1) + g(i + 2);\n            i += 1;\n        } else if g(i) + g(i + 1) == 10 {\n            total += 10 + g(i + 2);\n            i += 2;\n        } else {\n            total += g(i) + g(i + 1);\n            i += 2;\n        }\n    }\n    println!(\"{}\", total);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 212,
+   "prompt_tokens": 146
+  },
+  {
+   "task": "stock_profit",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let v: Vec<i64> = s.split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let mut best = 0;\n    let mut mn = i64::MAX;\n    for &p in &v {\n        if mn != i64::MAX && p - mn > best {\n            best = p - mn;\n        }\n        if p < mn {\n            mn = p;\n        }\n    }\n    println!(\"{}\", best);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 125,
+   "prompt_tokens": 114
+  },
+  {
+   "task": "meeting_rooms",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let mut starts: Vec<i64> = Vec::new();\n    let mut ends: Vec<i64> = Vec::new();\n    for p in s.trim().split(',') {\n        let p = p.trim();\n        if p.is_empty() {\n            continue;\n        }\n        let (a, b) = p.split_once('-').unwrap();\n        starts.push(a.trim().parse().unwrap());\n        ends.push(b.trim().parse().unwrap());\n    }\n    starts.sort();\n    ends.sort();\n    let mut rooms = 0;\n    let mut j = 0;\n    for &st in &starts {\n        if st >= ends[j] {\n            j += 1;\n        } else {\n            rooms += 1;\n        }\n    }\n    println!(\"{}\", rooms);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 190,
+   "prompt_tokens": 128
+  },
+  {
+   "task": "determinant",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn det(m: &Vec<Vec<i128>>) -> i128 {\n    let n = m.len();\n    if n == 0 {\n        return 1;\n    }\n    if n == 1 {\n        return m[0][0];\n    }\n    let mut total = 0;\n    for c in 0..n {\n        let mut sub: Vec<Vec<i128>> = Vec::new();\n        for i in 1..n {\n            let mut row = Vec::new();\n            for j in 0..n {\n                if j != c {\n                    row.push(m[i][j]);\n                }\n            }\n            sub.push(row);\n        }\n        let sign = if c % 2 == 0 { 1 } else { -1 };\n        total += sign * m[0][c] * det(&sub);\n    }\n    total\n}\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let m: Vec<Vec<i128>> = s\n        .trim()\n        .split(';')\n        .map(|r| r.split_whitespace().map(|x| x.parse().unwrap()).collect())\n        .collect();\n    println!(\"{}\", det(&m));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 263,
+   "prompt_tokens": 107
+  },
+  {
+   "task": "path_sum",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let g: Vec<Vec<i64>> = s\n        .trim()\n        .split(';')\n        .map(|r| r.split_whitespace().map(|x| x.parse().unwrap()).collect())\n        .collect();\n    let h = g.len();\n    let w = g[0].len();\n    let mut dp = vec![vec![0i64; w]; h];\n    for i in 0..h {\n        for j in 0..w {\n            let best = if i == 0 && j == 0 {\n                0\n            } else if i == 0 {\n                dp[i][j - 1]\n            } else if j == 0 {\n                dp[i - 1][j]\n            } else {\n                dp[i - 1][j].max(dp[i][j - 1])\n            };\n            dp[i][j] = best + g[i][j];\n        }\n    }\n    println!(\"{}\", dp[h - 1][w - 1]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 240,
+   "prompt_tokens": 132
+  },
+  {
+   "task": "change_coins",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let (a, c) = s.split_once('|').unwrap();\n    let amount: usize = a.trim().parse().unwrap();\n    let mut coins: Vec<usize> = c\n        .split_whitespace()\n        .map(|x| x.parse().unwrap())\n        .filter(|&x: &usize| x > 0)\n        .collect();\n    coins.sort();\n    coins.reverse();\n    let inf = usize::MAX;\n    let mut dp = vec![inf; amount + 1];\n    dp[0] = 0;\n    for i in 1..=amount {\n        for &c in &coins {\n            if c <= i && dp[i - c] != inf && dp[i - c] + 1 < dp[i] {\n                dp[i] = dp[i - c] + 1;\n            }\n        }\n    }\n    if dp[amount] == inf {\n        println!(\"impossible\");\n        return;\n    }\n    let mut out: Vec<String> = Vec::new();\n    let mut rem = amount;\n    while rem > 0 {\n        for &c in &coins {\n            if c <= rem && dp[rem - c] != inf && dp[rem - c] + 1 == dp[rem] {\n                out.push(c.to_string());\n                rem -= c;\n                break;\n            }\n        }\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 323,
+   "prompt_tokens": 162
+  },
+  {
+   "task": "caesar_crack",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io::*;\nfn main() {\n    let mut s = String::new();\n    stdin().read_line(&mut s).unwrap();\n    let s = s.trim_end_matches(|c| c == '\\n' || c == '\\r');\n    let mut cnt = [0usize; 26];\n    for b in s.bytes() {\n        if b.is_ascii_lowercase() {\n            cnt[(b - b'a') as usize] += 1;\n        }\n    }\n    let mut best = 0;\n    for i in 0..26 {\n        if cnt[i] > cnt[best] {\n            best = i;\n        }\n    }\n    let shift = (best + 26 - 4) % 26;\n    let out: String = s\n        .chars()\n        .map(|c| {\n            if c.is_ascii_lowercase() {\n                let x = (c as u8 - b'a') as usize;\n                (((x + 26 - shift) % 26) as u8 + b'a') as char\n            } else {\n                c\n            }\n        })\n        .collect();\n    println!(\"{}\", out);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 241,
+   "prompt_tokens": 134
+  }
+ ]
+}

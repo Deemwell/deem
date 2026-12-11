@@ -1,0 +1,7 @@
+n=120
+a=(0..<n)|:{i=_ (0..<n)|:float((i*_)%7+1)}
+b=(0..<n)|:{i=_ (0..<n)|:float((i+_)%5+1)}
+c=fill(n,fill(n,0.0))
+@i:0..<n{ai=a[i] row=fill(n,0.0) @k:0..<n{aik=ai[k] bk=b[k] @j:0..<n{row[j]+=aik*bk[j]}} c[i]=row}
+t=0.0 @i:0..<n{t+=c[i][i]}
+print(t, c[7][11])

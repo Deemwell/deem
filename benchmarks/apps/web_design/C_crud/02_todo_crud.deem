@@ -1,0 +1,1 @@
+crud("todos",["title":"str!","done":"bool"]) serve()

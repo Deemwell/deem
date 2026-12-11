@@ -1,0 +1,542 @@
+{
+ "suite": "40",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "sonnet_abF_c2",
+ "pack": "spec/prompt_step9.txt",
+ "summary": {
+  "solved": "40/40",
+  "solved_dev": "20/20",
+  "solved_test": "20/20",
+  "first_try": 39,
+  "completion_tokens_est": 840,
+  "prompt_tokens_est": 63375
+ },
+ "results": [
+  {
+   "task": "reverse_words",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "ws|rev\n"
+   ],
+   "errors": [],
+   "completion_tokens": 4,
+   "prompt_tokens": 1532
+  },
+  {
+   "task": "vowel_count",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "[[w,len(chars(lower(w))|?_ in \"aeiou\")] @w:ws]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 19,
+   "prompt_tokens": 1557
+  },
+  {
+   "task": "palindrome",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "ispal(lower(line))?\"yes\":\"no\"\n"
+   ],
+   "errors": [],
+   "completion_tokens": 10,
+   "prompt_tokens": 1524
+  },
+  {
+   "task": "caesar",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "k=int(ws[0]) caesar(join(ws[1:],\" \"),k)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 17,
+   "prompt_tokens": 1558
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 2,
+   "codes": [
+    "c=[:] @x:chars(lower(line)){isalpha(x)?c[x]+=1:0} sortby(sort(keys(c)),\\k.-c[k])[0]\n",
+    "c=[:] @x:chars(lower(line)){if(isalpha(x)){c[x]+=1}} sortby(sort(keys(c)),\\k.-c[k])[0]\n"
+   ],
+   "errors": [
+    "error E0314 at 1:29: the two branches of `?:` have different types: unit and ?8"
+   ],
+   "completion_tokens": 69,
+   "prompt_tokens": 3154
+  },
+  {
+   "task": "capitalize",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "[upper(w[:1])+w[1:] @w:ws]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 15,
+   "prompt_tokens": 1532
+  },
+  {
+   "task": "rle",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "join([str(c)+str(n) @[c,n]:rle(line)],\"\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 18,
+   "prompt_tokens": 1554
+  },
+  {
+   "task": "longest_word",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "maxby(ws,\\w.len(w))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 8,
+   "prompt_tokens": 1531
+  },
+  {
+   "task": "anagram",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a,b=ws akey(lower(a))==akey(lower(b))?\"yes\":\"no\"\n"
+   ],
+   "errors": [],
+   "completion_tokens": 19,
+   "prompt_tokens": 1534
+  },
+  {
+   "task": "unique_chars",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "join(unique(chars(line)),\"\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 7,
+   "prompt_tokens": 1527
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n=nums[0] @i:1..n{print(i%15==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":str(i))}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 42,
+   "prompt_tokens": 1576
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a,b=nums [gcd(a,b),lcm(a,b)]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 15,
+   "prompt_tokens": 1530
+  },
+  {
+   "task": "digit_sum",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "sum(digits(nums[0]))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 7,
+   "prompt_tokens": 1519
+  },
+  {
+   "task": "fib_n",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fib(nums[0])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 5,
+   "prompt_tokens": 1533
+  },
+  {
+   "task": "binary",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "base(nums[0],2)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 7,
+   "prompt_tokens": 1524
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n=nums[0] r=[i @i:2..n]|?sum(divisors(_))==2*_ r?r:\"none\"\n"
+   ],
+   "errors": [],
+   "completion_tokens": 31,
+   "prompt_tokens": 1541
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n=nums[0] s=0 while n>1{n=n%2==0?n/2:3*n+1 s+=1} s\n"
+   ],
+   "errors": [],
+   "completion_tokens": 34,
+   "prompt_tokens": 1540
+  },
+  {
+   "task": "is_prime",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "isprime(nums[0])?\"yes\":\"no\"\n"
+   ],
+   "errors": [],
+   "completion_tokens": 11,
+   "prompt_tokens": 1522
+  },
+  {
+   "task": "count_primes",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "p=primes(nums[0]) [len(p),p[-1]]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 16,
+   "prompt_tokens": 1534,
+   "run_seconds": 0.0458
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n=nums[0] f(x)={s=0 while x>1{x=x%2==0?x/2:3*x+1 s+=1} s} b=1 m=0 @i:1..n{c=f(i) if(c>m){m=c b=i}} [b,m]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 69,
+   "prompt_tokens": 1551,
+   "run_seconds": 0.1611
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n=nums[0] sum([i*i%7 @i:0..<n])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 19,
+   "prompt_tokens": 1530,
+   "run_seconds": 1.3644
+  },
+  {
+   "task": "two_sum",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "t,*a=nums r=[[i,j] @i:0..<len(a) @j:i+1..<len(a)]|?a[_[0]]+a[_[1]]==t r?r[0]:\"none\"\n"
+   ],
+   "errors": [],
+   "completion_tokens": 50,
+   "prompt_tokens": 1573
+  },
+  {
+   "task": "dedupe",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "unique(nums)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 3,
+   "prompt_tokens": 1546
+  },
+  {
+   "task": "second_largest",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "u=sort(unique(nums)) len(u)>1?u[-2]:\"none\"\n"
+   ],
+   "errors": [],
+   "completion_tokens": 18,
+   "prompt_tokens": 1537
+  },
+  {
+   "task": "rotate",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "k,*a=nums n=len(a) m=k%n a[n-m:]+a[:n-m]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 22,
+   "prompt_tokens": 1558
+  },
+  {
+   "task": "max_subarray",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "nums|maxsub\n"
+   ],
+   "errors": [],
+   "completion_tokens": 4,
+   "prompt_tokens": 1542
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "[sum(nums[:i+1]) @i:0..<len(nums)]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 16,
+   "prompt_tokens": 1533
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "sort(nums)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 3,
+   "prompt_tokens": 1565
+  },
+  {
+   "task": "moving_avg",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "k,*a=nums [sum(w)/k @w:window(a,k)]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 17,
+   "prompt_tokens": 1560
+  },
+  {
+   "task": "binary_search",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "t,*a=nums r=[i @i:0..<len(a)]|?a[_]==t r?r[0]:-1\n"
+   ],
+   "errors": [],
+   "completion_tokens": 30,
+   "prompt_tokens": 1550
+  },
+  {
+   "task": "transpose",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "m=[ints(r) @r:split(line,\";\")] join([join(r,\" \") @r:transpose(m)],\";\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 27,
+   "prompt_tokens": 1565
+  },
+  {
+   "task": "row_sums",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "[sum(ints(r)) @r:split(line,\";\")]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 14,
+   "prompt_tokens": 1540
+  },
+  {
+   "task": "word_freq",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:3]]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 35,
+   "prompt_tokens": 1572
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "c=[:] @w:ws{c[w[:1]]+=1} @k:sort(keys(c)){print(\"{k}:{c[k]}\")}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 31,
+   "prompt_tokens": 1562
+  },
+  {
+   "task": "median",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s=sort(nums) n=len(s) (s[(n-1)/2]+s[n/2])/2\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 1537
+  },
+  {
+   "task": "mode",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "c=[:] @x:nums{c[x]+=1} sortby(sort(keys(c)),\\k.-c[k])[0]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 27,
+   "prompt_tokens": 1534
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "sortby(sort(ws),\\w.len(w))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 10,
+   "prompt_tokens": 1533
+  },
+  {
+   "task": "histogram",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "c=[:] @x:nums{c[x/10*10]+=1} @k:sort(keys(c)){print(\"{k}:{c[k]}\")}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 32,
+   "prompt_tokens": 1585
+  },
+  {
+   "task": "range_stats",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "[min(nums),max(nums),sum(nums)]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 9,
+   "prompt_tokens": 1540
+  },
+  {
+   "task": "dot_product",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a,b=split(line,\"|\") sum([x*y @[x,y]:zip(ints(a),ints(b))])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 1540
+  }
+ ]
+}

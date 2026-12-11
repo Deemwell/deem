@@ -1,0 +1,188 @@
+{
+ "env": {
+  "date": "2026-12-11 06:20",
+  "os": "Windows-11-10.0.22631-SP0",
+  "logical_cpus": 12,
+  "python": "3.12.4",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "aix": "aix 0.1.0 (binary format v1)",
+  "repeat": 7,
+  "method": "median of N runs after 1 cold run (large Python: 1 run); wall-clock incl. process start; AIX AOT/LLVM = prebuilt exe, AIX JIT = `aix run --jit` (compile+JIT every run)"
+ },
+ "build": {
+  "small": {
+   "file": {
+    "rust_compile_s": 1.149,
+    "aix_aot_build_s": null,
+    "aix_aot_note": "not in native subset (uses arrays/strings/maps)",
+    "aix_llvm_build_s": 3.82
+   },
+   "strings": {
+    "rust_compile_s": 1.577,
+    "aix_aot_build_s": null,
+    "aix_aot_note": "not in native subset (uses arrays/strings/maps)",
+    "aix_llvm_build_s": 6.879
+   }
+  },
+  "large": {
+   "file": {
+    "rust_compile_s": 2.211,
+    "aix_aot_build_s": null,
+    "aix_aot_note": "not in native subset (uses arrays/strings/maps)",
+    "aix_llvm_build_s": 7.307
+   },
+   "strings": {
+    "rust_compile_s": 2.986,
+    "aix_aot_build_s": null,
+    "aix_aot_note": "not in native subset (uses arrays/strings/maps)",
+    "aix_llvm_build_s": 8.121
+   }
+  }
+ },
+ "results": [
+  {
+   "scale": "small",
+   "task": "file",
+   "variant": "Python 3.12",
+   "wall_median_s": 1.1374,
+   "wall_min_s": 0.7632,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "small",
+   "task": "file",
+   "variant": "AIX JIT",
+   "wall_median_s": 0.2753,
+   "wall_min_s": 0.261,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "small",
+   "task": "file",
+   "variant": "AIX LLVM",
+   "wall_median_s": 0.0897,
+   "wall_min_s": 0.0846,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "small",
+   "task": "file",
+   "variant": "Rust (rustc -O)",
+   "wall_median_s": 0.1395,
+   "wall_min_s": 0.1285,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "small",
+   "task": "strings",
+   "variant": "Python 3.12",
+   "wall_median_s": 0.3872,
+   "wall_min_s": 0.3086,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "small",
+   "task": "strings",
+   "variant": "AIX JIT",
+   "wall_median_s": 0.1866,
+   "wall_min_s": 0.1656,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "small",
+   "task": "strings",
+   "variant": "AIX LLVM",
+   "wall_median_s": 0.0643,
+   "wall_min_s": 0.0583,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "small",
+   "task": "strings",
+   "variant": "Rust (rustc -O)",
+   "wall_median_s": 0.117,
+   "wall_min_s": 0.1054,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "large",
+   "task": "file",
+   "variant": "Python 3.12",
+   "wall_median_s": 13.493,
+   "wall_min_s": 13.493,
+   "runs": 1,
+   "output_matches_python": true
+  },
+  {
+   "scale": "large",
+   "task": "file",
+   "variant": "AIX JIT",
+   "wall_median_s": 3.9596,
+   "wall_min_s": 3.8472,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "large",
+   "task": "file",
+   "variant": "AIX LLVM",
+   "wall_median_s": 1.2693,
+   "wall_min_s": 1.2171,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "large",
+   "task": "file",
+   "variant": "Rust (rustc -O)",
+   "wall_median_s": 2.0547,
+   "wall_min_s": 1.969,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "large",
+   "task": "strings",
+   "variant": "Python 3.12",
+   "wall_median_s": 4.7309,
+   "wall_min_s": 4.7309,
+   "runs": 1,
+   "output_matches_python": true
+  },
+  {
+   "scale": "large",
+   "task": "strings",
+   "variant": "AIX JIT",
+   "wall_median_s": 2.5844,
+   "wall_min_s": 2.5115,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "large",
+   "task": "strings",
+   "variant": "AIX LLVM",
+   "wall_median_s": 0.8744,
+   "wall_min_s": 0.84,
+   "runs": 7,
+   "output_matches_python": true
+  },
+  {
+   "scale": "large",
+   "task": "strings",
+   "variant": "Rust (rustc -O)",
+   "wall_median_s": 1.7947,
+   "wall_min_s": 1.7716,
+   "runs": 7,
+   "output_matches_python": true
+  }
+ ]
+}

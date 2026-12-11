@@ -1,0 +1,3 @@
+f=[] l=read() @l!=""{a,b=ints(l) f.push(frac(a,b)) l=read()}
+p=frac(1,1) @x:f{p=fmul(p,x)}
+print(fstr(fsum(f)),fstr(p))

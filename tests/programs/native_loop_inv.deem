@@ -1,0 +1,25 @@
+// loop invariants of arrays in JIT code: sole-owner check and length/data loads happen once per loop
+sieve(n,p)={i=2 @i*i<=n{p[i]?{j=i*i @j<=n{p[j]=false j+=i}} i+=1} p}
+axpy(a,x,y)={@j:0..<len(x){y[j]+=a*x[j]} y}
+alias(x,n)={y=x @i:0..<n{x[i]=x[i]*2 y[i]+=1} x[0]+y[0]*1000+x[n-1]*100000+y[n-1]*10000000}
+grow(x,n)={@i:0..<n{x=push(x,i*i) x[i]+=1} sum(x)}
+walk(x,k)={i=0 @i<k{x[i]=x[i]+x[i+1] i+=1} x}
+bad(x,n)={@i:0..<n{x[i]=i} sum(x)}
+nest(n)={t=fill(n,0) @i:0..<n{@j:0..<n{t[j]+=i*j}} t}
+neg(x,n)={@i:1..n{x[-i]+=i x[i]+=1} x}
+p0=fill(31,true) p0[0]=false p0[1]=false
+q=sieve(30,p0)
+print(sum(q|:int(_)), p0[7], q[7], q[9])
+x=fill(5,1.0) y=fill(5,0.5)
+z=axpy(2.0,x,y)
+print(y[0], z[4], x[2])
+w=fill(6,3)
+print(alias(w,6), w[0], w[5])
+print(grow(fill(0,0),8))
+k=fill(6,1)
+r=walk(k,4)
+print(r[0], r[3], r[4], k[0])
+print(bad(fill(4,0),4), bad(fill(4,0),5)??-7)
+print(nest(5))
+m=fill(6,0)
+print(neg(m,4), m[1])

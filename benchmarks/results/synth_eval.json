@@ -1,0 +1,5148 @@
+{
+ "final": [
+  {
+   "task": "reverse_words",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 84,
+   "ms": 6,
+   "source": "developer.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 50,
+   "ms": 5,
+   "source": "developer.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 147,
+   "ms": 8,
+   "source": "developer.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1153,
+   "ms": 56,
+   "source": "developer.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 410,
+   "ms": 20,
+   "source": "developer.json"
+  },
+  {
+   "task": "capitalize",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 108,
+   "ms": 9,
+   "source": "developer.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 902,
+   "ms": 45,
+   "source": "developer.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 205,
+   "ms": 10,
+   "source": "developer.json"
+  },
+  {
+   "task": "anagram",
+   "ok": true,
+   "edits": [
+    "e -> line"
+   ],
+   "tried": 131,
+   "ms": 377,
+   "hidden": false,
+   "source": "developer.json"
+  },
+  {
+   "task": "unique_chars",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 67,
+   "ms": 339,
+   "source": "developer.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2322,
+   "ms": 80,
+   "source": "developer.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 813,
+   "ms": 8002,
+   "source": "developer.json"
+  },
+  {
+   "task": "fib_n",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 389,
+   "ms": 1123,
+   "source": "developer.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 209,
+   "ms": 859,
+   "source": "developer.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 425,
+   "ms": 19,
+   "source": "developer.json"
+  },
+  {
+   "task": "collatz_steps",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1600,
+   "ms": 3760,
+   "source": "developer.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 430,
+   "ms": 23,
+   "source": "developer.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 292,
+   "ms": 1995,
+   "source": "developer.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1228,
+   "ms": 2959,
+   "source": "developer.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 145,
+   "ms": 7,
+   "source": "developer.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 153,
+   "ms": 958,
+   "source": "developer.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 105,
+   "ms": 7,
+   "source": "developer.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 329,
+   "ms": 2384,
+   "source": "developer.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 333,
+   "ms": 2607,
+   "source": "developer.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 80,
+   "ms": 438,
+   "source": "developer.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 589,
+   "ms": 4588,
+   "source": "developer.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 139,
+   "ms": 8,
+   "source": "developer.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 234,
+   "ms": 1401,
+   "source": "developer.json"
+  },
+  {
+   "task": "group_first_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 207,
+   "ms": 13,
+   "source": "developer.json"
+  },
+  {
+   "task": "median",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 519,
+   "ms": 1547,
+   "source": "developer.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 298,
+   "ms": 12,
+   "source": "developer.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1412,
+   "ms": 37,
+   "source": "developer.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1896,
+   "ms": 51,
+   "source": "developer.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 170,
+   "ms": 6,
+   "source": "developer.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1365,
+   "ms": 3933,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 200,
+   "ms": 873,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 583,
+   "ms": 25,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": true,
+   "edits": [
+    "sqrt -> cos"
+   ],
+   "tried": 160,
+   "ms": 635,
+   "hidden": false,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 675,
+   "ms": 4257,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2907,
+   "ms": 5842,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 7,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 579,
+   "ms": 2293,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 5,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 498,
+   "ms": 2400,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 5,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 13,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 535,
+   "ms": 2705,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "caesar",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 7,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 519,
+   "ms": 3405,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1607,
+   "ms": 67,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 152,
+   "ms": 7,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "anagram",
+   "ok": true,
+   "edits": [
+    "== -> <"
+   ],
+   "tried": 1,
+   "ms": 10,
+   "hidden": false,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "fib_n",
+   "ok": true,
+   "edits": [
+    "_ -> n"
+   ],
+   "tried": 14,
+   "ms": 7,
+   "hidden": true,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 672,
+   "ms": 2402,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 12,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "rotate",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 15,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 380,
+   "ms": 2773,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 329,
+   "ms": 19,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 530,
+   "ms": 2854,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 12,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 473,
+   "ms": 2216,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "reverse_words",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 186,
+   "ms": 937,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 343,
+   "ms": 15,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 245,
+   "ms": 1121,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1063,
+   "ms": 52,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 556,
+   "ms": 21,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 132,
+   "ms": 6,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "anagram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 172,
+   "ms": 867,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "unique_chars",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1380,
+   "ms": 43,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 11,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "digit_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 94,
+   "ms": 466,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 776,
+   "ms": 27,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "collatz_steps",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1556,
+   "ms": 11917,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": true,
+   "edits": [
+    "ints -> int"
+   ],
+   "tried": 5,
+   "ms": 52,
+   "hidden": true,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2204,
+   "ms": 86,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "sum_sq_mod",
+   "ok": true,
+   "edits": [
+    "ints -> float"
+   ],
+   "tried": 27,
+   "ms": 183,
+   "hidden": true,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 359,
+   "ms": 16,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "rotate",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 331,
+   "ms": 15,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "max_subarray",
+   "ok": false,
+   "edits": [
+    "the holes do not type-check"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 120,
+   "ms": 5,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 186,
+   "ms": 27,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 518,
+   "ms": 22,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 64,
+   "ms": 479,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 269,
+   "ms": 12,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 308,
+   "ms": 14,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 330,
+   "ms": 13,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "group_first_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 469,
+   "ms": 19,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "median",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 247,
+   "ms": 1835,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 266,
+   "ms": 1753,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1403,
+   "ms": 48,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "range_stats",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 344,
+   "ms": 1718,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 271,
+   "ms": 1326,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 927,
+   "ms": 43,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 800,
+   "ms": 43,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "capitalize",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 337,
+   "ms": 1622,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 882,
+   "ms": 41,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "anagram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 587,
+   "ms": 2567,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "unique_chars",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 226,
+   "ms": 1305,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1434,
+   "ms": 3726,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 543,
+   "ms": 25,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "digit_sum",
+   "ok": true,
+   "edits": [
+    "split -> join"
+   ],
+   "tried": 4,
+   "ms": 17,
+   "hidden": true,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 142,
+   "ms": 902,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 451,
+   "ms": 1884,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2079,
+   "ms": 193,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "sum_sq_mod",
+   "ok": true,
+   "edits": [
+    "% -> +",
+    "7 -> 0"
+   ],
+   "tried": 606,
+   "ms": 1961,
+   "hidden": true,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 8,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1021,
+   "ms": 1950,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "rotate",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 385,
+   "ms": 1979,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "max_subarray",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 7,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 149,
+   "ms": 782,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 3224,
+   "ms": 206,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1056,
+   "ms": 3504,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 680,
+   "ms": 3150,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 433,
+   "ms": 2187,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 632,
+   "ms": 3475,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 373,
+   "ms": 3086,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2615,
+   "ms": 6106,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 471,
+   "ms": 2856,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 994,
+   "ms": 3642,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 529,
+   "ms": 1402,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 713,
+   "ms": 2694,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "capitalize",
+   "ok": true,
+   "edits": [
+    "upper -> title"
+   ],
+   "tried": 178,
+   "ms": 1205,
+   "hidden": true,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 518,
+   "ms": 1975,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "anagram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 357,
+   "ms": 1514,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 244,
+   "ms": 12,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 832,
+   "ms": 41,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 746,
+   "ms": 7264,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 10,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "sum_sq_mod",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 307,
+   "ms": 1003,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 566,
+   "ms": 2002,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 467,
+   "ms": 1991,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "rotate",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 321,
+   "ms": 1344,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 208,
+   "ms": 10,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 769,
+   "ms": 2759,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2354,
+   "ms": 6056,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 598,
+   "ms": 2608,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 5,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 287,
+   "ms": 1217,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "group_first_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 287,
+   "ms": 18,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 492,
+   "ms": 1889,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 267,
+   "ms": 12,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1511,
+   "ms": 9953,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 390,
+   "ms": 13,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 410,
+   "ms": 2742,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 165,
+   "ms": 826,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1430,
+   "ms": 5285,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 492,
+   "ms": 2007,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 828,
+   "ms": 2878,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 134,
+   "ms": 1733,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "anagram",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 14,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 583,
+   "ms": 24,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 959,
+   "ms": 3024,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 649,
+   "ms": 4126,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 320,
+   "ms": 2060,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "sum_sq_mod",
+   "ok": true,
+   "edits": [
+    "% -> +",
+    "7 -> 0"
+   ],
+   "tried": 421,
+   "ms": 1297,
+   "hidden": true,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 614,
+   "ms": 2322,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 522,
+   "ms": 25,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "rotate",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 629,
+   "ms": 2640,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 220,
+   "ms": 1017,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 12,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 769,
+   "ms": 2707,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2376,
+   "ms": 5958,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 719,
+   "ms": 2955,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 398,
+   "ms": 18,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "median",
+   "ok": true,
+   "edits": [
+    "0 -> 1"
+   ],
+   "tried": 36,
+   "ms": 93,
+   "hidden": true,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 561,
+   "ms": 1949,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 133,
+   "ms": 7,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1511,
+   "ms": 9527,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 70,
+   "ms": 4,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 57,
+   "ms": 365,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 168,
+   "ms": 729,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 160,
+   "ms": 1030,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 278,
+   "ms": 1760,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 156,
+   "ms": 1060,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 198,
+   "ms": 1454,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "anagram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 558,
+   "ms": 2601,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "unique_chars",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 94,
+   "ms": 438,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 394,
+   "ms": 1127,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 16,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 950,
+   "ms": 42,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 261,
+   "ms": 15,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2459,
+   "ms": 84,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": true,
+   "edits": [
+    "s -> n"
+   ],
+   "tried": 13,
+   "ms": 106,
+   "hidden": true,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 311,
+   "ms": 11,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 18,
+   "ms": 150,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 281,
+   "ms": 1950,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 760,
+   "ms": 2306,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 643,
+   "ms": 4722,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 98,
+   "ms": 756,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "group_first_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 305,
+   "ms": 2009,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "median",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1217,
+   "ms": 7271,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 289,
+   "ms": 7891,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 53,
+   "ms": 4,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 957,
+   "ms": 6809,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "range_stats",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 344,
+   "ms": 14,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 11,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 57,
+   "ms": 369,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 154,
+   "ms": 985,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "unique_chars",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 98,
+   "ms": 4,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1003,
+   "ms": 2974,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 15,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": true,
+   "edits": [
+    ".. -> ..<"
+   ],
+   "tried": 1,
+   "ms": 10,
+   "hidden": false,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 407,
+   "ms": 2410,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 135,
+   "ms": 958,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "range_stats",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 344,
+   "ms": 2131,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "search budget exhausted"
+   ],
+   "tried": 58424,
+   "ms": 15001,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2734,
+   "ms": 6043,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "reverse_words",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 189,
+   "ms": 1104,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 629,
+   "ms": 39,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1827,
+   "ms": 61,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": false,
+   "edits": [
+    "search budget exhausted"
+   ],
+   "tried": 456,
+   "ms": 15005,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1097,
+   "ms": 2784,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1267,
+   "ms": 3757,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1816,
+   "ms": 4355,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 4057,
+   "ms": 199,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 757,
+   "ms": 2713,
+   "source": "developer_grammar.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2119,
+   "ms": 3828,
+   "source": "developer_grammar.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1014,
+   "ms": 2804,
+   "source": "developer_grammar.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 3003,
+   "ms": 8155,
+   "source": "developer_grammar.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2387,
+   "ms": 5276,
+   "source": "developer_grammar.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "search budget exhausted"
+   ],
+   "tried": 1043,
+   "ms": 15037,
+   "source": "developer_grammar.json"
+  },
+  {
+   "task": "reverse_words",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 188,
+   "ms": 1002,
+   "source": "developer_human.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 556,
+   "ms": 2698,
+   "source": "developer_human.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2460,
+   "ms": 6625,
+   "source": "developer_human.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2321,
+   "ms": 5200,
+   "source": "developer_human.json"
+  },
+  {
+   "task": "reverse_words",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 314,
+   "ms": 18,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 447,
+   "ms": 1636,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2149,
+   "ms": 4213,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1556,
+   "ms": 2881,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 3842,
+   "ms": 210,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  }
+ ],
+ "first": [
+  {
+   "task": "reverse_words",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 83,
+   "ms": 6,
+   "source": "developer.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 50,
+   "ms": 6,
+   "source": "developer.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 147,
+   "ms": 9,
+   "source": "developer.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1285,
+   "ms": 68,
+   "source": "developer.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 343,
+   "ms": 19,
+   "source": "developer.json"
+  },
+  {
+   "task": "capitalize",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 114,
+   "ms": 8,
+   "source": "developer.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 962,
+   "ms": 44,
+   "source": "developer.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 7,
+   "ms": 3,
+   "source": "developer.json"
+  },
+  {
+   "task": "anagram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 489,
+   "ms": 1502,
+   "source": "developer.json"
+  },
+  {
+   "task": "unique_chars",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 14,
+   "ms": 42,
+   "source": "developer.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2322,
+   "ms": 90,
+   "source": "developer.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 690,
+   "ms": 44,
+   "source": "developer.json"
+  },
+  {
+   "task": "fib_n",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 255,
+   "ms": 14,
+   "source": "developer.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 84,
+   "ms": 387,
+   "source": "developer.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 885,
+   "ms": 36,
+   "source": "developer.json"
+  },
+  {
+   "task": "collatz_steps",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1442,
+   "ms": 48,
+   "source": "developer.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 430,
+   "ms": 20,
+   "source": "developer.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 202,
+   "ms": 1342,
+   "source": "developer.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1253,
+   "ms": 3010,
+   "source": "developer.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 143,
+   "ms": 9,
+   "source": "developer.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 154,
+   "ms": 919,
+   "source": "developer.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 105,
+   "ms": 6,
+   "source": "developer.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 243,
+   "ms": 1745,
+   "source": "developer.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 177,
+   "ms": 1426,
+   "source": "developer.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 107,
+   "ms": 732,
+   "source": "developer.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 193,
+   "ms": 1506,
+   "source": "developer.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 139,
+   "ms": 6,
+   "source": "developer.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 234,
+   "ms": 11,
+   "source": "developer.json"
+  },
+  {
+   "task": "group_first_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 207,
+   "ms": 13,
+   "source": "developer.json"
+  },
+  {
+   "task": "median",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 519,
+   "ms": 1509,
+   "source": "developer.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 250,
+   "ms": 12,
+   "source": "developer.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 309,
+   "ms": 12,
+   "source": "developer.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2742,
+   "ms": 85,
+   "source": "developer.json"
+  },
+  {
+   "task": "range_stats",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 344,
+   "ms": 2608,
+   "source": "developer.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 170,
+   "ms": 6,
+   "source": "developer.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 187,
+   "ms": 858,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1365,
+   "ms": 3933,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 494,
+   "ms": 28,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "capitalize",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 242,
+   "ms": 969,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "rle",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 200,
+   "ms": 826,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "digit_sum",
+   "ok": true,
+   "edits": [
+    "split -> join"
+   ],
+   "tried": 4,
+   "ms": 12,
+   "hidden": true,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 84,
+   "ms": 367,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 5,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 737,
+   "ms": 2026,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 675,
+   "ms": 4246,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2763,
+   "ms": 5604,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "rotate",
+   "ok": true,
+   "edits": [
+    ".. -> ..<"
+   ],
+   "tried": 12,
+   "ms": 37,
+   "hidden": true,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 8,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 529,
+   "ms": 1923,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2356,
+   "ms": 5069,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 418,
+   "ms": 1860,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 401,
+   "ms": 22,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 14,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 2,
+   "source": "developer_40_gpt-4o.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 5,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "caesar",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 439,
+   "ms": 2609,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1607,
+   "ms": 67,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 133,
+   "ms": 691,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "anagram",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "fib_n",
+   "ok": true,
+   "edits": [
+    "_ -> n"
+   ],
+   "tried": 14,
+   "ms": 5,
+   "hidden": true,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 7,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 13,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 5,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 706,
+   "ms": 5057,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "rotate",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 506,
+   "ms": 3408,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 98,
+   "ms": 571,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 383,
+   "ms": 2625,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 333,
+   "ms": 18,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1823,
+   "ms": 11013,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 493,
+   "ms": 3244,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 266,
+   "ms": 1886,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 16,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 530,
+   "ms": 2945,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 14,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 455,
+   "ms": 30,
+   "source": "developer_40_gpt-4o_concepts.json"
+  },
+  {
+   "task": "reverse_words",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1062,
+   "ms": 60,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "capitalize",
+   "ok": true,
+   "edits": [
+    "words -> str"
+   ],
+   "tried": 7,
+   "ms": 65,
+   "hidden": true,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 185,
+   "ms": 10,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "anagram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 113,
+   "ms": 8,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "unique_chars",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1380,
+   "ms": 54,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 244,
+   "ms": 11,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "digit_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "fib_n",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 683,
+   "ms": 2271,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 94,
+   "ms": 469,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 704,
+   "ms": 28,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "collatz_steps",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1546,
+   "ms": 53,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": true,
+   "edits": [
+    "ints -> int"
+   ],
+   "tried": 5,
+   "ms": 53,
+   "hidden": true,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": true,
+   "edits": [
+    "ints -> int"
+   ],
+   "tried": 15,
+   "ms": 88,
+   "hidden": true,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2218,
+   "ms": 65,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "sum_sq_mod",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 404,
+   "ms": 14,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 338,
+   "ms": 16,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "rotate",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "max_subarray",
+   "ok": false,
+   "edits": [
+    "the holes do not type-check"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 203,
+   "ms": 9,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 133,
+   "ms": 8,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 603,
+   "ms": 18,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 96,
+   "ms": 5,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 190,
+   "ms": 10,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 330,
+   "ms": 12,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "group_first_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 217,
+   "ms": 1861,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "median",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "range_stats",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 3,
+   "source": "developer_40_gpt-4o_image.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 271,
+   "ms": 1225,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": true,
+   "edits": [
+    "== -> >"
+   ],
+   "tried": 4,
+   "ms": 17,
+   "hidden": false,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 927,
+   "ms": 38,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 800,
+   "ms": 46,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "capitalize",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 337,
+   "ms": 1495,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 940,
+   "ms": 46,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 224,
+   "ms": 1007,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "anagram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 481,
+   "ms": 1801,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "unique_chars",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 307,
+   "ms": 2063,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1434,
+   "ms": 3791,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 543,
+   "ms": 2490,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "digit_sum",
+   "ok": true,
+   "edits": [
+    "split -> join"
+   ],
+   "tried": 4,
+   "ms": 16,
+   "hidden": true,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 142,
+   "ms": 657,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 8,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 451,
+   "ms": 1475,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 980,
+   "ms": 7417,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "sum_sq_mod",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 328,
+   "ms": 1069,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 8,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1021,
+   "ms": 1848,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "rotate",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 392,
+   "ms": 1902,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "max_subarray",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 216,
+   "ms": 1063,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 3224,
+   "ms": 220,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1056,
+   "ms": 3640,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 680,
+   "ms": 3251,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 5,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 433,
+   "ms": 2263,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "group_first_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 440,
+   "ms": 1661,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 632,
+   "ms": 3595,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 373,
+   "ms": 3168,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2535,
+   "ms": 5900,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 577,
+   "ms": 3638,
+   "source": "developer_40_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 214,
+   "ms": 1096,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 7,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 529,
+   "ms": 1403,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 287,
+   "ms": 1235,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "capitalize",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 241,
+   "ms": 1278,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 214,
+   "ms": 1094,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 7,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "anagram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 357,
+   "ms": 1487,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1294,
+   "ms": 2742,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 226,
+   "ms": 12,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 832,
+   "ms": 44,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 434,
+   "ms": 1374,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 746,
+   "ms": 5747,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "sum_sq_mod",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 307,
+   "ms": 1082,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": true,
+   "edits": [
+    "+ -> -",
+    "0 -> 2"
+   ],
+   "tried": 479,
+   "ms": 2283,
+   "hidden": false,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 467,
+   "ms": 2025,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "rotate",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 321,
+   "ms": 1289,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 216,
+   "ms": 1017,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 0,
+   "ms": 4,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 769,
+   "ms": 2886,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 598,
+   "ms": 2758,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 287,
+   "ms": 1247,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "group_first_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 287,
+   "ms": 17,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 287,
+   "ms": 1240,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 267,
+   "ms": 13,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1511,
+   "ms": 10298,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 390,
+   "ms": 13,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_compact.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 410,
+   "ms": 2847,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 165,
+   "ms": 874,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1430,
+   "ms": 5330,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 134,
+   "ms": 1759,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "anagram",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 15,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "binary",
+   "ok": false,
+   "edits": [
+    "search budget exhausted"
+   ],
+   "tried": 393,
+   "ms": 15268,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 891,
+   "ms": 2596,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 649,
+   "ms": 4226,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 320,
+   "ms": 2076,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "sum_sq_mod",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 197,
+   "ms": 675,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 614,
+   "ms": 2469,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 474,
+   "ms": 40,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "rotate",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 629,
+   "ms": 2760,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "max_subarray",
+   "ok": true,
+   "edits": [
+    "sum -> maxsub"
+   ],
+   "tried": 189,
+   "ms": 914,
+   "hidden": true,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 15,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 769,
+   "ms": 2886,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2376,
+   "ms": 6047,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 719,
+   "ms": 3031,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 398,
+   "ms": 1861,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "median",
+   "ok": true,
+   "edits": [
+    "0 -> 1"
+   ],
+   "tried": 36,
+   "ms": 101,
+   "hidden": true,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 133,
+   "ms": 6,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 70,
+   "ms": 4,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_concepts.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 57,
+   "ms": 374,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "palindrome",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 168,
+   "ms": 714,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 160,
+   "ms": 1028,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "most_common_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 234,
+   "ms": 1584,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "capitalize",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 447,
+   "ms": 2670,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "rle",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 86,
+   "ms": 534,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 198,
+   "ms": 1504,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "anagram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 394,
+   "ms": 1799,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "unique_chars",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 102,
+   "ms": 451,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 395,
+   "ms": 1106,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 14,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "fib_n",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 498,
+   "ms": 1401,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 599,
+   "ms": 1725,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "is_prime",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 592,
+   "ms": 28,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 261,
+   "ms": 15,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2459,
+   "ms": 93,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 236,
+   "ms": 1732,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 311,
+   "ms": 12,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "prefix_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 18,
+   "ms": 153,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 281,
+   "ms": 1979,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "moving_avg",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 654,
+   "ms": 1880,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "binary_search",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 389,
+   "ms": 1658,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 489,
+   "ms": 3393,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "row_sums",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 272,
+   "ms": 1500,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "group_first_letter",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 224,
+   "ms": 1508,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "median",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1217,
+   "ms": 7325,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "mode",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 269,
+   "ms": 14471,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 53,
+   "ms": 5,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "histogram",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 907,
+   "ms": 6123,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "range_stats",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 344,
+   "ms": 14,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 424,
+   "ms": 18,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9.json"
+  },
+  {
+   "task": "vowel_count",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 57,
+   "ms": 358,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "longest_word",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 198,
+   "ms": 1466,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 11,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2443,
+   "ms": 92,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "second_largest",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 407,
+   "ms": 2400,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "sort_by_len",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 135,
+   "ms": 950,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "range_stats",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 344,
+   "ms": 13,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": false,
+   "edits": [
+    "search budget exhausted"
+   ],
+   "tried": 56545,
+   "ms": 15001,
+   "source": "developer_40_qwen2.5-coder-7b-instruct_step9_grammar.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1123,
+   "ms": 7492,
+   "source": "developer_40_sonnet_batch_aix.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 7,
+   "source": "developer_40_sonnet_batch_aix_concepts.json"
+  },
+  {
+   "task": "perfect_numbers",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 7,
+   "source": "developer_40_sonnet_batch_aix_min.json"
+  },
+  {
+   "task": "count_primes",
+   "ok": true,
+   "edits": [
+    "- -> +"
+   ],
+   "tried": 1,
+   "ms": 24,
+   "hidden": false,
+   "source": "developer_40_sonnet_batch_aix_step2.json"
+  },
+  {
+   "task": "collatz_longest",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 12,
+   "source": "developer_40_sonnet_batch_aix_step2.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 16,
+   "source": "developer_40_sonnet_batch_aix_step2.json"
+  },
+  {
+   "task": "dot_product",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 15,
+   "source": "developer_40_sonnet_batch_aix_step2.json"
+  },
+  {
+   "task": "fizzbuzz",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2580,
+   "ms": 5745,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "reverse_words",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 189,
+   "ms": 1015,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 629,
+   "ms": 31,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1827,
+   "ms": 54,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": false,
+   "edits": [
+    "search budget exhausted"
+   ],
+   "tried": 455,
+   "ms": 15276,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1097,
+   "ms": 2854,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1253,
+   "ms": 4193,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1816,
+   "ms": 4974,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 4057,
+   "ms": 214,
+   "source": "developer_ai.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 762,
+   "ms": 2883,
+   "source": "developer_gpt-4o.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1133,
+   "ms": 3800,
+   "source": "developer_gpt-4o.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 3013,
+   "ms": 5657,
+   "source": "developer_gpt-4o.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 757,
+   "ms": 2430,
+   "source": "developer_grammar.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1304,
+   "ms": 2786,
+   "source": "developer_grammar.json"
+  },
+  {
+   "task": "transpose",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1014,
+   "ms": 2601,
+   "source": "developer_grammar.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "search budget exhausted"
+   ],
+   "tried": 1072,
+   "ms": 15073,
+   "source": "developer_grammar.json"
+  },
+  {
+   "task": "reverse_words",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 188,
+   "ms": 900,
+   "source": "developer_human.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 556,
+   "ms": 2581,
+   "source": "developer_human.json"
+  },
+  {
+   "task": "dedupe",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 942,
+   "ms": 2720,
+   "source": "developer_human.json"
+  },
+  {
+   "task": "lru",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 7,
+   "source": "developer_long_sonnet_batch_aix_concepts.json"
+  },
+  {
+   "task": "lru",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 6,
+   "source": "developer_long_sonnet_batch_aix_min.json"
+  },
+  {
+   "task": "roman",
+   "ok": false,
+   "edits": [
+    "search budget exhausted"
+   ],
+   "tried": 2648,
+   "ms": 15003,
+   "source": "developer_long_sonnet_batch_aix_step3.json"
+  },
+  {
+   "task": "lru",
+   "ok": true,
+   "edits": [],
+   "tried": 1,
+   "ms": 14,
+   "source": "developer_long_sonnet_batch_aix_v1.json"
+  },
+  {
+   "task": "reverse_words",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 314,
+   "ms": 14,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "word_freq",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 447,
+   "ms": 1437,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "two_sum",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 2149,
+   "ms": 3724,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "gcd_lcm",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1104,
+   "ms": 31,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "caesar",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 1556,
+   "ms": 2859,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  },
+  {
+   "task": "merge_sorted",
+   "ok": false,
+   "edits": [
+    "no edit of one or two tokens passes the examples"
+   ],
+   "tried": 3842,
+   "ms": 148,
+   "source": "developer_qwen2.5-coder-7b-instruct.json"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+// std/text — string helpers (Deem source)
+//> words("  a  b c ")==["a","b","c"]
+words(s)=split(s,"")
+//> capitalize("hello")=="Hello"
+capitalize(s)=len(s)==0?s:upper(s[0])+s[1..<len(s)]
+//> padl("7",3,"0")=="007"
+padl(s,n,c)={r=s @len(r)<n{r=c+r} r}
+//> count_sub("abababa","aba")==2
+count_sub(s,sub)=len(split(s,sub))-1
+//> is_digits("123") && !is_digits("12a")
+is_digits(s)=len(s)>0&&all(chars(s),\c.c>="0"&&c<="9")

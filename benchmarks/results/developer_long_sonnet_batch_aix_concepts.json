@@ -1,0 +1,254 @@
+{
+ "suite": "long",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "sonnet",
+ "pack": "spec/prompt_concepts.txt",
+ "summary": {
+  "solved": "18/18",
+  "solved_dev": "9/9",
+  "solved_test": "9/9",
+  "first_try": 17,
+  "completion_tokens_est": 2688,
+  "prompt_tokens_est": 19835
+ },
+ "results": [
+  {
+   "task": "expr_eval",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "expr(t,p)={r=term(t,p) v=r[0] p=r[1] @p<len(t){op=t[p] if(op!=\"+\"&&op!=\"-\"){@^} r=term(t,p+1) if(op==\"+\"){v+=r[0]}else{v-=r[0]} p=r[1]} o=[v,p] o}\nterm(t,p)={r=factor(t,p) v=r[0] p=r[1] @p<len(t){op=t[p] if(op!=\"*\"&&op!=\"/\"){@^} r=factor(t,p+1) if(op==\"*\"){v*=r[0]}else{v=v/r[0]} p=r[1]} o=[v,p] o}\nfactor(t,p)={tok=t[p] if(tok==\"(\"){r=expr(t,p+1) o=[r[0],r[1]+1] o}else{o=[int(tok),p+1] o}}\ncs=chars(replace(input(),\" \",\"\")) t=[] n=-1\n@c:cs{if(isdigit(c)){n=(n<0?0:n)*10+int(c)}else{if(n>=0){t.push(str(n)) n=-1} t.push(c)}}\nif(n>=0){t.push(str(n))}\nres=expr(t,0) print(res[0])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 291,
+   "prompt_tokens": 1009
+  },
+  {
+   "task": "roman",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "p=split(input(),\"\")\nif(p[0]==\"to\"){n=int(p[1]) vals=[1000,900,500,400,100,90,50,40,10,9,5,4,1] syms=[\"M\",\"CM\",\"D\",\"CD\",\"C\",\"XC\",\"L\",\"XL\",\"X\",\"IX\",\"V\",\"IV\",\"I\"] r=\"\" @i:0..<13{@n>=vals[i]{r=r+syms[i] n=n-vals[i]}} print(r)}else{m=[\"I\":1,\"V\":5,\"X\":10,\"L\":50,\"C\":100,\"D\":500,\"M\":1000] cs=chars(p[1]) tot=0 @i,c:cs{v=m[c] nx=0 if(i+1<len(cs)){nx=m[cs[i+1]]} if(nx>v){tot-=v}else{tot+=v}} print(tot)}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 198,
+   "prompt_tokens": 1018
+  },
+  {
+   "task": "life",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "cell(g,i,j,h,w)={c=0 @di:-1..1{@dj:-1..1{if(di!=0||dj!=0){ni=i+di nj=j+dj if(ni>=0&&ni<h&&nj>=0&&nj<w){c+=g[ni][nj]}}}} a=g[i][j] v=0 if(c==3||(a==1&&c==2)){v=1} v}\nP=split(input(),\" | \") g=[[int(c) @c:chars(r)] @r:split(P[0],\";\")] k=int(P[1]) h=len(g) w=len(g[0])\n@s:0..<k{ng=[[cell(g,i,j,h,w) @j:0..<w] @i:0..<h] g=ng}\nprint(join([join([str(x) @x:r],\"\") @r:g],\";\"))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 191,
+   "prompt_tokens": 1031
+  },
+  {
+   "task": "maze",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "g=[chars(r) @r:split(input(),\";\")] h=len(g) w=len(g[0]) d=[[-1 @j:0..<w] @i:0..<h]\nsi=0 sj=0 ei=0 ej=0\n@i:0..<h{@j:0..<w{if(g[i][j]==\"S\"){si=i sj=j} if(g[i][j]==\"E\"){ei=i ej=j}}}\nq=[[si,sj]] d[si][sj]=0 qi=0\n@qi<len(q){c=q[qi] qi+=1 @dd:[[1,0],[-1,0],[0,1],[0,-1]]{ni=c[0]+dd[0] nj=c[1]+dd[1] if(ni>=0&&ni<h&&nj>=0&&nj<w){if(g[ni][nj]!=\"#\"&&d[ni][nj]<0){d[ni][nj]=d[c[0]][c[1]]+1 q.push([ni,nj])}}}}\nprint(d[ei][ej])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 229,
+   "prompt_tokens": 1027
+  },
+  {
+   "task": "shortest_path",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "P=split(input(),\" | \") E=[]\n@e:split(P[0],\",\"){a=split(e,\":\") n=split(a[0],\"-\") E.push([n[0],n[1],int(a[1])])}\nq=split(P[1],\" \") dist=[:] dist[q[0]]=0 B=1000000000\n@r:0..len(E){@e:E{a=dist[e[0]]??B b=dist[e[1]]??B if(a+e[2]<b){dist[e[1]]=a+e[2]} if(b+e[2]<a){dist[e[0]]=b+e[2]}}}\nres=dist[q[1]]??-1\nprint(res)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 163,
+   "prompt_tokens": 1038
+  },
+  {
+   "task": "bank",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "bal=[:]\n@c:split(input(),\",\"){p=split(c,\"\")\nif(p[0]==\"dep\"){bal[p[1]]=(bal[p[1]]??0)+int(p[2])}\nif(p[0]==\"wd\"){a=int(p[2]) bal[p[1]]=bal[p[1]]??0 if(bal[p[1]]>=a){bal[p[1]]=bal[p[1]]-a}}\nif(p[0]==\"tr\"){a=int(p[3]) bal[p[1]]=bal[p[1]]??0 bal[p[2]]=bal[p[2]]??0 if(bal[p[1]]>=a){bal[p[1]]=bal[p[1]]-a bal[p[2]]=bal[p[2]]+a}}}\nprint(join([k+\"=\"+str(bal[k]) @k:sort(keys(bal))],\" \"))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 187,
+   "prompt_tokens": 1058
+  },
+  {
+   "task": "merge_intervals",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "iv=sortby([split(x,\"-\")|:int(_) @x:split(input(),\",\")],\\v.v[0])\nr=[iv[0]]\n@v:iv[1..]{k=len(r)-1 if(v[0]<=r[k][1]){r[k][1]=max(r[k][1],v[1])}else{r.push(v)}}\nprint(join([str(v[0])+\"-\"+str(v[1]) @v:r],\",\"))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 103,
+   "prompt_tokens": 1053
+  },
+  {
+   "task": "wrap",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "p=split(input(),\"\") W=int(p[0]) ws=p[1..] cur=\"\" lines=[]\n@w:ws{if(cur==\"\"){cur=w}else{if(len(cur)+1+len(w)<=W){cur=cur+\" \"+w}else{lines.push(cur) cur=w}}}\nlines.push(cur)\nprint(join(lines,\"|\"))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 72,
+   "prompt_tokens": 1036
+  },
+  {
+   "task": "matmul",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "P=split(input(),\" | \")\nA=[[int(x) @x:split(r,\"\")] @r:split(P[0],\";\")] B=[[int(x) @x:split(r,\"\")] @r:split(P[1],\";\")]\nn=len(A) m=len(B[0]) k=len(B)\nC=[[sum([A[i][t]*B[t][j] @t:0..<k]) @j:0..<m] @i:0..<n]\nprint(join([join([str(x) @x:r],\" \") @r:C],\";\"))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 119,
+   "prompt_tokens": 1021
+  },
+  {
+   "task": "lru",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 2,
+   "codes": [
+    "w=split(input(),\" \") cap=int(w[0]) rest=join(w[1..],\" \") ks=[] m=[:] out=[]\n@c:split(rest,\",\"){p=split(c,\"\")\nif(p[0]==\"put\"){if(contains(ks,p[1])){ks=ks|?_!=p[1]}else{if(len(ks)>=cap){ks=ks[1..]}} ks.push(p[1]) m[p[1]]=int(p[2])}\nif(p[0]==\"get\"){if(contains(ks,p[1])){out.push(m[p[1]]) ks=ks|?_!=p[1] ks.push(p[1])}else{out.push(-1)}}}\nif(len(out)>0){print(join([str(x) @x:out],\" \"))}\n",
+    "w=split(input(),\" \") cap=int(w[0]) rest=join(w[1..],\" \") ks=[] m=[:] out=[]\n@c:split(rest,\",\"){p=split(c,\"\")\nif(p[0]==\"put\"){if(contains(ks,p[1])){ks=ks|?_!=p[1]}else{if(len(ks)>=cap){ks=ks[1..]}} ks.push(p[1]) m[p[1]]=int(p[2])}\nif(p[0]==\"get\"){if(contains(ks,p[1])){out.push(m[p[1]]) ks=ks|?_!=p[1] ks.push(p[1])}else{out.push(-1)}}}\nif(len(out)>0){print(join([str(x) @x:out],\" \"))}else{print(\"none\")}\n"
+   ],
+   "errors": [
+    "For input:\n3 put k 1\nThe program printed:\n\nExpected:\nnone"
+   ],
+   "completion_tokens": 346,
+   "prompt_tokens": 2360
+  },
+  {
+   "task": "brackets",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s=input() st=[] pairs=[\")\":\"(\",\"]\":\"[\",\"}\":\"{\"] bad=-1\n@i,c:chars(s){if(contains([\"(\",\"[\",\"{\"],c)){st.push(c)}else{p=pairs[c]??\"\" if(p!=\"\"){ok=0 if(len(st)>0){if(st[len(st)-1]==p){ok=1}} if(ok==0){bad=i @^} st=st[..<len(st)-1]}}}\nif(bad>=0){print(bad)}else{if(len(st)>0){print(len(s))}else{print(\"yes\")}}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 131,
+   "prompt_tokens": 1032
+  },
+  {
+   "task": "inventory",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "q=[:] t=[:]\n@e:split(input(),\",\"){p=split(e,\":\") q[p[0]]=(q[p[0]]??0)+int(p[1]) t[p[0]]=(t[p[0]]??0)+int(p[1])*int(p[2])}\nns=sort(keys(q)) ix=[:] n=len(ns)\n@i,k:ns{ix[k]=i}\n@k:sortby(ns,\\k.ix[k]-t[k]*(n+1)){print(k,q[k],t[k])}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 118,
+   "prompt_tokens": 1043
+  },
+  {
+   "task": "sudoku",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "d=[int(c) @c:chars(input())] gs=[]\n@a:0..<9{r=[] c=[] b=[] @j:0..<9{r.push(a*9+j) c.push(j*9+a) b.push((a/3*3+j/3)*9+a%3*3+j%3)} gs.push(r) gs.push(c) gs.push(b)}\nbad=0\n@g:gs{if(len(unique([d[x] @x:g]))!=9){bad=1}}\nprint(bad==0?\"valid\":\"invalid\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 118,
+   "prompt_tokens": 1035
+  },
+  {
+   "task": "factorize",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n=int(input()) res=[] p=2\n@p*p<=n{k=0 @n%p==0{n=n/p k+=1} if(k>1){res.push(str(p)+\"^\"+str(k))}else{if(k==1){res.push(str(p))}} p+=1}\nif(n>1){res.push(str(n))}\nprint(join(res,\" \"))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 80,
+   "prompt_tokens": 1029
+  },
+  {
+   "task": "lcs",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "p=split(input(),\"\") a=chars(p[0]) b=chars(p[1])\ndp=[[0 @j:0..len(b)] @i:0..len(a)]\n@i:1..len(a){@j:1..len(b){if(a[i-1]==b[j-1]){dp[i][j]=dp[i-1][j-1]+1}else{dp[i][j]=max(dp[i-1][j],dp[i][j-1])}}}\nprint(dp[len(a)][len(b)])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 114,
+   "prompt_tokens": 986
+  },
+  {
+   "task": "anagram_groups",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "g=[:]\n@w:split(input(),\"\"){k=join(sort(chars(w)),\"\") l=g[k]??[] l.push(w) g[k]=l}\nrows=sort([join(sort(g[k]),\" \") @k:keys(g)])\n@r:rows{print(r)}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 60,
+   "prompt_tokens": 1030
+  },
+  {
+   "task": "knapsack",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "p=split(input(),\" \") cap=int(p[0]) dp=[0 @i:0..cap]\n@e:split(p[1],\",\"){x=split(e,\":\") w=int(x[0]) v=int(x[1]) @j:0..cap{c=cap-j if(c>=w){dp[c]=max(dp[c],dp[c-w]+v)}}}\nprint(dp[cap])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 86,
+   "prompt_tokens": 1030
+  },
+  {
+   "task": "queens",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "q(n,qs)={r=len(qs) r==n?^1; t=0 @c:0..<n{ok=1 @i,x:qs{if(x==c||abs(x-c)==r-i){ok=0}} if(ok==1){nq=qs nq.push(c) t+=q(n,nq)}} t}\nprint(q(int(input()),[]))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 82,
+   "prompt_tokens": 999,
+   "run_seconds": 0.047
+  }
+ ]
+}

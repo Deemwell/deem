@@ -1,0 +1,6 @@
+xs=[] @i:0..<3{xs+=[float(i)]} print(xs)
+m=[:] m["k"]=[1] print(m)
+f(x)=x*2 print(f(2), f(2.5))
+z=1 w=z*1.5 print(w)
+empty:[int]=[] print(empty, len(empty), type(empty), type(1.0), type([["a":1]]))
+id(x)=x print(id(1), id("s"), id([true]))

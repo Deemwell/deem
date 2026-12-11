@@ -1,0 +1,376 @@
+{
+ "summary": {
+  "suite": "40",
+  "tasks": 40,
+  "all_right": 40,
+  "inputs_right": "80/80",
+  "answer_tokens_all": 635,
+  "c0_code_tokens_all": 766,
+  "on_right_tasks": {
+   "answer_tokens": 635,
+   "c0_code_tokens": 766
+  }
+ },
+ "rows": [
+  {
+   "task": "reverse_words",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 13,
+   "c0_code_tokens": 4,
+   "input_chars": 25
+  },
+  {
+   "task": "vowel_count",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 22,
+   "c0_code_tokens": 21,
+   "input_chars": 33
+  },
+  {
+   "task": "palindrome",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 10,
+   "input_chars": 14
+  },
+  {
+   "task": "caesar",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 15,
+   "c0_code_tokens": 22,
+   "input_chars": 28
+  },
+  {
+   "task": "most_common_letter",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 23,
+   "input_chars": 31
+  },
+  {
+   "task": "capitalize",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 15,
+   "c0_code_tokens": 14,
+   "input_chars": 27
+  },
+  {
+   "task": "rle",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 18,
+   "c0_code_tokens": 17,
+   "input_chars": 21
+  },
+  {
+   "task": "longest_word",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 8,
+   "input_chars": 26
+  },
+  {
+   "task": "anagram",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 19,
+   "input_chars": 27
+  },
+  {
+   "task": "unique_chars",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 7,
+   "input_chars": 21
+  },
+  {
+   "task": "fizzbuzz",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 20,
+   "c0_code_tokens": 35,
+   "input_chars": 4
+  },
+  {
+   "task": "gcd_lcm",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 16,
+   "c0_code_tokens": 15,
+   "input_chars": 14
+  },
+  {
+   "task": "digit_sum",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 7,
+   "input_chars": 15
+  },
+  {
+   "task": "fib_n",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 17,
+   "c0_code_tokens": 5,
+   "input_chars": 5
+  },
+  {
+   "task": "binary",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 14,
+   "c0_code_tokens": 7,
+   "input_chars": 6
+  },
+  {
+   "task": "perfect_numbers",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 16,
+   "c0_code_tokens": 28,
+   "input_chars": 6
+  },
+  {
+   "task": "collatz_steps",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 34,
+   "input_chars": 4
+  },
+  {
+   "task": "is_prime",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 11,
+   "input_chars": 10
+  },
+  {
+   "task": "count_primes",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 19,
+   "c0_code_tokens": 16,
+   "input_chars": 10
+  },
+  {
+   "task": "collatz_longest",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 17,
+   "c0_code_tokens": 57,
+   "input_chars": 9
+  },
+  {
+   "task": "sum_sq_mod",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 14,
+   "c0_code_tokens": 15,
+   "input_chars": 11
+  },
+  {
+   "task": "two_sum",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 14,
+   "c0_code_tokens": 50,
+   "input_chars": 27
+  },
+  {
+   "task": "dedupe",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 16,
+   "c0_code_tokens": 3,
+   "input_chars": 23
+  },
+  {
+   "task": "second_largest",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 13,
+   "c0_code_tokens": 18,
+   "input_chars": 20
+  },
+  {
+   "task": "rotate",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 18,
+   "c0_code_tokens": 22,
+   "input_chars": 23
+  },
+  {
+   "task": "max_subarray",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 13,
+   "c0_code_tokens": 4,
+   "input_chars": 30
+  },
+  {
+   "task": "prefix_sums",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 19,
+   "c0_code_tokens": 3,
+   "input_chars": 17
+  },
+  {
+   "task": "merge_sorted",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 22,
+   "c0_code_tokens": 19,
+   "input_chars": 33
+  },
+  {
+   "task": "moving_avg",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 16,
+   "c0_code_tokens": 17,
+   "input_chars": 26
+  },
+  {
+   "task": "binary_search",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 13,
+   "c0_code_tokens": 10,
+   "input_chars": 24
+  },
+  {
+   "task": "transpose",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 22,
+   "c0_code_tokens": 27,
+   "input_chars": 23
+  },
+  {
+   "task": "row_sums",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 16,
+   "c0_code_tokens": 14,
+   "input_chars": 25
+  },
+  {
+   "task": "word_freq",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 28,
+   "c0_code_tokens": 35,
+   "input_chars": 47
+  },
+  {
+   "task": "group_first_letter",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 20,
+   "c0_code_tokens": 30,
+   "input_chars": 37
+  },
+  {
+   "task": "median",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 34,
+   "input_chars": 13
+  },
+  {
+   "task": "mode",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 27,
+   "input_chars": 19
+  },
+  {
+   "task": "sort_by_len",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 16,
+   "c0_code_tokens": 10,
+   "input_chars": 32
+  },
+  {
+   "task": "histogram",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 20,
+   "c0_code_tokens": 31,
+   "input_chars": 26
+  },
+  {
+   "task": "range_stats",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 21,
+   "c0_code_tokens": 9,
+   "input_chars": 16
+  },
+  {
+   "task": "dot_product",
+   "all_right": true,
+   "right": 2,
+   "inputs": 2,
+   "answer_tokens": 12,
+   "c0_code_tokens": 28,
+   "input_chars": 28
+  }
+ ]
+}

@@ -1,0 +1,539 @@
+{
+ "suite": "40",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "final_opus",
+ "pack": "spec/prompt_concepts.txt",
+ "summary": {
+  "solved": "40/40",
+  "solved_dev": "20/20",
+  "solved_test": "20/20",
+  "first_try": 40,
+  "completion_tokens_est": 2170,
+  "prompt_tokens_est": 4122
+ },
+ "results": [
+  {
+   "task": "reverse_words",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "w = input().split()\nprint(\" \".join(reversed(w)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 14,
+   "prompt_tokens": 91
+  },
+  {
+   "task": "vowel_count",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "for w in input().split():\n    print(w, sum(1 for c in w.lower() if c in \"aeiou\"))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 27,
+   "prompt_tokens": 116
+  },
+  {
+   "task": "palindrome",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s = input().strip().lower()\nprint(\"yes\" if s == s[::-1] else \"no\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 23,
+   "prompt_tokens": 83
+  },
+  {
+   "task": "caesar",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "line = input()\nparts = line.strip().split(\" \", 1)\nk = int(parts[0])\ntext = parts[1] if len(parts) > 1 else \"\"\nout = []\nfor c in text:\n    if 'a' <= c <= 'z':\n        out.append(chr((ord(c) - 97 + k) % 26 + 97))\n    else:\n        out.append(c)\nprint(\"\".join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 91,
+   "prompt_tokens": 117
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s = input().lower()\ncnt = {}\nfor c in s:\n    if 'a' <= c <= 'z':\n        cnt[c] = cnt.get(c, 0) + 1\nbest = None\nfor c in sorted(cnt):\n    if best is None or cnt[c] > cnt[best]:\n        best = c\nprint(best if best is not None else \"\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 79,
+   "prompt_tokens": 100
+  },
+  {
+   "task": "capitalize",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "w = input().split(\" \")\nprint(\" \".join(x[:1].upper() + x[1:] for x in w))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 27,
+   "prompt_tokens": 91
+  },
+  {
+   "task": "rle",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s = input().strip()\nout = []\ni = 0\nwhile i < len(s):\n    j = i\n    while j < len(s) and s[j] == s[i]:\n        j += 1\n    out.append(s[i] + str(j - i))\n    i = j\nprint(\"\".join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 69,
+   "prompt_tokens": 113
+  },
+  {
+   "task": "longest_word",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "w = input().split()\nbest = \"\"\nfor x in w:\n    if len(x) > len(best):\n        best = x\nprint(best)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 31,
+   "prompt_tokens": 90
+  },
+  {
+   "task": "anagram",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "p = input().split()\na = p[0].lower() if len(p) > 0 else \"\"\nb = p[1].lower() if len(p) > 1 else \"\"\nprint(\"yes\" if sorted(a) == sorted(b) else \"no\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 56,
+   "prompt_tokens": 93
+  },
+  {
+   "task": "unique_chars",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s = input()\nseen = set()\nout = []\nfor c in s:\n    if c not in seen:\n        seen.add(c)\n        out.append(c)\nprint(\"\".join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 39,
+   "prompt_tokens": 86
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\nfor i in range(1, n + 1):\n    if i % 15 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 70,
+   "prompt_tokens": 135
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import math\na, b = map(int, input().split())\ng = math.gcd(a, b)\nprint(g, a // g * b)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 32,
+   "prompt_tokens": 89
+  },
+  {
+   "task": "digit_sum",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s = input().strip()\nprint(sum(int(c) for c in s if c.isdigit()))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 20,
+   "prompt_tokens": 78
+  },
+  {
+   "task": "fib_n",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\na, b = 0, 1\nfor _ in range(n):\n    a, b = b, a + b\nprint(a)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 35,
+   "prompt_tokens": 92
+  },
+  {
+   "task": "binary",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\nprint(bin(n)[2:])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 11,
+   "prompt_tokens": 83
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\nknown = [6, 28, 496, 8128, 33550336, 8589869056, 137438691328, 2305843008139952128]\nr = [str(x) for x in known if x <= n]\nprint(\" \".join(r) if r else \"none\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 73,
+   "prompt_tokens": 100
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\ns = 0\nwhile n != 1:\n    n = n // 2 if n % 2 == 0 else 3 * n + 1\n    s += 1\nprint(s)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 49,
+   "prompt_tokens": 99
+  },
+  {
+   "task": "is_prime",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\np = n >= 2\ni = 2\nwhile p and i * i <= n:\n    if n % i == 0:\n        p = False\n    i += 1\nprint(\"yes\" if p else \"no\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 56,
+   "prompt_tokens": 81
+  },
+  {
+   "task": "count_primes",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\nsieve = bytearray([1]) * n\nsieve[0:2] = b\"\\x00\\x00\"\ni = 2\nwhile i * i < n:\n    if sieve[i]:\n        sieve[i*i::i] = bytearray(len(range(i*i, n, i)))\n    i += 1\nc = 0\nlast = 0\nfor k in range(n):\n    if sieve[k]:\n        c += 1\n        last = k\nprint(c, last)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 110,
+   "prompt_tokens": 93,
+   "run_seconds": 0.2644
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\ncache = {1: 0}\ndef steps(x):\n    path = []\n    while x not in cache:\n        path.append(x)\n        x = x // 2 if x % 2 == 0 else 3 * x + 1\n    s = cache[x]\n    for y in reversed(path):\n        s += 1\n        cache[y] = s\n    return s\nbest, bs = 1, 0\nfor i in range(1, n + 1):\n    s = steps(i)\n    if s > bs:\n        best, bs = i, s\nprint(best, bs)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 135,
+   "prompt_tokens": 110,
+   "run_seconds": 0.4286
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\nprint(sum((i * i) % 7 for i in range(n)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 21,
+   "prompt_tokens": 89,
+   "run_seconds": 1.4125
+  },
+  {
+   "task": "two_sum",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "v = list(map(int, input().split()))\nt = v[0]\na = v[1:]\npos = {}\nfor idx, x in enumerate(a):\n    pos.setdefault(x, []).append(idx)\nimport bisect\nans = None\nfor i in range(len(a)):\n    need = t - a[i]\n    if need in pos:\n        lst = pos[need]\n        k = bisect.bisect_right(lst, i)\n        if k < len(lst):\n            ans = (i, lst[k])\n            break\nprint(f\"{ans[0]} {ans[1]}\" if ans else \"none\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 128,
+   "prompt_tokens": 132
+  },
+  {
+   "task": "dedupe",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "seen = set()\nout = []\nfor x in input().split():\n    v = int(x)\n    if v not in seen:\n        seen.add(v)\n        out.append(str(v))\nprint(\" \".join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 44,
+   "prompt_tokens": 105
+  },
+  {
+   "task": "second_largest",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "v = sorted(set(map(int, input().split())), reverse=True)\nprint(v[1] if len(v) >= 2 else \"none\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 31,
+   "prompt_tokens": 96
+  },
+  {
+   "task": "rotate",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "v = list(map(int, input().split()))\nk = v[0]\na = v[1:]\nif a:\n    k %= len(a)\n    a = a[len(a) - k:] + a[:len(a) - k]\nprint(\" \".join(map(str, a)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 59,
+   "prompt_tokens": 117
+  },
+  {
+   "task": "max_subarray",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a = list(map(int, input().split()))\nbest = a[0]\ncur = 0\nfor x in a:\n    cur = max(x, cur + x)\n    best = max(best, cur)\nprint(best)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 47,
+   "prompt_tokens": 101
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s = 0\nout = []\nfor x in input().split():\n    s += int(x)\n    out.append(str(s))\nprint(\" \".join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 33,
+   "prompt_tokens": 92
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "line = input()\nl, _, r = line.partition(\"|\")\na = list(map(int, l.split()))\nb = list(map(int, r.split()))\ni = j = 0\nout = []\nwhile i < len(a) and j < len(b):\n    if a[i] <= b[j]:\n        out.append(a[i]); i += 1\n    else:\n        out.append(b[j]); j += 1\nout += a[i:] + b[j:]\nprint(\" \".join(map(str, out)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 105,
+   "prompt_tokens": 124
+  },
+  {
+   "task": "moving_avg",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "v = list(map(int, input().split()))\nk = v[0]\na = v[1:]\nout = []\nif k > 0:\n    s = sum(a[:k])\n    for i in range(k, len(a) + 1):\n        if i > k:\n            s += a[i - 1] - a[i - 1 - k]\n        out.append(str(s // k))\nprint(\" \".join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 91,
+   "prompt_tokens": 119
+  },
+  {
+   "task": "binary_search",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "v = list(map(int, input().split()))\nt = v[0]\na = v[1:]\nlo, hi = 0, len(a) - 1\nans = -1\nwhile lo <= hi:\n    m = (lo + hi) // 2\n    if a[m] == t:\n        ans = m\n        break\n    if a[m] < t:\n        lo = m + 1\n    else:\n        hi = m - 1\nprint(ans)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 104,
+   "prompt_tokens": 109
+  },
+  {
+   "task": "transpose",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "rows = [r.split() for r in input().strip().split(\";\")]\nrows = [r for r in rows if r]\ncols = len(rows[0]) if rows else 0\nprint(\";\".join(\" \".join(r[c] for r in rows) for c in range(cols)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 61,
+   "prompt_tokens": 124
+  },
+  {
+   "task": "row_sums",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "rows = input().strip().split(\";\")\nprint(\" \".join(str(sum(int(x) for x in r.split())) for r in rows))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 29,
+   "prompt_tokens": 99
+  },
+  {
+   "task": "word_freq",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "w = input().split()\ncnt = {}\nfirst = {}\nfor i, x in enumerate(w):\n    cnt[x] = cnt.get(x, 0) + 1\n    if x not in first:\n        first[x] = i\norder = sorted(cnt, key=lambda x: (-cnt[x], first[x]))\nfor x in order[:3]:\n    print(x, cnt[x])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 80,
+   "prompt_tokens": 131
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "cnt = {}\nfor x in input().split():\n    cnt[x[0]] = cnt.get(x[0], 0) + 1\nfor c in sorted(cnt):\n    print(f\"{c}:{cnt[c]}\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 46,
+   "prompt_tokens": 121
+  },
+  {
+   "task": "median",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a = sorted(map(int, input().split()))\nn = len(a)\nif n % 2 == 1:\n    print(a[n // 2])\nelse:\n    print((a[n // 2 - 1] + a[n // 2]) // 2)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 57,
+   "prompt_tokens": 96
+  },
+  {
+   "task": "mode",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "cnt = {}\nfor x in input().split():\n    v = int(x)\n    cnt[v] = cnt.get(v, 0) + 1\nprint(min(cnt, key=lambda v: (-cnt[v], v)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 46,
+   "prompt_tokens": 93
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "w = input().split()\nprint(\" \".join(sorted(w, key=lambda x: (len(x), x))))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 23,
+   "prompt_tokens": 92
+  },
+  {
+   "task": "histogram",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "cnt = {}\nfor x in input().split():\n    b = int(x) // 10 * 10\n    cnt[b] = cnt.get(b, 0) + 1\nfor b in sorted(cnt):\n    print(f\"{b}:{cnt[b]}\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 55,
+   "prompt_tokens": 144
+  },
+  {
+   "task": "range_stats",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a = list(map(int, input().split()))\nprint(min(a), max(a), sum(a))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 20,
+   "prompt_tokens": 99
+  },
+  {
+   "task": "dot_product",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "l, _, r = input().partition(\"|\")\na = list(map(int, l.split()))\nb = list(map(int, r.split()))\nprint(sum(x * y for x, y in zip(a, b)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 43,
+   "prompt_tokens": 99
+  }
+ ]
+}

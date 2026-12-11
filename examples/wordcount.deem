@@ -1,0 +1,4 @@
+// word frequency, top 3 — the same task costs ~76 tokens in Python, ~61 in Deem
+text="the cat and the hat and the bat sat on the mat"
+c=[:] @w:split(text,""){c[w]=(c[w]??0)+1}
+@w:sortby(keys(c),\k.-c[k])[0..<3]{print(w,c[w])}

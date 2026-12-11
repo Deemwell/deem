@@ -1,0 +1,5 @@
+p="deem_bench_file.tmp" n=200000
+write(p,join(0..<n|:"{_},item{_},{_*7%1000}","\n")+"\n")
+total=0 cnt=0
+@l:lines(p){f=split(l,",") v=int(f[2]) v>500?{total+=v cnt+=1}}
+print(cnt, total)

@@ -1,0 +1,39 @@
+// LLVM path: arrays updated in place through a pointer kept in locals (one owner per loop),
+// copy-on-write when the array is shared, and counted loops without bounds checks
+alias(x,n)={y=x @i:0..<n{x[i]=x[i]*2 y[i]+=1} x[0]+y[0]*1000+x[n-1]*100000+y[n-1]*10000000}
+sieve(n,p)={i=2 @i*i<=n{p[i]?{j=i*i @j<=n{p[j]=false j+=i}} i+=1} p}
+grow(x,n)={@i:0..<n{x=push(x,i*i) x[i]+=1} sum(x)}
+neg(x,n)={@i:1..n{x[-i]+=i x[i]+=1} x}
+axpy(a,x,y)={@j:0..<len(x){y[j]+=a*x[j]} y}
+both(a,b)={@i:0..<len(a){a[i]+=1 b[i]+=10} a[0]*100+b[0]}
+strs(s)={@i:0..<len(s){s[i]=s[i]+"!"} s}
+keepit(a)={k=[a] @i:0..<len(a){a[i]=-a[i]} [k[0][0], a[0]]}
+stride(a,s)={j=0 @j<len(a){a[j]+=1 j+=s} a}
+upto(a,n)={j=1 @j<=n{a[j]=a[j-1]+j j+=1} a}
+count(p)={c=0 last=-1 @k:0..<len(p){p[k]?{c+=1 last=k}} [c, last]}
+p0=fill(31,true) p0[0]=false p0[1]=false
+q=sieve(30,p0)
+print(sum(q|:int(_)), p0[7], q[7], q[9], count(q), count(p0))
+w=fill(6,3)
+print(alias(w,6), w[0], w[5])
+print(grow(fill(0,0),8), grow([5,6],3))
+m=fill(6,0)
+print(neg(m,4), m[1])
+x=fill(5,1.0) y=fill(5,0.5)
+z=axpy(2.0,x,y)
+print(y[0], z[4], x[2])
+t=[1,2,3]
+print(both(t,t), t)
+s=["a","b"] print(strs(s), s)
+print(keepit([4,5]))
+print(stride(fill(7,0),3), stride(fill(7,0),1), stride([],2))
+u=fill(6,0) print(upto(u,5), u)
+n=5
+a=(0..<n)|:{i=_ (0..<n)|:float((i*_)%7+1)}
+b=(0..<n)|:{i=_ (0..<n)|:float((i+_)%5+1)}
+c=fill(n,fill(n,0.0))
+@i:0..<n{ai=a[i] row=fill(n,0.0) @k:0..<n{aik=ai[k] bk=b[k] @j:0..<n{row[j]+=aik*bk[j]}} c[i]=row}
+print(c, a[1])
+g=fill(3,fill(3,0)) h=g @i:0..<3{r=g[i] r[i]=i+1 g[i]=r} print(g, h)
+f=[true,false,true] f2=f @i:0..<3{f[i]=!f[i]} print(f, f2)
+acc=0 @i:0..<4{v=fill(i+1,i) v[i]+=1 acc+=sum(v)} print(acc)

@@ -1,0 +1,6 @@
+work(x)={s=0 @i:0..<200{s+=(x*i)%7} s}
+xs=0..<20000|:work(_)
+print(len(xs), xs|sum, xs[123])
+fib(n)=n<2?n:fib(n-1)+fib(n-2)
+a=fib(20) b=fib(21) c=fib(22) print(a+b+c)
+ys=[1,2,3]|:_*2 print(ys)

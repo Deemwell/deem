@@ -1,0 +1,3 @@
+r=[] l=read() @l!=""{m=[:] @p:split(l,"; "){k,v=split(p,"=") m[k]=v} r.push(m) l=read()}
+@m:sortby(r,\m.int(m["age"])){print("{m["name"]} ({m["age"]}) {m["city"]}")}
+print(fmtf(float(sum(r|:int(_["age"])))/float(len(r)),1))

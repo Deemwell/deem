@@ -1,0 +1,6 @@
+// bounds checks stay when the proof does not hold (constant-length arrays, loop bound one too large)
+off1()={p=fill(10,0) j=0 @j<=10{p[j]=1 j+=1} sum(p)}
+big2()={p=fill(5,0) @i:0..<6{p[i]=i} sum(p)}
+okb()={p=fill(10,0) j=0 @j<10{p[j]=1 j+=1} sum(p)}
+neg2()={p=fill(5,1) i=0 @i<6{p[i-1]=2 i+=1} sum(p)}
+print(okb(), off1()??-1, big2()??-2, neg2()??-3)

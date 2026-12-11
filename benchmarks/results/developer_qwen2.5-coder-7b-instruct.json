@@ -1,0 +1,302 @@
+{
+ "model": "qwen2.5-coder-7b-instruct",
+ "base": "http://localhost:1234/v1",
+ "temperature": 0.0,
+ "attempts": 3,
+ "feedback": "human",
+ "grammar": false,
+ "summary": {
+  "aix": {
+   "success_rate": 0.5,
+   "first_try_success": 0.375,
+   "mean_attempts": 2.19,
+   "completion_tokens": 2210,
+   "prompt_tokens": 28797,
+   "gen_seconds": 128.1
+  }
+ },
+ "results": [
+  {
+   "task": "fizzbuzz",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 715,
+   "completion_tokens": 43,
+   "gen_seconds": 4.06,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "@i:1..30{print(i%3==0&&i%5==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i)}\n"
+   ],
+   "final_code": "@i:1..30{print(i%3==0&&i%5==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i)}\n",
+   "code_chars": 73
+  },
+  {
+   "task": "reverse_words",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2388,
+   "completion_tokens": 120,
+   "gen_seconds": 9.4,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:109: expected `,` or `)` in argument list, found `=`. expected one of: , )",
+    "error E0201 at 1:109: expected `,` or `)` in argument list, found `=`. expected one of: , )",
+    "error E0201 at 1:109: expected `,` or `)` in argument list, found `=`. expected one of: , )"
+   ],
+   "codes": [
+    "s=\"the quick brown fox jumps\" words=@x:split(s,\" \"){words} @i:0..<len(words){print(words[len(words)-1-i],end=\" \")}\n",
+    "s=\"the quick brown fox jumps\" words=@x:split(s,\" \"){words} @i:0..<len(words){print(words[len(words)-1-i],end=\" \")}\n",
+    "s=\"the quick brown fox jumps\" words=@x:split(s,\" \"){words} @i:0..<len(words){print(words[len(words)-1-i],end=\" \")}\n"
+   ]
+  },
+  {
+   "task": "word_freq",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2508,
+   "completion_tokens": 213,
+   "gen_seconds": 11.41,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:145: unknown variable `k`",
+    "error E0402 at 1:145: unknown variable `k`",
+    "error E0402 at 1:145: unknown variable `k`"
+   ],
+   "codes": [
+    "c=[:] @w:split(\"the cat and the hat and the bat sat on the mat\",\"\"){c[w]=(c[w]??0)+1} @k:sortby(keys(c),\\k.-c[k]){print(k,c[k])} @i:0..<3{print(k[i],c[k][i])}\n",
+    "c=[:] @w:split(\"the cat and the hat and the bat sat on the mat\",\"\"){c[w]=(c[w]??0)+1} @k:sortby(keys(c),\\k.-c[k]){print(k,c[k])} @i:0..<3{print(k[i],c[k][i])}\n",
+    "c=[:] @w:split(\"the cat and the hat and the bat sat on the mat\",\"\"){c[w]=(c[w]??0)+1} @k:sortby(keys(c),\\k.-c[k]){print(k,c[k])} @i:0..<3{print(k[i],c[k][i])}\n"
+   ]
+  },
+  {
+   "task": "two_sum",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2688,
+   "completion_tokens": 220,
+   "gen_seconds": 11.6,
+   "success": false,
+   "errors": [
+    "error E0306 at 1:23: `two_sum` returns ?17 here, but [int] elsewhere. hint: all `^` returns and the final expression must have the same type",
+    "error E0306 at 1:23: `two_sum` returns ?17 here, but [int] elsewhere. hint: all `^` returns and the final expression must have the same type",
+    "error E0306 at 1:23: `two_sum` returns ?17 here, but [int] elsewhere. hint: all `^` returns and the final expression must have the same type"
+   ],
+   "codes": [
+    "two_sum(nums, target)={m=[] @i:0..<len(nums){@j:0..<i{nums[i]+nums[j]==target?^[j,i]}} -1} print(two_sum([2,7,11,15], 9)) print(two_sum([3,2,4], 6))\n",
+    "two_sum(nums, target)={m=[] @i:0..<len(nums){@j:0..<i{nums[i]+nums[j]==target?^[j,i]}} -1} print(two_sum([2,7,11,15], 9)) print(two_sum([3,2,4], 6))\n",
+    "two_sum(nums, target)={m=[] @i:0..<len(nums){@j:0..<i{nums[i]+nums[j]==target?^[j,i]}} -1} print(two_sum([2,7,11,15], 9)) print(two_sum([3,2,4], 6))\n"
+   ]
+  },
+  {
+   "task": "binary_search",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 722,
+   "completion_tokens": 93,
+   "gen_seconds": 4.19,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "bs(a,t)={lo=0 hi=len(a)-1 @lo<=hi{m=(lo+hi)/2 a[m]==t?^m; a[m]<t?lo=m+1:hi=m-1} -1}\nprint(bs([1,3,5,7,9,11,13],9),bs([1,3,5,7,9,11,13],4))\n"
+   ],
+   "final_code": "bs(a,t)={lo=0 hi=len(a)-1 @lo<=hi{m=(lo+hi)/2 a[m]==t?^m; a[m]<t?lo=m+1:hi=m-1} -1}\nprint(bs([1,3,5,7,9,11,13],9),bs([1,3,5,7,9,11,13],4))\n",
+   "code_chars": 139
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 1499,
+   "completion_tokens": 77,
+   "gen_seconds": 6.26,
+   "success": true,
+   "errors": [
+    "error E0206 at 1:5: expected parameter name, found `48`. hint: parameters are plain names, optionally typed: `f(a,b:int)=...`"
+   ],
+   "codes": [
+    "gcd(48,18)=6 lcm(4,6)=12 lcm(21,6)=42\n",
+    "gcd(a,b)=b?gcd(b,a%b):a lcm(a,b)=a*b/gcd(a,b) print(gcd(48,18),lcm(4,6),lcm(21,6))\n"
+   ],
+   "final_code": "gcd(a,b)=b?gcd(b,a%b):a lcm(a,b)=a*b/gcd(a,b) print(gcd(48,18),lcm(4,6),lcm(21,6))\n",
+   "code_chars": 83
+  },
+  {
+   "task": "transpose",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 715,
+   "completion_tokens": 38,
+   "gen_seconds": 3.01,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "m=[[1,2,3],[4,5,6]] t=@j:0..<3{@i:0..<2{m[i][j]}} print(t)\n"
+   ],
+   "final_code": "m=[[1,2,3],[4,5,6]] t=@j:0..<3{@i:0..<2{m[i][j]}} print(t)\n",
+   "code_chars": 59
+  },
+  {
+   "task": "count_vowels",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2526,
+   "completion_tokens": 135,
+   "gen_seconds": 9.89,
+   "success": false,
+   "errors": [
+    "error E0213 at 1:20: expected `{` to start the loop body, found `,`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 1:20: expected `{` to start the loop body, found `,`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 1:20: expected `{` to start the loop body, found `,`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {"
+   ],
+   "codes": [
+    "@strs:\"Hello World\",\"AIX language\",\"rhythm\"{vowels=\"aeiou\";count=0 @c:strs{c.lower() in vowels?count+=1} print(strs,count)}\n",
+    "@strs:\"Hello World\",\"AIX language\",\"rhythm\"{vowels=\"aeiou\";count=0 @c:strs{c.lower() in vowels?count+=1} print(strs,count)}\n",
+    "@strs:\"Hello World\",\"AIX language\",\"rhythm\"{vowels=\"aeiou\";count=0 @c:strs{c.lower() in vowels?count+=1} print(strs,count)}\n"
+   ]
+  },
+  {
+   "task": "dedupe",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 717,
+   "completion_tokens": 32,
+   "gen_seconds": 3.02,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "r=[] @x:[3,1,3,2,1,5,2]{!contains(r,x)?r.push(x)} print(r)\n"
+   ],
+   "final_code": "r=[] @x:[3,1,3,2,1,5,2]{!contains(r,x)?r.push(x)} print(r)\n",
+   "code_chars": 59
+  },
+  {
+   "task": "caesar",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2596,
+   "completion_tokens": 263,
+   "gen_seconds": 12.58,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:51: operator `+` cannot combine str and ?0. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0313 at 1:127: str has no field `format`. hint: AIX has no methods on built-in types; call functions instead, e.g. `len(xs)` or `xs|len`",
+    "error E0417 at 1:127: built-in `str` cannot be used as a value. hint: to call it write `str(..)` with no space before `(`; to pass it as a value wrap it: `\\x.str(x)`"
+   ],
+   "codes": [
+    "caesar(s,n)={@i:0..<len(s){c=s[i] c>='a'&c<='z'?((c-'a'+n)%26+'a'):c}} encode(s,n)=caesar(s,n) decode(s,n)=caesar(s,-n) print(encode(\"hello world\",3),decode(\"khoor zruog\",-3))\n",
+    "caesar(s,n)={@i:0..<len(s){c=s[i] c>='a'&c<='z'?((c-'a'+n)%26+'a'):c}} encode(s,n)=caesar(s,n) decode(s,n)=caesar(s,-n) print(\"{0} {1}\".format(encode(\"hello world\",3),decode(\"khoor zruog\",-3)))\n",
+    "caesar(s,n)={@i:0..<len(s){c=s[i] c>='a'&c<='z'?((c-'a'+n)%26+'a'):c}} encode(s,n)=caesar(s,n) decode(s,n)=caesar(s,-n) print(str.format(\"{0} {1}\",encode(\"hello world\",3),decode(\"khoor zruog\",-3)))\n"
+   ]
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2697,
+   "completion_tokens": 285,
+   "gen_seconds": 12.89,
+   "success": false,
+   "errors": [
+    "error E0213 at 1:48: expected `{` to start the loop body, found `and`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 1:48: expected `{` to start the loop body, found `and`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 1:48: expected `{` to start the loop body, found `and`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {"
+   ],
+   "codes": [
+    "a=[1,4,9] b=[2,3,10,12] c=[] i=0 j=0 @i<len(a) and j<len(b){a[i]<=b[j]?{c.push(a[i]);i+=1}:c.push(b[j]);j+=1} @i<len(a){c.push(a[i]);i+=1} @j<len(b){c.push(b[j]);j+=1} print(c)\n",
+    "a=[1,4,9] b=[2,3,10,12] c=[] i=0 j=0 @i<len(a) and j<len(b){a[i]<=b[j]?{c.push(a[i]);i+=1}:c.push(b[j]);j+=1} @i<len(a){c.push(a[i]);i+=1} @j<len(b){c.push(b[j]);j+=1} print(c)\n",
+    "a=[1,4,9] b=[2,3,10,12] c=[] i=0 j=0 @i<len(a) and j<len(b){a[i]<=b[j]?{c.push(a[i]);i+=1}:c.push(b[j]);j+=1} @i<len(a){c.push(a[i]);i+=1} @j<len(b){c.push(b[j]);j+=1} print(c)\n"
+   ]
+  },
+  {
+   "task": "moving_average",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2574,
+   "completion_tokens": 171,
+   "gen_seconds": 10.5,
+   "success": true,
+   "errors": [
+    "The program ran but printed:\n[2.0, 3.0, 4.0]\nExpected:\n[2.0, 3.0, 4.0, 5.0]",
+    "The program ran but printed:\n[2.0, 3.0, 4.0]\nExpected:\n[2.0, 3.0, 4.0, 5.0]"
+   ],
+   "codes": [
+    "a=[1.0,2.0,3.0,4.0,5.0,6.0] m=[] @i:1..3{m.push((a[i-1]+a[i]+a[i+1])/3)} print(m)\n",
+    "a=[1.0,2.0,3.0,4.0,5.0,6.0] m=[] @i:0..<3{m.push((a[i]+a[i+1]+a[i+2])/3)} print(m)\n",
+    "a=[1.0,2.0,3.0,4.0,5.0,6.0] m=[] @i:0..<4{m.push((a[i]+a[i+1]+a[i+2])/3)} print(m)\n"
+   ],
+   "final_code": "a=[1.0,2.0,3.0,4.0,5.0,6.0] m=[] @i:0..<4{m.push((a[i]+a[i+1]+a[i+2])/3)} print(m)\n",
+   "code_chars": 83
+  },
+  {
+   "task": "perf_primes",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2644,
+   "completion_tokens": 321,
+   "gen_seconds": 13.7,
+   "success": false,
+   "errors": [
+    "error E0303 at 3:8: `filter` called with 1 argument(s). hint: signature: filter([T],(T)->bool)->[T]",
+    "error E0302 at 3:22: filter condition must be bool, found ?23",
+    "error E0302 at 3:22: filter condition must be bool, found ?23"
+   ],
+   "codes": [
+    "sieve=[:] @i:2..1999999{sieve[i]=1}\n@i:2..1999999{if(sieve[i]){@j:i*2..1999999 step i{sieve[j]=0}}}\nprimes=@i:2..1999999{sieve[i]?i:[]}|filter(_)\nprint(len(primes), primes[len(primes)-1])\n",
+    "sieve=[:] @i:2..1999999{sieve[i]=1}\n@i:2..1999999{if(sieve[i]){@j:i*2..1999999 step i{sieve[j]=0}}}\nprimes=@i:2..1999999{sieve[i]?i:[]}|filter(_,_>0)\nprint(len(primes), primes[len(primes)-1])\n",
+    "sieve=[:] @i:2..1999999{sieve[i]=1}\n@i:2..1999999{if(sieve[i]){@j:i*2..1999999 step i{sieve[j]=0}}}\nprimes=@i:2..1999999{sieve[i]?i:[]}|filter(_,_>0)\nprint(len(primes), primes[len(primes)-1])\n"
+   ]
+  },
+  {
+   "task": "perf_fib",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 716,
+   "completion_tokens": 27,
+   "gen_seconds": 2.84,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(32))\n"
+   ],
+   "final_code": "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(32))\n",
+   "code_chars": 46,
+   "run_seconds": 0.0131
+  },
+  {
+   "task": "perf_collatz",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 748,
+   "completion_tokens": 62,
+   "gen_seconds": 3.69,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "c=0 m=0 @n:1..299999{t=0 x=n @x!=1{t+=1 x=x%2==0?x/2:3*x+1} if(t>m){m=t c=n}} print(c, m)\n"
+   ],
+   "final_code": "c=0 m=0 @n:1..299999{t=0 x=n @x!=1{t+=1 x=x%2==0?x/2:3*x+1} if(t>m){m=t c=n}} print(c, m)\n",
+   "code_chars": 90,
+   "run_seconds": 0.121
+  },
+  {
+   "task": "perf_sumsq",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2344,
+   "completion_tokens": 110,
+   "gen_seconds": 9.08,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:7: unknown variable `xs`",
+    "error E0402 at 1:8: unknown variable `xs`",
+    "error E0402 at 1:8: unknown variable `xs`"
+   ],
+   "codes": [
+    "sq=@x:xs{x*x} sum=@x:xs{x} mod=(_%7) sum(@i:0..<10000000{sq(i)|mod})\n",
+    "sum=@x:xs{x} mod=(_%7) sum(@i:0..<10000000{(i*i)|mod})\n",
+    "sum=@x:xs{x} mod=(_%7) sum(@i:0..<10000000{(i*i)|mod})\n"
+   ]
+  }
+ ]
+}

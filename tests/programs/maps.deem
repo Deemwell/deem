@@ -1,0 +1,9 @@
+m=["a":1,"b":2]
+m["c"]=3 m["a"]+=10 print(m, len(m), m["a"], has(m,"b"), has(m,"z"))
+print(keys(m), vals(m), del(m,"b"))
+@k:m{print(k, m[k])}
+text="a b a c b a"
+cnt=[:] @w:split(text," "){cnt[w]=(cnt[w]??0)+1} print(cnt)
+sq=[:] @i:1..<4{sq[i]=i*i} print(sq, sq[2])
+e=[1:"one",2:"two"] print(e[2], e[3]??"none")
+nested=["x":[1,2]] nested["x"]+=[3] nested["x"][0]=9 print(nested)

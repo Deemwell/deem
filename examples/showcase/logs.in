@@ -1,0 +1,8 @@
+INFO web started
+ERROR db timeout
+INFO db connected
+WARN web slow response
+ERROR web crash
+ERROR db timeout
+INFO cache warm
+WARN cache miss

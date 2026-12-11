@@ -1,0 +1,7 @@
+sq(x)=x*x
+print(1..<6|:sq(_), (1..<11)|?_%2==0|:_*_|sum, [3,1,2]|sort|rev)
+print([1,2,3].map(\x.x+1), "a-b".split("-"), [1,2,3].len(), "x".upper())
+xs=[4,8,15,16,23,42] avg=sum(xs)/len(xs) print(avg, xs|?_>avg)
+r=(0..<5)|:\i.i*10 print(r)
+print([[1,2],[3,4]]|:(_|sum), ["a","bb"]|:(_|len))
+total=xs|fold(0,\a,x.a+x) print(total)

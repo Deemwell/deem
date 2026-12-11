@@ -1,0 +1,65 @@
+# Deem grammar for constrained decoding (llama.cpp GBNF; also usable with vLLM/Outlines
+# grammar backends). A model sampling under it cannot produce a syntactically invalid Deem
+# program. Covers the forms of spec/prompt_step9.txt (comprehensions, destructuring loop
+# heads, `x in xs`, slices, `x++`, multiple assignment, `=>` lambdas, `while`, `a if c else b`).
+#   llama-server ... ; request field "grammar": contents of this file
+
+root        ::= ws (item sep)* item? ws
+sep         ::= (ws ";" ws) | wsp
+item        ::= import | structdef | fndef | stmt
+import      ::= "#" (ident | string)
+structdef   ::= ident ws "{" ws (field (ws "," ws field)*)? ws "}"
+field       ::= ident ws ":" ws type
+fndef       ::= ident "(" ws (param (ws "," ws param)*)? ws ")" (ws ":" ws type)? ws "=" ws expr
+param       ::= ident (ws ":" ws type)?
+type        ::= ident | "[" ws type ws "]" | "[" ws type ws ":" ws type ws "]" | "(" ws (type (ws "," ws type)*)? ws ")" ws "->" ws type
+
+stmt        ::= loop | whileloop | block | targets ws "=" ws expr (ws "," ws expr)* | expr (ws assignop ws expr)? | ident ws ":" ws type ws "=" ws expr
+# `a,b=x,y`  `t,*rest=xs`
+targets     ::= ident (ws "," ws ("*" ident | ident))+
+assignop    ::= "=" | "+=" | "-=" | "*=" | "/=" | "%="
+block       ::= "{" ws (stmt (sep stmt)*)? ws "}"
+whileloop   ::= "while" wsp expr ws block
+
+expr        ::= lambda | arrow | condexpr
+lambda      ::= "\\" param (ws "," ws param)* ws ("." | ":" | "->") ws expr
+arrow       ::= (ident | "(" ws ident (ws "," ws ident)* ws ")") ws "=>" ws expr
+# `a if c else b`
+condexpr    ::= pipe (wsp "if" wsp pipe wsp "else" wsp expr)?
+pipe        ::= tern (ws ("|" ws (lambda | postfix) | "|:" ws (lambda | arrow | tern) | "|?" ws (lambda | arrow | tern)))*
+tern        ::= fallback (ws "?" ws branch (ws ":" ws branch)?)?
+branch      ::= lambda | tern (ws assignop ws tern)?
+fallback    ::= or (ws "??" ws or)*
+or          ::= and (ws "||" ws and)*
+and         ::= cmp (ws ("&&" | "&") ws cmp)*
+cmp         ::= range (ws (cmpop ws range | "in" wsp range))?
+cmpop       ::= "==" | "!=" | "<=" | ">=" | "<" | ">"
+range       ::= add (ws ("..<" | "..") ws add)?
+add         ::= mul (ws ("+" | "-") ws mul)*
+mul         ::= unary (ws ("*" | "//" | "/" | "%") ws unary)*
+unary       ::= ("-" | "!") ws unary | pow
+pow         ::= postfix (ws "**" ws unary)?
+# no whitespace before "(" / "[" of a call or index
+postfix     ::= primary (call | index | ws "." ws ident | "++")*
+call        ::= "(" ws (expr ((ws "," ws | wsp) expr)*)? ws ")"
+index       ::= "[" ws (expr? ws ":" ws expr? | expr) ws "]"
+primary     ::= ifexpr | number | string | "true" | "false" | ident | "_" | "(" ws expr ws ")" | comp | array | map | block | loop | ret
+# `if c {..} else {..}` is a second spelling of `c?{..}:{..}`
+ifexpr      ::= "if" ws expr ws ifbranch (ws ("else" wsp "if" ws expr ws ifbranch | "elif" ws expr ws ifbranch))* (ws "else" ws ifbranch)?
+ifbranch    ::= block | stmt
+# `[e @x:xs]`  `[e @i:.. @j:..]`  `[a*b @[a,b]:ps]`
+comp        ::= "[" ws expr (ws "@" head)+ ws "]"
+array       ::= "[" ws (expr (ws "," ws expr)* (ws ",")?)? ws "]"
+map         ::= "[" ws ":" ws "]" | "[" ws expr ws ":" ws expr (ws "," ws expr ws ":" ws expr)* ws "]"
+head        ::= names ws ":" ws expr
+names       ::= ident (ws "," ws ident)* | "[" ws pname (ws "," ws pname)* ws "]" | "(" ws pname (ws "," ws pname)* ws ")"
+pname       ::= ident | "_"
+loop        ::= "@" ("^" | ">" | block | head (ws ("step" wsp | ":" ws) expr)? ws (block | loop) | expr ws (block | loop))
+ret         ::= "^" (ws expr)?
+
+ident       ::= [a-zA-Z] [a-zA-Z0-9_]*
+number      ::= [0-9]+ ("." [0-9]+)? ([eE] [+-]? [0-9]+)?
+string      ::= "\"" (strchar | "\\" [ntr0\\"{}] | "{" ws expr ws "}")* "\"" | "'" ([^'\\] | "\\" ['\\])* "'"
+strchar     ::= [^"\\]
+ws          ::= ([ \t\n\r] | "//" [^\n]* "\n")*
+wsp         ::= ([ \t\n\r] | "//" [^\n]* "\n")+

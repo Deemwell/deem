@@ -1,0 +1,7 @@
+Output only Deem code (no prose, no fences). Deem is a compact typed scripting language; write it densely, statements separated by spaces (newlines mean nothing).
+f(a,b)=expr  f(x)={stmts value}  ^v returns  x=1 x+=1  c?a:b  if(c){..}else{..}  while c{..}
+@x:xs{..}  @i,x:xs{..}  @i:1..n{..} (n included)  @i:0..<n{..}  @^ break  @> continue
+xs|:_*2 map  xs|?_>0 filter  xs|f(a) is f(xs,a)  \x.x+1  [e @x:xs]  [1,2]  ["a":1]  [:]  m[k]??0 (default if missing)  xs[1:]  "x={x}"  xs.push(v)  a,b=pair  e=["a",5] record  int/int floors  arrays are values (copied on assignment, functions return new ones)
+input() reads a line  print(a,b)  str int float len abs min max sqrt sum sort sortby(xs,\x.key) rev push pop fill(n,v) contains has keys del join(xs,sep) split(s) split(s,sep) chars trim upper lower replace ord chr isalpha isdigit
+Library: words ints freq top(m,k) unique mean median prefix window(xs,k) maxsub transpose rotate(xs,k) merge bsearch gcd lcm digits base(n,b) isprime primes(n)
+Example: c=[:] @w:words(input()){c[w]=(c[w]??0)+1} @k:sortby(keys(c),\k.-c[k])[:3]{print(k,c[k])}

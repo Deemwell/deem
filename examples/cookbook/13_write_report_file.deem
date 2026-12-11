@@ -1,0 +1,6 @@
+// # Write a report file
+// Build text, `write` it, `append`, read it back with `lines`.
+#text
+p="cb_report.txt" rows=["total: 3","max: 9"]
+write(p,join(rows,"\n")+"\n") append(p,"done\n")
+print(len(lines(p)), capitalize(read(p)[0..<5]))

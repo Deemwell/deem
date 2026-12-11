@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" font-family="sans-serif" font-size="10">
+<text x="60" y="18" font-size="14">Tokens per program (mean over tokenizers): Python / Rust / AIX</text>
+<rect x="60.0" y="248.6" width="7.8" height="61.4" fill="#3776ab"><title>fizzbuzz Python: 67</title></rect>
+<rect x="68.7" y="234.5" width="7.8" height="75.5" fill="#b7410e"><title>fizzbuzz Rust: 82</title></rect>
+<rect x="77.3" y="273.4" width="7.8" height="36.6" fill="#2ca25f"><title>fizzbuzz AIX compact: 40</title></rect>
+<text transform="translate(68.7,316) rotate(60)">fizzbuzz</text>
+<rect x="94.6" y="284.2" width="7.8" height="25.8" fill="#3776ab"><title>reverse_words Python: 28</title></rect>
+<rect x="103.3" y="263.8" width="7.8" height="46.2" fill="#b7410e"><title>reverse_words Rust: 50</title></rect>
+<rect x="111.9" y="287.8" width="7.8" height="22.2" fill="#2ca25f"><title>reverse_words AIX compact: 24</title></rect>
+<text transform="translate(103.3,316) rotate(60)">reverse_words</text>
+<rect x="129.2" y="241.8" width="7.8" height="68.2" fill="#3776ab"><title>palindromes Python: 74</title></rect>
+<rect x="137.9" y="192.4" width="7.8" height="117.6" fill="#b7410e"><title>palindromes Rust: 128</title></rect>
+<rect x="146.5" y="269.3" width="7.8" height="40.7" fill="#2ca25f"><title>palindromes AIX compact: 44</title></rect>
+<text transform="translate(137.9,316) rotate(60)">palindromes</text>
+<rect x="163.8" y="240.2" width="7.8" height="69.8" fill="#3776ab"><title>word_freq Python: 76</title></rect>
+<rect x="172.5" y="173.5" width="7.8" height="136.5" fill="#b7410e"><title>word_freq Rust: 149</title></rect>
+<rect x="181.2" y="253.9" width="7.8" height="56.1" fill="#2ca25f"><title>word_freq AIX compact: 61</title></rect>
+<text transform="translate(172.5,316) rotate(60)">word_freq</text>
+<rect x="198.5" y="230.1" width="7.8" height="79.9" fill="#3776ab"><title>two_sum Python: 87</title></rect>
+<rect x="207.1" y="173.8" width="7.8" height="136.2" fill="#b7410e"><title>two_sum Rust: 149</title></rect>
+<rect x="215.8" y="253.6" width="7.8" height="56.4" fill="#2ca25f"><title>two_sum AIX compact: 62</title></rect>
+<text transform="translate(207.1,316) rotate(60)">two_sum</text>
+<rect x="233.1" y="194.0" width="7.8" height="116.0" fill="#3776ab"><title>binary_search Python: 127</title></rect>
+<rect x="241.7" y="148.0" width="7.8" height="162.0" fill="#b7410e"><title>binary_search Rust: 177</title></rect>
+<rect x="250.4" y="234.5" width="7.8" height="75.5" fill="#2ca25f"><title>binary_search AIX compact: 82</title></rect>
+<text transform="translate(241.7,316) rotate(60)">binary_search</text>
+<rect x="267.7" y="244.6" width="7.8" height="65.4" fill="#3776ab"><title>gcd_lcm Python: 71</title></rect>
+<rect x="276.3" y="201.2" width="7.8" height="108.8" fill="#b7410e"><title>gcd_lcm Rust: 119</title></rect>
+<rect x="285.0" y="262.0" width="7.8" height="48.0" fill="#2ca25f"><title>gcd_lcm AIX compact: 52</title></rect>
+<text transform="translate(276.3,316) rotate(60)">gcd_lcm</text>
+<rect x="302.3" y="264.0" width="7.8" height="46.0" fill="#3776ab"><title>transpose Python: 50</title></rect>
+<rect x="311.0" y="234.1" width="7.8" height="75.9" fill="#b7410e"><title>transpose Rust: 83</title></rect>
+<rect x="319.6" y="272.6" width="7.8" height="37.4" fill="#2ca25f"><title>transpose AIX compact: 41</title></rect>
+<text transform="translate(311.0,316) rotate(60)">transpose</text>
+<rect x="336.9" y="271.5" width="7.8" height="38.5" fill="#3776ab"><title>temperature_table Python: 42</title></rect>
+<rect x="345.6" y="250.4" width="7.8" height="59.6" fill="#b7410e"><title>temperature_table Rust: 65</title></rect>
+<rect x="354.2" y="275.7" width="7.8" height="34.3" fill="#2ca25f"><title>temperature_table AIX compact: 37</title></rect>
+<text transform="translate(345.6,316) rotate(60)">temperature_table</text>
+<rect x="371.5" y="261.4" width="7.8" height="48.6" fill="#3776ab"><title>count_vowels Python: 53</title></rect>
+<rect x="380.2" y="239.6" width="7.8" height="70.4" fill="#b7410e"><title>count_vowels Rust: 77</title></rect>
+<rect x="388.8" y="273.7" width="7.8" height="36.3" fill="#2ca25f"><title>count_vowels AIX compact: 40</title></rect>
+<text transform="translate(380.2,316) rotate(60)">count_vowels</text>
+<rect x="406.2" y="243.1" width="7.8" height="66.9" fill="#3776ab"><title>moving_average Python: 73</title></rect>
+<rect x="414.8" y="209.4" width="7.8" height="100.6" fill="#b7410e"><title>moving_average Rust: 110</title></rect>
+<rect x="423.5" y="258.0" width="7.8" height="52.0" fill="#2ca25f"><title>moving_average AIX compact: 57</title></rect>
+<text transform="translate(414.8,316) rotate(60)">moving_average</text>
+<rect x="440.8" y="210.1" width="7.8" height="99.9" fill="#3776ab"><title>points_struct Python: 109</title></rect>
+<rect x="449.4" y="155.5" width="7.8" height="154.5" fill="#b7410e"><title>points_struct Rust: 169</title></rect>
+<rect x="458.1" y="255.8" width="7.8" height="54.2" fill="#2ca25f"><title>points_struct AIX compact: 59</title></rect>
+<text transform="translate(449.4,316) rotate(60)">points_struct</text>
+<rect x="475.4" y="229.0" width="7.8" height="81.0" fill="#3776ab"><title>json_users Python: 88</title></rect>
+<rect x="492.7" y="235.4" width="7.8" height="74.6" fill="#2ca25f"><title>json_users AIX compact: 81</title></rect>
+<text transform="translate(484.0,316) rotate(60)">json_users</text>
+<rect x="510.0" y="211.4" width="7.8" height="98.6" fill="#3776ab"><title>merge_sorted Python: 108</title></rect>
+<rect x="518.7" y="154.2" width="7.8" height="155.8" fill="#b7410e"><title>merge_sorted Rust: 170</title></rect>
+<rect x="527.3" y="228.6" width="7.8" height="81.4" fill="#2ca25f"><title>merge_sorted AIX compact: 89</title></rect>
+<text transform="translate(518.7,316) rotate(60)">merge_sorted</text>
+<rect x="544.6" y="246.4" width="7.8" height="63.6" fill="#3776ab"><title>dedupe Python: 69</title></rect>
+<rect x="553.3" y="227.0" width="7.8" height="83.0" fill="#b7410e"><title>dedupe Rust: 91</title></rect>
+<rect x="561.9" y="262.9" width="7.8" height="47.1" fill="#2ca25f"><title>dedupe AIX compact: 51</title></rect>
+<text transform="translate(553.3,316) rotate(60)">dedupe</text>
+<rect x="579.2" y="227.4" width="7.8" height="82.6" fill="#3776ab"><title>caesar Python: 90</title></rect>
+<rect x="587.9" y="208.7" width="7.8" height="101.3" fill="#b7410e"><title>caesar Rust: 111</title></rect>
+<rect x="596.5" y="261.1" width="7.8" height="48.9" fill="#2ca25f"><title>caesar AIX compact: 53</title></rect>
+<text transform="translate(587.9,316) rotate(60)">caesar</text>
+<rect x="613.8" y="253.9" width="7.8" height="56.1" fill="#3776ab"><title>exec_array Python: 61</title></rect>
+<rect x="622.5" y="217.1" width="7.8" height="92.9" fill="#b7410e"><title>exec_array Rust: 101</title></rect>
+<rect x="631.2" y="267.1" width="7.8" height="42.9" fill="#2ca25f"><title>exec_array AIX compact: 47</title></rect>
+<text transform="translate(622.5,316) rotate(60)">exec_array</text>
+<rect x="648.5" y="278.8" width="7.8" height="31.2" fill="#3776ab"><title>exec_fib Python: 34</title></rect>
+<rect x="657.1" y="261.4" width="7.8" height="48.6" fill="#b7410e"><title>exec_fib Rust: 53</title></rect>
+<rect x="665.8" y="285.6" width="7.8" height="24.4" fill="#2ca25f"><title>exec_fib AIX compact: 27</title></rect>
+<text transform="translate(657.1,316) rotate(60)">exec_fib</text>
+<rect x="683.1" y="188.5" width="7.8" height="121.5" fill="#3776ab"><title>exec_file Python: 133</title></rect>
+<rect x="691.7" y="111.0" width="7.8" height="199.0" fill="#b7410e"><title>exec_file Rust: 217</title></rect>
+<rect x="700.4" y="228.6" width="7.8" height="81.4" fill="#2ca25f"><title>exec_file AIX compact: 89</title></rect>
+<text transform="translate(691.7,316) rotate(60)">exec_file</text>
+<rect x="717.7" y="197.3" width="7.8" height="112.7" fill="#3776ab"><title>exec_json Python: 123</title></rect>
+<rect x="735.0" y="217.8" width="7.8" height="92.2" fill="#2ca25f"><title>exec_json AIX compact: 101</title></rect>
+<text transform="translate(726.3,316) rotate(60)">exec_json</text>
+<rect x="752.3" y="144.3" width="7.8" height="165.7" fill="#3776ab"><title>exec_matmul Python: 181</title></rect>
+<rect x="761.0" y="30.0" width="7.8" height="280.0" fill="#b7410e"><title>exec_matmul Rust: 306</title></rect>
+<rect x="769.6" y="168.4" width="7.8" height="141.6" fill="#2ca25f"><title>exec_matmul AIX compact: 155</title></rect>
+<text transform="translate(761.0,316) rotate(60)">exec_matmul</text>
+<rect x="786.9" y="172.7" width="7.8" height="137.3" fill="#3776ab"><title>exec_montecarlo Python: 150</title></rect>
+<rect x="795.6" y="127.1" width="7.8" height="182.9" fill="#b7410e"><title>exec_montecarlo Rust: 200</title></rect>
+<rect x="804.2" y="199.7" width="7.8" height="110.3" fill="#2ca25f"><title>exec_montecarlo AIX compact: 120</title></rect>
+<text transform="translate(795.6,316) rotate(60)">exec_montecarlo</text>
+<rect x="821.5" y="249.0" width="7.8" height="61.0" fill="#3776ab"><title>exec_parallel Python: 67</title></rect>
+<rect x="830.2" y="77.5" width="7.8" height="232.5" fill="#b7410e"><title>exec_parallel Rust: 254</title></rect>
+<rect x="838.8" y="263.1" width="7.8" height="46.9" fill="#2ca25f"><title>exec_parallel AIX compact: 51</title></rect>
+<text transform="translate(830.2,316) rotate(60)">exec_parallel</text>
+<rect x="856.2" y="197.3" width="7.8" height="112.7" fill="#3776ab"><title>exec_primes Python: 123</title></rect>
+<rect x="864.8" y="154.4" width="7.8" height="155.6" fill="#b7410e"><title>exec_primes Rust: 170</title></rect>
+<rect x="873.5" y="227.9" width="7.8" height="82.1" fill="#2ca25f"><title>exec_primes AIX compact: 90</title></rect>
+<text transform="translate(864.8,316) rotate(60)">exec_primes</text>
+<rect x="890.8" y="227.2" width="7.8" height="82.8" fill="#3776ab"><title>exec_sort Python: 90</title></rect>
+<rect x="899.4" y="193.6" width="7.8" height="116.4" fill="#b7410e"><title>exec_sort Rust: 127</title></rect>
+<rect x="908.1" y="241.5" width="7.8" height="68.5" fill="#2ca25f"><title>exec_sort AIX compact: 75</title></rect>
+<text transform="translate(899.4,316) rotate(60)">exec_sort</text>
+<rect x="925.4" y="179.7" width="7.8" height="130.3" fill="#3776ab"><title>exec_strings Python: 142</title></rect>
+<rect x="934.0" y="52.9" width="7.8" height="257.1" fill="#b7410e"><title>exec_strings Rust: 281</title></rect>
+<rect x="942.7" y="202.1" width="7.8" height="107.9" fill="#2ca25f"><title>exec_strings AIX compact: 118</title></rect>
+<text transform="translate(934.0,316) rotate(60)">exec_strings</text>
+<rect x="60" y="398" width="10" height="10" fill="#3776ab"/><text x="74" y="407">Python</text>
+<rect x="180" y="398" width="10" height="10" fill="#b7410e"/><text x="194" y="407">Rust</text>
+<rect x="300" y="398" width="10" height="10" fill="#2ca25f"/><text x="314" y="407">AIX compact</text>
+</svg>

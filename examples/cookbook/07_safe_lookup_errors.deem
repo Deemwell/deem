@@ -1,0 +1,8 @@
+// # Errors and fallbacks
+// `a??b` catches any runtime error in `a`; `fail` raises.
+conf=["port":"8080"]
+port=int(conf["port"]??"80")
+timeout=int(conf["timeout"]??"30")
+parse(s)=int(s)??-1
+//> parse("x")==-1
+print(port, timeout, parse("42"), parse("4x2"))

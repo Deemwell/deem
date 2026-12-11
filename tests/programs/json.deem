@@ -1,0 +1,8 @@
+j=json("{\"name\":\"deem\",\"v\":[1,2,3],\"ok\":true,\"pi\":3.5,\"n\":null,\"o\":{\"k\":\"v\"}}")
+print(j["name"], j.v, len(j.v), j.v[1], j.ok, j.pi, j.o.k)
+print(int(j.v[2])*10, float(j.pi)+1.0, str(j.name)+"!")
+@x:j.v{print(x)}
+print(keys(j))
+d=["a":[1,2],"b":[3]] print(tojson(d), tojson([1.5,2.0]), tojson("q\"x"))
+P{x:int,y:int} print(tojson(P(1,2)), tojson([P(3,4)]))
+arr=json("[{\"id\":1},{\"id\":2},{\"id\":3}]") print(arr|:int(_.id)|sum)

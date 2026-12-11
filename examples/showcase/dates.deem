@@ -1,0 +1,1 @@
+l=read() @l!=""{y,m,d=map(parts(l,"-"),int) print(l,dayname(y,m,d),mdays(y,m),isleap(y)?"leap":"common") l=read()}

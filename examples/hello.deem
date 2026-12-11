@@ -1,0 +1,5 @@
+// run: deem run examples/hello.deem
+name="world"
+print("hello, {name}!")
+sq(x)=x*x
+print(1..<11|:sq(_)|sum)

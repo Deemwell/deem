@@ -1,0 +1,81 @@
+{
+ "suite": "40",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "step6_ft",
+ "pack": "spec/prompt_concepts.txt",
+ "summary": {
+  "solved": "5/5",
+  "solved_dev": "2/2",
+  "solved_test": "3/3",
+  "first_try": 5,
+  "completion_tokens_est": 206,
+  "prompt_tokens_est": 3912
+ },
+ "results": [
+  {
+   "task": "most_common_letter",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "L=chars(\"abcdefghijklmnopqrstuvwxyz\") c=[:] @ch:chars(lower(line)){if(ch in L){c[ch]+=1}} sortby(sort(keys(c)),\\k.-c[k])[0]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 40,
+   "prompt_tokens": 718
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n=nums[0] [[i%15==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":str(i)] @i:1..n]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 42,
+   "prompt_tokens": 743
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n=nums[0] r=[] @m:2..n{s=0 @d:1..<m{if(m%d==0){s+=d}} if(s==m){r.push(m)}} len(r)==0?\"none\":join([str(x) @x:r],\" \")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 60,
+   "prompt_tokens": 796
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "c=[:] @w:ws{c[w[0]]+=1} [[k+\":\"+str(c[k])] @k:sort(keys(c))]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 31,
+   "prompt_tokens": 835
+  },
+  {
+   "task": "histogram",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "c=[:] @x:nums{c[x/10]+=1} [[str(k*10)+\":\"+str(c[k])] @k:sort(keys(c))]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 33,
+   "prompt_tokens": 820
+  }
+ ]
+}

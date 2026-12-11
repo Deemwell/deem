@@ -1,0 +1,105 @@
+// forms with exactly one sensible meaning (LANGUAGE_SPEC §4.7)
+// truthy conditions, text/number branches
+gcd(a,b)=b?gcd(b,a%b):a
+print(gcd(48,18))
+@i:1..15{print(i%15==0?"FizzBuzz":i%3==0?"Fizz":i%5==0?"Buzz":i)}
+e=[] print(e?"full":"empty", "ab"&&1?"y":"n", !0, 0.0?"nz":"z")
+n=3 @n{n-=1} print(n)
+// `_` marks where the piped value goes
+print(split("the quick brown fox"," ")|rev|join(_," "))
+// updaters as statements
+r=[] @i:0..<3{r.push(i*i)} r.rev() print(r)
+q=[3,1,2] sort(q) print(q)
+// inclusive / exclusive ranges and slices
+print(1..3|sum, 0..<3|sum, "abcdef"[1..3])
+// space-separated arguments, lambda separators
+c=["a":3,"b":1,"c":2]
+print(sortby(keys(c),\k:-c[k]) sortby(keys(c),\k->c[k]))
+// element named by an otherwise undefined name
+print(0..9|:i*i%7|sum, [1,2,3]|?x>1, [[1,2],[3]]|:(row|:w*10))
+print(1<2 & 2<3)
+// if / else if / elif / else, single-statement branches
+xs=[1,4,9] ys=[2,3,10,12] i=0 j=0 m=[]
+@i<len(xs)&&j<len(ys){if(xs[i]<=ys[j]){m.push(xs[i]);i+=1} else{m.push(ys[j]);j+=1}}
+@i<len(xs){m.push(xs[i]) i+=1} @j<len(ys){m.push(ys[j]) j+=1}
+print(m)
+x=7 s=0 @x!=1{if(x%2==0) x=x/2 else x=3*x+1 s+=1} print(s)
+g(k)=if k<0 {"neg"} else if k==0 {"zero"} elif k<10 {"small"} else {"big"}
+print(g(-1) g(0) g(5) g(50))
+v=if(x>0){1}else{2} print(v)
+// stepped and stacked loops
+r=[] @j:0..10 step 3{r.push(j)} print(r)
+r2=[] @j:1..<10:4{r2.push(j)} print(r2)
+r3=[] @j:2..20 2*3{j==8?@> r3.push(j)} print(r3)
+tt=[] @i:0..1 @j:0..2{tt.push(i*10+j)} print(tt)
+a2=[1,4,9] b2=[2,3] i2=0 j2=0 o=[] @i2<len(a2) @j2<len(b2){if(a2[i2]<=b2[j2]){o.push(a2[i2]);i2+=1} else{o.push(b2[j2]);j2+=1}} print(o i2 j2)
+p=[] @k:0..3{k==2?@^ p.push(k)} print(p)
+// character classes
+print(isalpha("ab") isalpha("a1") isdigit("42") isspace(" ") isupper("A") islower("a") isalpha(""))
+cz(s,n)=s|:isalpha(_)?chr((ord(_)-97+n+26)%26+97):_|join(_,"")
+print(cz("hello world",3))
+// a loop used as a value collects its body's last value; open slices; float range bounds
+mm=[[1,2,3],[4,5,6]] tr=@i:0..<3{[mm[0][i],mm[1][i]]} print(tr)
+ma(xs)=@i:0..len(xs)-3{(xs[i]+xs[i+1]+xs[i+2])/3.0}
+print(ma([1.0,2.0,3.0,4.0,5.0,6.0]))
+sqs(n)={k=2 @i:1..n{i**k}} print(sqs(4))
+fp(n)=@i:0..<n{print(i)} fp(2)
+gs(n)={s=0 @i:0..n{s+=i} s} print(gs(4))
+aa=[1,4,9,2] print(aa[1..], aa[..1], aa[..<1], aa[2..<4], "hello"[1..])
+nn=50 cc=0 @i:2..sqrt(nn){cc+=1} print(cc)
+ev=@x:aa{x%2==0?x:-x} print(ev)
+// x++, chained assignment, [e @x:xs], bodiless @v:pipeline, loops as values inside expressions
+mrg(a,b)={i=0 j=0 r=[] @i<len(a)&&j<len(b){a[i]<b[j]?r.push(a[i++]):r.push(b[j++])} r+=a[i..] r+=b[j..] r} print(mrg([1,4,9],[2,3,10,12]))
+m3=[[1,2,3],[4,5,6]] t3=@i:0..<len(m3[0]){[m3[j][i]@j:0..<len(m3)]} print(t3)
+n3=30
+sieve=fill(n3,true)
+sieve[0]=sieve[1]=false
+@i:2..sqrt(n3){
+  sieve[i]?@j:i*i..<n3 step i{sieve[j]=false}
+}
+primes=@i:0..<n3|?sieve[_]
+print(len(primes),primes[-1])
+print(@i:0..9{(i*i)%7}|sum)
+x3=y3=z3=5 print(x3 y3 z3)
+k3=0 v3=[10,20,30] print(v3[k3++] v3[k3++] k3)
+print([i*2 @i:1..3], [c @i,c:"ab"])
+// conditional collection (c?v / c?v:[]) and single-expression loops as pipelines
+print(@i:0..9999999{(i*i)%7}|sum)
+pp=fill(20,true) pp[0]=pp[1]=false @i:2..sqrt(19){pp[i]?@j:i*i..19 step i{pp[j]=false}}
+pr=@i:0..19{pp[i]?i:[]} print(pr)
+pr2=@i:0..19{pp[i]?i} print(pr2)
+odd=@x:[1,2,3,4,5]{x%2==1?x*10} print(odd)
+ii=100 sq4=@ii:1..3{ii*ii} print(sq4 ii)
+w5=@k:1..3{t=k*2 t>2?t} print(w5)
+// int with float is float; named elements `|:c->..`; nested collecting loops; `; else`
+fa=[1.0,2.0,3.0] fw=3 print(sum(fa)/fw, fw*0.5, fw<2.5) fs=0.0 @i:1..4{fs+=i} print(fs)
+sh(s,n)=s|:ch->isalpha(ch)?chr((ord(ch)-97+n)%26+97):ch|join("") print(sh("abc xyz",1), [1,2,3,4]|?q->q%2==0)
+mt=[[1,2],[3,4]] print(@jj:0..<2{@ii:0..<2{mt[ii][jj]}})
+xx=6 st=0 @xx!=1{if(xx%2==0)xx=xx/2;else xx=3*xx+1;st+=1} print(st)
+// variables named like builtins; a function whose value comes only from `^`; char alias
+sum=@i:0..9{(i*i)%7}|sum max=[3,9,2]|max min=0 print(sum, max, min, min(4,2), [5,1]|min, char(97))
+two_sum(nums,target)=@i:0..<len(nums){@j:i+1..<len(nums){nums[i]+nums[j]==target?^[i,j]}}
+print(two_sum([2,7,11,15],9), two_sum([3,2,4],6))
+// a "filter" whose body picks a value is a map; [true..n] is n+1 copies
+cs(s,k)=s|?isalpha(_)?chr((ord(_)-97+k+26)%26+97):_|join("") print(cs("hello world",3))
+pb=[true..5] pb[0]=false print(pb len(pb))
+// multiple assignment, `=>` lambdas, user functions named like builtins
+mk,mxs=3,[1,2] ma1,mb1=ints("48 18") print(mk mxs ma1 mb1) ma1,mb1=mb1,ma1 print(ma1 mb1)
+sq2=x=>x*x add2=(p,q)=>p+q print(sq2(4) add2(1,2) [1,2,3]|:e=>e*10 map([1,2],x=>x+1) [1,2,3]|?e=>e>1)
+dot(u,w2)=99 print(dot([1],[2]))
+// `a if c else b`, `while`, `xs[a:b]`, `k,*rest=`, glued `//`, split(s), several sort keys, functions by name
+pw="Level" print("yes" if lower(pw)==rev(lower(pw)) else "no")
+wj=0 while wj<3 {wj++} print(wj)
+ps="hello" print(ps[1:3] ps[2:] ps[:2] [1,2,3,4][1:])
+hk,*hxs=[3,1,2,3] print(hk hxs)
+print(7//2 (9)//(2) split("a  b c") "x y"|split) // a comment
+sw=["bb","a","ccc","aa"]
+print(sortby(sw,\q.[len(q),q]) sortby(sw,\q.(-len(q),q)) sw.sortby(\q.[len(q),q]))
+print(map(len,sw) sw|map(upper) filter(isalpha,chars("a1b")) map(["1","2"],int) ["a b","c"]|map(split(_," ")) any([1,2],_>1))
+// a function name or a lambda as the body of `|:`; arguments of updaters are normalized
+sqq(x)=x*x print(["1","2"]|:int|:sqq|:str chars("a1")|?isalpha "3 4"|split|:int|sum)
+rr=[] rr.push(split("1 2")|:int) @x:[1]{rr.push(["3"]|:int)} print(rr [[1,2],[3]]|:\q.join(q|:str,"-"))
+// nested comprehension [e @i:.. @j:..]; c[k]+=1 on a map starts from 0
+print([i*10+j @i:1..2 @j:0..<i]) cm=[:] @q:["b","a","b"]{cm[q]+=1} print(cm)
+// a program ending in a value prints it
+split("x y z"," ")|rev|join(_,",")

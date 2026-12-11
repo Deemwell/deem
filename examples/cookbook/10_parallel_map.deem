@@ -1,0 +1,5 @@
+// # Parallel work
+// `|:` over a pure function runs on all cores automatically when the work is large enough.
+score(x)={s=0 @i:0..<5000{s+=(x*i)%13} s}
+r=0..<2000|:score(_)
+print(r|sum)

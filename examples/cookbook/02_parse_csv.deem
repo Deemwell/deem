@@ -1,0 +1,7 @@
+// # Parse CSV into records
+// Use std/csv: rows -> maps keyed by the header line.
+#csv
+data="name,age,city\nann,31,Oslo\nbob,25,Rome\n"
+people=csv_records(data)
+//> len(csv_records("a\n1\n2\n"))==2
+@p:people{print(p["name"], int(p["age"])+1)}

@@ -1,0 +1,5 @@
+// # Fast numeric code
+// Functions over int/float compile to native code with `deem run --jit` or `deem build`.
+pi(n)={s=0.0 @k:0..<n{s+=(k%2==0?1.0:-1.0)/float(2*k+1)} 4.0*s}
+//> pi(1000)>3.14&&pi(1000)<3.15
+print(pi(1000000))

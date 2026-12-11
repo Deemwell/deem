@@ -1,0 +1,2 @@
+read() t=[:] l=read() @l!=""{r,i,q,p=split(l,",") t[r]+=float(q)*float(p) l=read()}
+@r:sortby(keys(t),\r.-t[r]){print(r,fmtf(t[r],2))}

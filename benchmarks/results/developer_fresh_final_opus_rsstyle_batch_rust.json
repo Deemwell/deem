@@ -1,0 +1,276 @@
+{
+ "suite": "fresh",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "final_opus_rsstyle",
+ "pack": "spec/prompt_rust_style.txt",
+ "summary": {
+  "solved": "20/20",
+  "solved_dev": "10/10",
+  "solved_test": "10/10",
+  "first_try": 20,
+  "completion_tokens_est": 3427,
+  "prompt_tokens_est": 4898
+ },
+ "results": [
+  {
+   "task": "rle_codec",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();let s=s.trim();\nlet (a,b)=s.split_once(' ').unwrap_or((s,\"\"));\nlet c:Vec<char>=b.trim().chars().collect();\nlet mut o=String::new();\nlet mut i=0;\nif a==\"enc\"{\nwhile i<c.len(){let mut j=i;while j<c.len()&&c[j]==c[i]{j+=1}o+=&format!(\"{}{}\",c[i],j-i);i=j}\n}else{\nwhile i<c.len(){let mut j=i+1;while j<c.len()&&c[j].is_ascii_digit(){j+=1}o+=&c[i].to_string().repeat(c[i+1..j].iter().collect::<String>().parse().unwrap_or(0));i=j}\n}\nprintln!(\"{}\",o);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 191,
+   "prompt_tokens": 263
+  },
+  {
+   "task": "edit_distance",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet w:Vec<Vec<char>>=s.split_whitespace().map(|x|x.chars().collect()).collect();\nlet a=w.get(0).cloned().unwrap_or_default();\nlet b=w.get(1).cloned().unwrap_or_default();\nlet mut d:Vec<usize>=(0..=b.len()).collect();\nfor i in 1..=a.len(){let mut p=d[0];d[0]=i;for j in 1..=b.len(){let t=d[j];d[j]=if a[i-1]==b[j-1]{p}else{1+p.min(d[j]).min(d[j-1])};p=t}}\nprintln!(\"{}\",d[b.len()]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 173,
+   "prompt_tokens": 225
+  },
+  {
+   "task": "lis_len",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet mut t:Vec<i64>=vec![];\nfor x in s.split_whitespace().map(|x|x.parse::<i64>().unwrap()){let p=t.partition_point(|&y|y<x);if p==t.len(){t.push(x)}else{t[p]=x}}\nprintln!(\"{}\",t.len());\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 91,
+   "prompt_tokens": 221
+  },
+  {
+   "task": "coin_ways",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet (a,b)=s.trim().split_once('|').unwrap();\nlet n:usize=a.trim().parse().unwrap();\nlet mut d=vec![0u128;n+1];d[0]=1;\nfor c in b.split_whitespace().map(|x|x.parse::<usize>().unwrap()).filter(|&c|c>0){for i in c..=n{d[i]+=d[i-c]}}\nprintln!(\"{}\",d[n]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 119,
+   "prompt_tokens": 237
+  },
+  {
+   "task": "task_order",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::collections::*;\nfn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet e:Vec<(&str,&str)>=s.trim().split(',').filter_map(|x|x.trim().split_once('>')).map(|(a,b)|(a.trim(),b.trim())).collect();\nlet mut d=BTreeMap::new();\nfor &(a,b) in &e{d.entry(a).or_insert(0);*d.entry(b).or_insert(0)+=1;}\nlet mut q:BTreeSet<&str>=d.iter().filter(|p|*p.1==0).map(|p|*p.0).collect();\nlet mut o=vec![];\nwhile let Some(x)=q.pop_first(){o.push(x);for &(a,b) in &e{if a==x{let v=d.get_mut(b).unwrap();*v-=1;if *v==0{q.insert(b);}}}}\nprintln!(\"{}\",if o.len()<d.len(){\"cycle\".to_string()}else{o.join(\" \")});\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 228,
+   "prompt_tokens": 269
+  },
+  {
+   "task": "friend_groups",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn f(p:&mut Vec<usize>,mut x:usize)->usize{while p[x]!=x{p[x]=p[p[x]];x=p[x]}x}\nfn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();let s=s.trim();\nlet (a,b)=s.split_once('|').unwrap_or((s,\"\"));\nlet n:usize=a.trim().parse().unwrap();\nlet mut p:Vec<usize>=(0..=n).collect();\nfor (u,v) in b.split(',').filter_map(|x|x.trim().split_once('-')).map(|(u,v)|(u.trim().parse::<usize>().unwrap(),v.trim().parse::<usize>().unwrap())){let (x,y)=(f(&mut p,u),f(&mut p,v));p[x]=y}\nlet mut c=vec![0;n+1];\nfor i in 1..=n{let r=f(&mut p,i);c[r]+=1}\nprintln!(\"{} {}\",c.iter().filter(|&&x|x>0).count(),c.iter().max().unwrap());\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 238,
+   "prompt_tokens": 256
+  },
+  {
+   "task": "spiral",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet m:Vec<Vec<&str>>=s.trim().split(';').map(|r|r.split_whitespace().collect()).collect();\nlet (mut t,mut b,mut l,mut r)=(0i32,m.len() as i32-1,0i32,m[0].len() as i32-1);\nlet mut o=vec![];\nwhile t<=b&&l<=r{\nfor j in l..=r{o.push(m[t as usize][j as usize])}\nfor i in t+1..=b{o.push(m[i as usize][r as usize])}\nif t<b{for j in (l..r).rev(){o.push(m[b as usize][j as usize])}}\nif l<r{for i in (t+1..b).rev(){o.push(m[i as usize][l as usize])}}\nt+=1;b-=1;l+=1;r-=1;\n}\nprintln!(\"{}\",o.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 227,
+   "prompt_tokens": 253
+  },
+  {
+   "task": "rotate_matrix",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet (a,b)=s.trim().split_once('|').unwrap();\nlet k=a.trim().parse::<i64>().unwrap().rem_euclid(4);\nlet mut m:Vec<Vec<&str>>=b.trim().split(';').map(|r|r.split_whitespace().collect()).collect();\nfor _ in 0..k{m=(0..m[0].len()).map(|j|(0..m.len()).rev().map(|i|m[i][j]).collect()).collect()}\nprintln!(\"{}\",m.iter().map(|r|r.join(\" \")).collect::<Vec<_>>().join(\";\"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 153,
+   "prompt_tokens": 241
+  },
+  {
+   "task": "rpn_eval",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet mut t:Vec<i64>=vec![];\nfor x in s.split_whitespace(){\nif let Ok(n)=x.parse::<i64>(){t.push(n)}else{\nlet b=t.pop().unwrap();let a=t.pop().unwrap();\nt.push(match x{\"+\"=>a+b,\"-\"=>a-b,\"*\"=>a*b,_=>{let q=a/b;if a%b!=0&&(a<0)!=(b<0){q-1}else{q}}})\n}\n}\nprintln!(\"{}\",t.last().unwrap());\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 135,
+   "prompt_tokens": 221
+  },
+  {
+   "task": "day_of_week",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet v:Vec<i64>=s.trim().split('-').map(|x|x.parse().unwrap()).collect();\nlet (y,m,d)=(v[0],v[1],v[2]);\nlet t=[0,3,2,5,0,3,5,1,4,6,2,4];\nlet y=if m<3{y-1}else{y};\nlet w=(y+y/4-y/100+y/400+t[(m-1) as usize]+d)%7;\nprintln!(\"{}\",[\"Sunday\",\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"][w as usize]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 158,
+   "prompt_tokens": 223
+  },
+  {
+   "task": "islands",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet mut g:Vec<Vec<u8>>=s.trim().split(';').map(|r|r.trim().bytes().collect()).collect();\nlet mut a=vec![];\nfor i in 0..g.len(){for j in 0..g[i].len(){if g[i][j]==b'1'{\ng[i][j]=b'0';let mut t=vec![(i,j)];let mut c=0;\nwhile let Some((x,y))=t.pop(){c+=1;for (dx,dy) in [(0i32,1i32),(1,0),(0,-1),(-1,0)]{\nlet (nx,ny)=((x as i32+dx) as usize,(y as i32+dy) as usize);\nif nx<g.len()&&ny<g[nx].len()&&g[nx][ny]==b'1'{g[nx][ny]=b'0';t.push((nx,ny))}\n}}\na.push(c);\n}}}\nprintln!(\"{} {}\",a.len(),a.iter().max().unwrap_or(&0));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 258,
+   "prompt_tokens": 250
+  },
+  {
+   "task": "ranges",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet v:Vec<i64>=s.trim().split(',').filter(|x|!x.trim().is_empty()).map(|x|x.trim().parse().unwrap()).collect();\nlet mut o=vec![];let mut i=0;\nwhile i<v.len(){let mut j=i;while j+1<v.len()&&v[j+1]==v[j]+1{j+=1}o.push(if j>i{format!(\"{}-{}\",v[i],v[j])}else{v[i].to_string()});i=j+1}\nprintln!(\"{}\",o.join(\",\"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 148,
+   "prompt_tokens": 265
+  },
+  {
+   "task": "tictactoe",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet b:Vec<char>=s.chars().filter(|&c|c!=';'&&!c.is_whitespace()).collect();\nlet l=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];\nprintln!(\"{}\",match l.iter().find(|x|b[x[0]]!='.'&&b[x[0]]==b[x[1]]&&b[x[1]]==b[x[2]]){Some(x)=>b[x[0]].to_string(),None=>if b.contains(&'.'){\"none\".to_string()}else{\"draw\".to_string()}});\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 178,
+   "prompt_tokens": 253
+  },
+  {
+   "task": "bowling",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet r:Vec<u32>=s.split_whitespace().map(|x|x.parse().unwrap()).collect();\nlet g=|k:usize|r.get(k).copied().unwrap_or(0);\nlet (mut t,mut i)=(0,0);\nfor _ in 0..10{if g(i)==10{t+=10+g(i+1)+g(i+2);i+=1}else if g(i)+g(i+1)==10{t+=10+g(i+2);i+=2}else{t+=g(i)+g(i+1);i+=2}}\nprintln!(\"{}\",t);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 157,
+   "prompt_tokens": 260
+  },
+  {
+   "task": "stock_profit",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet (mut m,mut b)=(i64::MAX,0);\nfor x in s.split_whitespace().map(|x|x.parse::<i64>().unwrap()){m=m.min(x);b=b.max(x-m)}\nprintln!(\"{}\",b);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 77,
+   "prompt_tokens": 228
+  },
+  {
+   "task": "meeting_rooms",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet mut e:Vec<(i64,i32)>=s.trim().split(',').filter(|x|!x.trim().is_empty()).flat_map(|x|{let (a,b)=x.trim().split_once('-').unwrap();[(a.trim().parse::<i64>().unwrap(),1),(b.trim().parse::<i64>().unwrap(),-1)]}).collect();\ne.sort();\nlet (mut c,mut m)=(0,0);\nfor (_,d) in e{c+=d;m=m.max(c)}\nprintln!(\"{}\",m);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 138,
+   "prompt_tokens": 242
+  },
+  {
+   "task": "determinant",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet mut a:Vec<Vec<i128>>=s.trim().split(';').map(|r|r.split_whitespace().map(|x|x.parse().unwrap()).collect()).collect();\nlet n=a.len();let (mut g,mut p)=(1i128,1i128);\nfor k in 0..n{\nif a[k][k]==0{match (k+1..n).find(|&i|a[i][k]!=0){Some(i)=>{a.swap(i,k);g=-g}None=>{println!(\"0\");return}}}\nfor i in k+1..n{for j in k+1..n{a[i][j]=(a[i][j]*a[k][k]-a[i][k]*a[k][j])/p}}\np=a[k][k];\n}\nprintln!(\"{}\",g*a[n-1][n-1]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 209,
+   "prompt_tokens": 221
+  },
+  {
+   "task": "path_sum",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet g:Vec<Vec<i64>>=s.trim().split(';').map(|r|r.split_whitespace().map(|x|x.parse().unwrap()).collect()).collect();\nlet w=g[0].len();\nlet mut d=vec![i64::MIN;w];\nfor (i,r) in g.iter().enumerate(){for j in 0..w{d[j]=r[j]+if i==0&&j==0{0}else{d[j].max(if j>0{d[j-1]}else{i64::MIN})}}}\nprintln!(\"{}\",d[w-1]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 151,
+   "prompt_tokens": 246
+  },
+  {
+   "task": "change_coins",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet (a,b)=s.trim().split_once('|').unwrap();\nlet n:usize=a.trim().parse().unwrap();\nlet mut c:Vec<usize>=b.split_whitespace().map(|x|x.parse().unwrap()).filter(|&x|x>0).collect();\nc.sort();c.dedup();c.reverse();\nlet mut d=vec![usize::MAX;n+1];d[0]=0;\nfor i in 1..=n{for &x in &c{if x<=i&&d[i-x]!=usize::MAX{d[i]=d[i].min(d[i-x]+1)}}}\nif d[n]==usize::MAX{println!(\"impossible\");return}\nlet mut o=vec![];let mut i=n;\nwhile i>0{let x=*c.iter().find(|&&x|x<=i&&d[i-x]!=usize::MAX&&d[i-x]+1==d[i]).unwrap();o.push(x.to_string());i-=x}\nprintln!(\"{}\",o.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 240,
+   "prompt_tokens": 276
+  },
+  {
+   "task": "caesar_crack",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){\nlet mut s=String::new();std::io::stdin().read_line(&mut s).unwrap();\nlet s=s.trim_end_matches(&['\\r','\\n'][..]);\nlet mut f=[0;26];\nfor b in s.bytes().filter(|b|b.is_ascii_lowercase()){f[(b-b'a') as usize]+=1}\nlet m=(0..26).max_by_key(|&i|(f[i],std::cmp::Reverse(i))).unwrap();\nlet k=((m+22)%26) as u8;\nprintln!(\"{}\",s.chars().map(|c|if c.is_ascii_lowercase(){((c as u8-b'a'+26-k)%26+b'a') as char}else{c}).collect::<String>());\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 158,
+   "prompt_tokens": 248
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "kind": "cli",
+ "scenarios": [
+  {
+   "name": "full_dialogue",
+   "stdin": "hello\norder\nHUGE\nLarge\nham, Cheese\nyes\nstatus\norder\nsmall\nnone\nno\nquit\nignored\n",
+   "stdout": "I can only take orders. Type 'order'.\nSize? (small/medium/large)\nPlease choose small, medium or large.\nToppings? (comma separated or none)\nConfirm? (yes/no)\nOrder placed: large pizza with ham, cheese. Total: $14\nOrders: 1, revenue: $14\nSize? (small/medium/large)\nToppings? (comma separated or none)\nConfirm? (yes/no)\nOrder cancelled.\nBye\n"
+  },
+  {
+   "name": "unknown_topping_cancel_eof",
+   "stdin": "order\nmedium\nham,bacon,olives\ncancel\nstatus\n",
+   "stdout": "Size? (small/medium/large)\nToppings? (comma separated or none)\nUnknown topping: bacon\nOrder cancelled.\nOrders: 0, revenue: $0\n"
+  },
+  {
+   "name": "two_orders_revenue",
+   "stdin": "order\nsmall\nnone\nyes\n ORDER \nmedium\nOlives,mushrooms\nmaybe\nYES\nstatus\n",
+   "stdout": "Size? (small/medium/large)\nToppings? (comma separated or none)\nConfirm? (yes/no)\nOrder placed: small pizza with no toppings. Total: $8\nSize? (small/medium/large)\nToppings? (comma separated or none)\nConfirm? (yes/no)\nPlease answer yes or no.\nOrder placed: medium pizza with olives, mushrooms. Total: $12\nOrders: 2, revenue: $20\n"
+  },
+  {
+   "name": "empty_and_cancel_in_size",
+   "stdin": "\norder\ncancel\ncancel\n",
+   "stdout": "I can only take orders. Type 'order'.\nSize? (small/medium/large)\nOrder cancelled.\nI can only take orders. Type 'order'.\n"
+  }
+ ]
+}

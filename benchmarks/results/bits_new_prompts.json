@@ -1,0 +1,63 @@
+{
+ "model": "qwen2.5-coder-7b-instruct",
+ "suite": "40",
+ "protocol": "llm_bench.py --certainty, temp 0, up to 3 attempts with feedback (as N1); bits accumulate over all attempts",
+ "arms": {
+  "python_N1": {
+   "decision_bits": 229.6,
+   "completion_tokens": 3043,
+   "bits_per_token": 0.075,
+   "sure_tokens_p99": 0.789,
+   "sure_tokens_p90": 0.881,
+   "choice_tokens_p_lt_0_5": 36,
+   "prompt_tokens": 7559,
+   "success_rate": 0.95,
+   "first_try_success": 0.875,
+   "mean_attempts": 1.2,
+   "solved_dev": "20/20",
+   "solved_test": "18/20"
+  },
+  "aix_step9_N1": {
+   "decision_bits": 490.4,
+   "completion_tokens": 3196,
+   "bits_per_token": 0.153,
+   "sure_tokens_p99": 0.608,
+   "sure_tokens_p90": 0.797,
+   "choice_tokens_p_lt_0_5": 148,
+   "prompt_tokens": 162826,
+   "success_rate": 0.375,
+   "first_try_success": 0.225,
+   "mean_attempts": 2.48,
+   "solved_dev": "8/20",
+   "solved_test": "7/20"
+  },
+  "aix_core300": {
+   "decision_bits": 877.6,
+   "completion_tokens": 5558,
+   "bits_per_token": 0.158,
+   "sure_tokens_p99": 0.655,
+   "sure_tokens_p90": 0.826,
+   "choice_tokens_p_lt_0_5": 345,
+   "prompt_tokens": 56032,
+   "success_rate": 0.125,
+   "first_try_success": 0.05,
+   "mean_attempts": 2.85,
+   "solved_dev": "3/20",
+   "solved_test": "2/20"
+  },
+  "aix_r2": {
+   "decision_bits": 560.6,
+   "completion_tokens": 2859,
+   "bits_per_token": 0.196,
+   "sure_tokens_p99": 0.539,
+   "sure_tokens_p90": 0.774,
+   "choice_tokens_p_lt_0_5": 196,
+   "prompt_tokens": 70807,
+   "success_rate": 0.275,
+   "first_try_success": 0.15,
+   "mean_attempts": 2.6,
+   "solved_dev": "8/20",
+   "solved_test": "3/20"
+  }
+ }
+}

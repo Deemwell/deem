@@ -1,0 +1,4 @@
+N=10 SCALE=2.5 NAMES=["x","y"]
+f(i)=i*N g(x)=x*SCALE h(k)=NAMES[k]
+print(f(3), g(2.0), h(1))
+counter=0 @i:0..<3{counter+=1} print(counter)

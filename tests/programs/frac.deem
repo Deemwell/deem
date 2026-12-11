@@ -1,0 +1,14 @@
+// exact fractions (library pairs), checked against Python fractions.Fraction
+B=[frac(1,1)]
+@m:1..20{B.push(fdiv(fsub([0,1],fsum([fmul([binom(m+1,k),1],B[k]) @k:0..<m])),[m+1,1]))}
+print(join([fstr(b) @b:B]," "))
+x=frac(3,-6) y=frac(-5,10)
+print(join([fstr(fadd(x,y)),fstr(fsub(x,y)),fstr(fmul(x,y)),fstr(fdiv(x,y))]," "))
+x=frac(0,5) y=frac(7,-3)
+print(join([fstr(fadd(x,y)),fstr(fsub(x,y)),fstr(fmul(x,y)),fstr(fdiv(x,y))]," "))
+x=frac(-7,3) y=frac(-14,6)
+print(join([fstr(fadd(x,y)),fstr(fsub(x,y)),fstr(fmul(x,y)),fstr(fdiv(x,y))]," "))
+x=frac(1,2) y=frac(1,2)
+print(join([fstr(fadd(x,y)),fstr(fsub(x,y)),fstr(fmul(x,y)),fstr(fdiv(x,y))]," "))
+x=frac(-1,2) y=frac(1,2)
+print(join([fstr(fadd(x,y)),fstr(fsub(x,y)),fstr(fmul(x,y)),fstr(fdiv(x,y))]," "))

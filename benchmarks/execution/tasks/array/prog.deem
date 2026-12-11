@@ -1,0 +1,4 @@
+xs=0..<2000000
+ev=xs|?_%2==0
+sq=ev|:_*_%1000
+print(len(ev), sq|sum, max(sq), sq[12345])

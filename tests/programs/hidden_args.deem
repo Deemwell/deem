@@ -1,0 +1,2 @@
+// a function reading a changed global, called from a function that has a local of the same name
+x=1 x=10 g()=x*2 f()={x=5 g()+x} print(f() g()) h(x)=g()+x print(h(100)) k()={@x:[7]{print(x g())} 0} k()

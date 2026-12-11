@@ -1,0 +1,276 @@
+{
+ "suite": "fresh",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "step1_c0",
+ "pack": "spec/prompt_step9.txt",
+ "summary": {
+  "solved": "20/20",
+  "solved_dev": "10/10",
+  "solved_test": "10/10",
+  "first_try": 20,
+  "completion_tokens_est": 884,
+  "prompt_tokens_est": 31258
+ },
+ "results": [
+  {
+   "task": "rle_codec",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "c=ws[0] s=ws[1] c==\"enc\"?join(rle(s),\"\",\"\"):unrle(zip(parts(s,\"0123456789\"),ints(s)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 38,
+   "prompt_tokens": 1581
+  },
+  {
+   "task": "edit_distance",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a,b=ws edit(a,b)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 8,
+   "prompt_tokens": 1543
+  },
+  {
+   "task": "lis_len",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "lis(nums)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 3,
+   "prompt_tokens": 1539
+  },
+  {
+   "task": "coin_ways",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "t,*c=nums ways(t,c)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 9,
+   "prompt_tokens": 1555
+  },
+  {
+   "task": "task_order",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "e=[split(x,\">\") @x:split(line,\",\")] t=topo(e) t?t:\"cycle\"\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 1587
+  },
+  {
+   "task": "friend_groups",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n=nums[0] ys=split(trim(split(line,\"|\")[1]),\",\")|?len(_)>0 g=comps([i @i:1..n],[parts(x,\"-\")|:int @x:ys]) [len(g),max(g|:len)]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 60,
+   "prompt_tokens": 1574
+  },
+  {
+   "task": "spiral",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "spiral([ints(r) @r:split(line,\";\")])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 15,
+   "prompt_tokens": 1571
+  },
+  {
+   "task": "rotate_matrix",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "p=split(line,\"|\") k=int(trim(p[0])) m=[ints(r) @r:split(trim(p[1]),\";\")] @i:1..k{m=rot90(m)} join(m,\";\",\" \")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 49,
+   "prompt_tokens": 1559
+  },
+  {
+   "task": "rpn_eval",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "rpn(line)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 4,
+   "prompt_tokens": 1539
+  },
+  {
+   "task": "day_of_week",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "y,m,d=parts(line,\"-\")|:int y-=m<3?1:0 n=[\"Sunday\",\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"] t=[0,3,2,5,0,3,5,1,4,6,2,4] n[(y+y/4-y/100+y/400+t[m-1]+d)%7]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 84,
+   "prompt_tokens": 1541
+  },
+  {
+   "task": "islands",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "r=regions(grid(line,\";\"),\"1\") [len(r),r?max(r|:len):0]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 1568
+  },
+  {
+   "task": "ranges",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "r=[] @x:nums{if(len(r)>0&&r[-1][1]==x-1){r[-1][1]=x}else{r.push([x,x])}} join([a==b?\"{a}\":\"{a}-{b}\" @[a,b]:r],\",\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 62,
+   "prompt_tokens": 1583
+  },
+  {
+   "task": "tictactoe",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "g=split(line,\";\") l=flatten([g,[join([r[i] @r:g],\"\") @i:0..2],[join([g[i][i] @i:0..2],\"\"),join([g[i][2-i] @i:0..2],\"\")]]) \"XXX\" in l?\"X\":\"OOO\" in l?\"O\":\".\" in line?\"none\":\"draw\"\n"
+   ],
+   "errors": [],
+   "completion_tokens": 87,
+   "prompt_tokens": 1571
+  },
+  {
+   "task": "bowling",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "i=0 s=0 @f:1..10{a=nums[i] b=nums[i+1] if(a==10){s+=10+b+nums[i+2] i+=1}else{if(a+b==10){s+=10+nums[i+2]}else{s+=a+b} i+=2}} s\n"
+   ],
+   "errors": [],
+   "completion_tokens": 72,
+   "prompt_tokens": 1578
+  },
+  {
+   "task": "stock_profit",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "m=nums[0] p=0 @x:nums{m=min(m,x) p=max(p,x-m)} p\n"
+   ],
+   "errors": [],
+   "completion_tokens": 27,
+   "prompt_tokens": 1546
+  },
+  {
+   "task": "meeting_rooms",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "ps=[parts(x,\"-\")|:int @x:split(line,\",\")] max([len(ps|?_[0]<=a&&a<_[1]) @[a,b]:ps])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 39,
+   "prompt_tokens": 1560
+  },
+  {
+   "task": "determinant",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "det([ints(r) @r:split(line,\";\")])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 14,
+   "prompt_tokens": 1539
+  },
+  {
+   "task": "path_sum",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "g=[ints(r) @r:split(line,\";\")] h=len(g) w=len(g[0]) @i:0..<h{@j:0..<w{g[i][j]+=i==0?(j==0?0:g[i][j-1]):(j==0?g[i-1][j]:max(g[i-1][j],g[i][j-1]))}} g[h-1][w-1]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 94,
+   "prompt_tokens": 1564
+  },
+  {
+   "task": "change_coins",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "t,*c=nums d=fill(t+1,-1) d[0]=0 @a:1..t{v=c|?_<=a|:d[a-_]|?_>=0 d[a]=len(v)?min(v)+1:-1} o=[] u=t while d[t]>=0&&u>0{w=(sortby(c,\\z.-z)|?_<=u&&d[u-_]==d[u]-1)[0] o.push(w) u-=w} d[t]<0?\"impossible\":o\n"
+   ],
+   "errors": [],
+   "completion_tokens": 111,
+   "prompt_tokens": 1594
+  },
+  {
+   "task": "caesar_crack",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "f=[:] @x:chars(line){if(x>=\"a\"&&x<=\"z\"){f[x]+=1}} m=maxby(sortby(keys(f),\\x.x),\\x.f[x]) k=(ord(m)-101)%26 caesar(line,26-k)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 58,
+   "prompt_tokens": 1566
+  }
+ ]
+}

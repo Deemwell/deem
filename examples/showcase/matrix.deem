@@ -1,0 +1,2 @@
+m=[] l=read() @l!=""{m.push(ints(l)) l=read()}
+transpose(m)+mmul(m,m)+[[sum([m[i][i] @i:0..<len(m)])]]

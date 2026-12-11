@@ -1,0 +1,326 @@
+{
+ "kind": "http",
+ "scenarios": [
+  {
+   "name": "basic",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/accounts",
+     "status": 201,
+     "expect": {
+      "id": 1,
+      "owner": "ann",
+      "balance": 0
+     },
+     "json": {
+      "owner": "ann"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts",
+     "status": 201,
+     "expect": {
+      "id": 2,
+      "owner": "bob",
+      "balance": 0
+     },
+     "json": {
+      "owner": "bob"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/1/deposit",
+     "status": 200,
+     "expect": {
+      "balance": 100
+     },
+     "json": {
+      "amount": 100
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/1/withdraw",
+     "status": 200,
+     "expect": {
+      "balance": 70
+     },
+     "json": {
+      "amount": 30
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/1/withdraw",
+     "status": 409,
+     "expect": {
+      "error": "insufficient funds"
+     },
+     "json": {
+      "amount": 71
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/accounts/1",
+     "status": 200,
+     "expect": {
+      "balance": 70,
+      "owner": "ann"
+     }
+    }
+   ]
+  },
+  {
+   "name": "validation",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/accounts",
+     "status": 400,
+     "expect": {
+      "error": "owner required"
+     },
+     "json": {
+      "owner": ""
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts",
+     "status": 201,
+     "expect": {
+      "id": 1
+     },
+     "json": {
+      "owner": "x"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/1/deposit",
+     "status": 400,
+     "expect": {
+      "error": "invalid amount"
+     },
+     "json": {
+      "amount": 0
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/1/deposit",
+     "status": 400,
+     "expect": {
+      "error": "invalid amount"
+     },
+     "json": {
+      "amount": -5
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/1/deposit",
+     "status": 400,
+     "expect": {
+      "error": "invalid amount"
+     },
+     "json": {
+      "amount": 1.5
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/1/deposit",
+     "status": 400,
+     "expect": {
+      "error": "invalid amount"
+     },
+     "json": {
+      "amount": true
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/1/deposit",
+     "status": 400,
+     "expect": {
+      "error": "invalid amount"
+     },
+     "json": {
+      "amount": "5"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/7/deposit",
+     "status": 404,
+     "json": {
+      "amount": 5
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/accounts/7",
+     "status": 404,
+     "expect": {
+      "error": "not found"
+     }
+    }
+   ]
+  },
+  {
+   "name": "transfer_and_history",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/accounts",
+     "status": 201,
+     "expect": {
+      "id": 1
+     },
+     "json": {
+      "owner": "a"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts",
+     "status": 201,
+     "expect": {
+      "id": 2
+     },
+     "json": {
+      "owner": "b"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/1/deposit",
+     "status": 200,
+     "json": {
+      "amount": 50
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/transfer",
+     "status": 200,
+     "expect": {
+      "from": {
+       "id": 1,
+       "balance": 20
+      },
+      "to": {
+       "id": 2,
+       "balance": 30
+      }
+     },
+     "json": {
+      "from": 1,
+      "to": 2,
+      "amount": 30
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/transfer",
+     "status": 409,
+     "expect": {
+      "error": "insufficient funds"
+     },
+     "json": {
+      "from": 1,
+      "to": 2,
+      "amount": 21
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/transfer",
+     "status": 400,
+     "expect": {
+      "error": "same account"
+     },
+     "json": {
+      "from": 1,
+      "to": 1,
+      "amount": 1
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/transfer",
+     "status": 400,
+     "expect": {
+      "error": "invalid amount"
+     },
+     "json": {
+      "from": 1,
+      "to": 2,
+      "amount": 0
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/transfer",
+     "status": 404,
+     "json": {
+      "from": 1,
+      "to": 9,
+      "amount": 1
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/accounts/2/withdraw",
+     "status": 200,
+     "expect": {
+      "balance": 25
+     },
+     "json": {
+      "amount": 5
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/accounts/1/history",
+     "status": 200,
+     "expect": [
+      {
+       "type": "deposit",
+       "amount": 50
+      },
+      {
+       "type": "transfer_out",
+       "amount": 30
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/accounts/2/history",
+     "status": 200,
+     "expect": [
+      {
+       "type": "transfer_in",
+       "amount": 30
+      },
+      {
+       "type": "withdraw",
+       "amount": 5
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/accounts/9/history",
+     "status": 404
+    }
+   ]
+  }
+ ]
+}

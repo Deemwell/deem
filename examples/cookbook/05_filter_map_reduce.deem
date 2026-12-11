@@ -1,0 +1,4 @@
+// # Filter, map, reduce
+// Pipelines read left to right; `_` is the current element.
+xs=1..<21
+print(xs|?_%3==0|:_*_|sum, fold(xs,1,\a,x.a*x%1000003))

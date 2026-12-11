@@ -1,0 +1,3 @@
+ERROR 3: db,web
+INFO 3: cache,db,web
+WARN 2: cache,web

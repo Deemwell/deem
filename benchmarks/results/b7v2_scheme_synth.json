@@ -1,0 +1,428 @@
+{
+ "summary": {
+  "tasks": 40,
+  "one_example": {
+   "solved": 17,
+   "nofind": 8,
+   "nofamily": 11,
+   "overfit": 4
+  },
+  "with_model_examples": {
+   "solved": 18,
+   "nofind": 11,
+   "nofamily": 11
+  },
+  "family_matches_hand": "18/20",
+  "model_examples_correct": "58/80",
+  "tokens": {
+   "solved_tasks": 18,
+   "c0_code_tokens_on_solved": 304,
+   "answer_tokens_letter_examples": 474,
+   "answer_tokens_letter_only": 18,
+   "c0_all40": 766,
+   "answer_all40": 1340
+  }
+ },
+ "rows": [
+  {
+   "task": "reverse_words",
+   "family": "MAPWORDS",
+   "hand_family": "MAPWORDS",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "join(rev(ws)|:_,\" \")"
+  },
+  {
+   "task": "vowel_count",
+   "family": "MAPWORDS",
+   "hand_family": null,
+   "one_example": "nofind",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "palindrome",
+   "family": "YN",
+   "hand_family": "YN",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "yn(ispal(lower(line)))"
+  },
+  {
+   "task": "caesar",
+   "family": "MAPWORDS",
+   "hand_family": null,
+   "one_example": "nofind",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "most_common_letter",
+   "family": "APPLY",
+   "hand_family": null,
+   "one_example": "solved",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "capitalize",
+   "family": "MAPWORDS",
+   "hand_family": "MAPWORDS",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "join(ws|:upper(_[0])+_[1..],\" \")"
+  },
+  {
+   "task": "rle",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  },
+  {
+   "task": "longest_word",
+   "family": "APPLY",
+   "hand_family": null,
+   "one_example": "nofind",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "anagram",
+   "family": "YN",
+   "hand_family": "YN",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "yn(akey(lower(ws[0]))==akey(lower(ws[1])))"
+  },
+  {
+   "task": "unique_chars",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  },
+  {
+   "task": "fizzbuzz",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  },
+  {
+   "task": "gcd_lcm",
+   "family": "APPLY",
+   "hand_family": "APPLY",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "[gcd(nums[0],nums[1]),lcm(nums[0],nums[1])]"
+  },
+  {
+   "task": "digit_sum",
+   "family": "APPLY",
+   "hand_family": "APPLY",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "sum(digits(nums[0]))"
+  },
+  {
+   "task": "fib_n",
+   "family": "SCAN",
+   "hand_family": "APPLY",
+   "one_example": "nofind",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "binary",
+   "family": "APPLY",
+   "hand_family": "APPLY",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "base(nums[0],2)"
+  },
+  {
+   "task": "perfect_numbers",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  },
+  {
+   "task": "collatz_steps",
+   "family": "ITER",
+   "hand_family": "ITER",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "steps(nums[0],\\x.x>1,\\x.x%2==0?x/2:3*x+1)"
+  },
+  {
+   "task": "is_prime",
+   "family": "YN",
+   "hand_family": "YN",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "yn(isprime(nums[0]))"
+  },
+  {
+   "task": "count_primes",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  },
+  {
+   "task": "collatz_longest",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  },
+  {
+   "task": "sum_sq_mod",
+   "family": "SCAN",
+   "hand_family": null,
+   "one_example": "nofind",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "two_sum",
+   "family": "HEAD",
+   "hand_family": null,
+   "one_example": "overfit",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "dedupe",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  },
+  {
+   "task": "second_largest",
+   "family": "APPLY",
+   "hand_family": null,
+   "one_example": "overfit",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "rotate",
+   "family": "HEAD",
+   "hand_family": "HEAD",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "t=nums[0] L=nums[1..] rotate(L,t)"
+  },
+  {
+   "task": "max_subarray",
+   "family": "SCAN",
+   "hand_family": "APPLY",
+   "one_example": "nofind",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "prefix_sums",
+   "family": "SCAN",
+   "hand_family": "SCAN",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "scan(nums,0,\\a,b.a+b)"
+  },
+  {
+   "task": "merge_sorted",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  },
+  {
+   "task": "moving_avg",
+   "family": "HEAD",
+   "hand_family": "HEAD",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "t=nums[0] L=nums[1..] window(L,t)|:sum(_)/t"
+  },
+  {
+   "task": "binary_search",
+   "family": "HEAD",
+   "hand_family": "HEAD",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "t=nums[0] L=nums[1..] bsearch(L,t)"
+  },
+  {
+   "task": "transpose",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  },
+  {
+   "task": "row_sums",
+   "family": "APPLY",
+   "hand_family": null,
+   "one_example": "nofind",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "word_freq",
+   "family": "COUNT",
+   "hand_family": null,
+   "one_example": "nofind",
+   "with_model_examples": "nofind",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": null
+  },
+  {
+   "task": "group_first_letter",
+   "family": "COUNT",
+   "hand_family": "COUNT",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "m=freq(ws|:_[0])\n[str(k)+\":\"+str(m[k]) @k:sort(keys(m))]"
+  },
+  {
+   "task": "median",
+   "family": "APPLY",
+   "hand_family": "APPLY",
+   "one_example": "overfit",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "median(nums)"
+  },
+  {
+   "task": "mode",
+   "family": "APPLY",
+   "hand_family": "APPLY",
+   "one_example": "overfit",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "mode(nums)"
+  },
+  {
+   "task": "sort_by_len",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  },
+  {
+   "task": "histogram",
+   "family": "COUNT",
+   "hand_family": "COUNT",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "m=freq(nums|:_/10*10)\n[str(k)+\":\"+str(m[k]) @k:sort(keys(m))]"
+  },
+  {
+   "task": "range_stats",
+   "family": "APPLY",
+   "hand_family": "APPLY",
+   "one_example": "solved",
+   "with_model_examples": "solved",
+   "model_examples": 2,
+   "model_examples_correct": 2,
+   "first": "[min(nums),max(nums),sum(nums)]"
+  },
+  {
+   "task": "dot_product",
+   "family": null,
+   "hand_family": null,
+   "one_example": "nofamily",
+   "with_model_examples": "nofamily",
+   "model_examples": 2,
+   "model_examples_correct": 0,
+   "first": null
+  }
+ ]
+}

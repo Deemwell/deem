@@ -1,0 +1,30 @@
+/target
+*.deemb
+*.o
+*.tmp
+/benchmarks/execution/bin
+/benchmarks/execution_run.log
+__pycache__/
+.deem/
+/benchmarks/generation_run.log
+
+# Deem Lab: local state (database, logs, window profile)
+lab/lab.db
+lab/lab.db-*
+lab/logs/
+lab/.window/
+lab/__pycache__/
+lab/runs/
+.claude/worktrees/
+
+# release cleanup (docs/RELEASE_CHECKLIST.md)
+*.log
+*.bak
+*.pdb
+*.exe
+.claude/
+lab/.window/
+tests/programs/*.tmp
+.vscode/
+Thumbs.db
+benchmarks/execution/large/

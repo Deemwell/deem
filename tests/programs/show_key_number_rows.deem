@@ -1,0 +1,1 @@
+c=[:] @w:["apple","bob","cat","ant"]{c[w[0]]+=1} ["{k}:{c[k]}" @k:sort(keys(c))]

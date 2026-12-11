@@ -1,0 +1,2219 @@
+{
+ "suite": "40",
+ "model": "qwen2.5-coder-7b-instruct",
+ "base": "http://localhost:1234/v1",
+ "temperature": 0.0,
+ "attempts": 3,
+ "feedback": "human",
+ "grammar": false,
+ "summary": {
+  "python": {
+   "success_rate": 0.95,
+   "first_try_success": 0.875,
+   "mean_attempts": 1.2,
+   "completion_tokens": 3050,
+   "prompt_tokens": 7565,
+   "gen_seconds": 343.2,
+   "total_tokens": 10615
+  },
+  "rust": {
+   "success_rate": 0.825,
+   "first_try_success": 0.225,
+   "mean_attempts": 2.05,
+   "completion_tokens": 10616,
+   "prompt_tokens": 33148,
+   "gen_seconds": 1051.2,
+   "total_tokens": 43764
+  },
+  "aix": {
+   "success_rate": 0.3,
+   "first_try_success": 0.175,
+   "mean_attempts": 2.52,
+   "completion_tokens": 5125,
+   "prompt_tokens": 182531,
+   "gen_seconds": 637.8,
+   "total_tokens": 187656
+  }
+ },
+ "results": [
+  {
+   "task": "reverse_words",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 104,
+   "completion_tokens": 39,
+   "gen_seconds": 3.12,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.readline().strip()\nwords = input_line.split()\nreversed_words = ' '.join(reversed(words))\nprint(reversed_words)\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.readline().strip()\nwords = input_line.split()\nreversed_words = ' '.join(reversed(words))\nprint(reversed_words)\n",
+   "code_chars": 146,
+   "cat": "str"
+  },
+  {
+   "task": "reverse_words",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 870,
+   "completion_tokens": 151,
+   "gen_seconds": 7.0,
+   "success": true,
+   "errors": [
+    "C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_j0w1tvpb\\prog.rs:4:74\n  |\n4 |     let reversed: String = words.iter().rev().map(|word| word).collect::<Vec<&str>>().join(\" \");\n  |                                                                -------   ^^^^^^^^^ value of type `Vec<&str>` cannot be built from `std::iter::Iterator<Item=&&str>`\n  |                                                                "
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().lines().next().unwrap().unwrap();\n    let words: Vec<&str> = input.split_whitespace().collect();\n    let reversed: String = words.iter().rev().map(|word| word).collect::<Vec<&str>>().join(\" \");\n    println!(\"{}\", reversed);\n}\n",
+    "fn main() {\n    let input = std::io::stdin().lines().next().unwrap().unwrap();\n    let words: Vec<&str> = input.split_whitespace().collect();\n    let reversed: String = words.iter().rev().map(|word| *word).collect::<Vec<&str>>().join(\" \");\n    println!(\"{}\", reversed);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let input = std::io::stdin().lines().next().unwrap().unwrap();\n    let words: Vec<&str> = input.split_whitespace().collect();\n    let reversed: String = words.iter().rev().map(|word| *word).collect::<Vec<&str>>().join(\" \");\n    println!(\"{}\", reversed);\n}\n",
+   "code_chars": 272,
+   "cat": "str"
+  },
+  {
+   "task": "reverse_words",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1696,
+   "completion_tokens": 17,
+   "gen_seconds": 3.42,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "xs=split(input(),\" \")|rev|join(_,\" \") print(xs)\n"
+   ],
+   "final_code": "xs=split(input(),\" \")|rev|join(_,\" \") print(xs)\n",
+   "code_chars": 48,
+   "cat": "str"
+  },
+  {
+   "task": "vowel_count",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 129,
+   "completion_tokens": 47,
+   "gen_seconds": 3.04,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\nfor word in sys.stdin.read().split():\n    vowels = sum(1 for char in word if char.lower() in 'aeiou')\n    print(f\"{word} {vowels}\")\n"
+   ],
+   "final_code": "import sys\n\nfor word in sys.stdin.read().split():\n    vowels = sum(1 for char in word if char.lower() in 'aeiou')\n    print(f\"{word} {vowels}\")\n",
+   "code_chars": 144,
+   "cat": "str"
+  },
+  {
+   "task": "vowel_count",
+   "lang": "rust",
+   "attempts": 1,
+   "prompt_tokens": 138,
+   "completion_tokens": 106,
+   "gen_seconds": 3.77,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "fn main() {\n    use std::io::{self, Write};\n\n    let mut input = String::new();\n    io::stdin().read_line(&mut input).unwrap();\n    let words: Vec<&str> = input.trim().split_whitespace().collect();\n\n    for word in words {\n        let vowel_count = word.chars()\n            .filter(|&c| \"aeiouAEIOU\".contains(c))\n            .count();\n        println!(\"{} {}\", word, vowel_count);\n    }\n}\n"
+   ],
+   "final_code": "fn main() {\n    use std::io::{self, Write};\n\n    let mut input = String::new();\n    io::stdin().read_line(&mut input).unwrap();\n    let words: Vec<&str> = input.trim().split_whitespace().collect();\n\n    for word in words {\n        let vowel_count = word.chars()\n            .filter(|&c| \"aeiouAEIOU\".contains(c))\n            .count();\n        println!(\"{} {}\", word, vowel_count);\n    }\n}\n",
+   "code_chars": 389,
+   "cat": "str"
+  },
+  {
+   "task": "vowel_count",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5522,
+   "completion_tokens": 183,
+   "gen_seconds": 9.53,
+   "success": false,
+   "errors": [
+    "error E0304 at 2:31: `chr` expects int here, found str. hint: signature: chr(int)->str",
+    "error E0304 at 2:31: `chr` expects int here, found str. hint: signature: chr(int)->str",
+    "error E0304 at 2:31: `chr` expects int here, found str. hint: signature: chr(int)->str"
+   ],
+   "codes": [
+    "vowels=\"aeiou\"\ncount_vowels(word)=word|:char(_)|?vowels.contains(_)?1:0|sum\nprint(input()|split(\" \")|:word(count_vowels(word),\" \",word)|join(\"\\n\"))\n",
+    "vowels=\"aeiou\"\ncount_vowels(word)=word|:char(_)|?vowels.contains(_)?1:0|sum\nprint(input()|split(\" \")|:word(count_vowels(word),\" \",word)|join(\"\\n\"))\n",
+    "vowels=\"aeiou\"\ncount_vowels(word)=word|:char(_)|?vowels.contains(_)?1:0|sum\nprint(input()|split(\" \")|:word(count_vowels(word),\" \",word)|join(\"\\n\"))\n"
+   ],
+   "cat": "str"
+  },
+  {
+   "task": "palindrome",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 96,
+   "completion_tokens": 30,
+   "gen_seconds": 2.73,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "word = input().lower()\nif word == word[::-1]:\n    print(\"yes\")\nelse:\n    print(\"no\")\n"
+   ],
+   "final_code": "word = input().lower()\nif word == word[::-1]:\n    print(\"yes\")\nelse:\n    print(\"no\")\n",
+   "code_chars": 85,
+   "cat": "str"
+  },
+  {
+   "task": "palindrome",
+   "lang": "rust",
+   "attempts": 1,
+   "prompt_tokens": 105,
+   "completion_tokens": 79,
+   "gen_seconds": 3.45,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim().to_lowercase();\n    let reversed: String = input.chars().rev().collect();\n    if input == reversed {\n        println!(\"yes\");\n    } else {\n        println!(\"no\");\n    }\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim().to_lowercase();\n    let reversed: String = input.chars().rev().collect();\n    if input == reversed {\n        println!(\"yes\");\n    } else {\n        println!(\"no\");\n    }\n}\n",
+   "code_chars": 300,
+   "cat": "str"
+  },
+  {
+   "task": "palindrome",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3481,
+   "completion_tokens": 55,
+   "gen_seconds": 5.51,
+   "success": true,
+   "errors": [
+    "error E0417 at 1:28: built-in `chars` cannot be used as a value. hint: to call it write `chars(..)` with no space before `(`; to pass it as a value wrap it: `\\x.chars(x)`"
+   ],
+   "codes": [
+    "s=input() s=s.lower() r=s|:chars|rev|join('') print(s==r?\"yes\":\"no\")\n",
+    "s=input() s=s.lower() r=chars(s)|rev|join('') print(s==r?\"yes\":\"no\")\n"
+   ],
+   "final_code": "s=input() s=s.lower() r=chars(s)|rev|join('') print(s==r?\"yes\":\"no\")\n",
+   "code_chars": 69,
+   "cat": "str"
+  },
+  {
+   "task": "caesar",
+   "lang": "python",
+   "attempts": 3,
+   "prompt_tokens": 944,
+   "completion_tokens": 240,
+   "gen_seconds": 10.28,
+   "success": false,
+   "errors": [
+    "For input:\n3 hello world\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_9_yg1xxq\\prog.py\", line 3, in <module>\n    k, text = input().split()\n    ^^^^^^^\nValueError: too many values to unpack (expected 2)",
+    "For input:\n3 hello world\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_9_yg1xxq\\prog.py\", line 3, in <module>\n    k, text = input().split()\n    ^^^^^^^\nValueError: too many values to unpack (expected 2)",
+    "For input:\n3 hello world\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_9_yg1xxq\\prog.py\", line 3, in <module>\n    k, text = input().split()\n    ^^^^^^^\nValueError: too many values to unpack (expected 2)"
+   ],
+   "codes": [
+    "import sys\n\nk, text = input().split()\nk = int(k)\nresult = []\n\nfor char in text:\n    if char.isalpha():\n        shift = (ord(char) - ord('a') + k) % 26\n        result.append(chr(ord('a') + shift))\n    else:\n        result.append(char)\n\nprint(''.join(result))\n",
+    "import sys\n\nk, text = input().split()\nk = int(k)\nresult = []\n\nfor char in text:\n    if char.isalpha():\n        shift = (ord(char) - ord('a') + k) % 26\n        result.append(chr(ord('a') + shift))\n    else:\n        result.append(char)\n\nprint(''.join(result))\n",
+    "import sys\n\nk, text = input().split()\nk = int(k)\nresult = []\n\nfor char in text:\n    if char.isalpha():\n        shift = (ord(char) - ord('a') + k) % 26\n        result.append(chr(ord('a') + shift))\n    else:\n        result.append(char)\n\nprint(''.join(result))\n"
+   ],
+   "cat": "str"
+  },
+  {
+   "task": "caesar",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 1594,
+   "completion_tokens": 435,
+   "gen_seconds": 13.19,
+   "success": false,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_ks9cmhy5\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std",
+    "For input:\n3 hello world\nThe program printed:\nkhoor\nExpected:\nkhoor zruog",
+    "For input:\n3 hello world\nThe program printed:\nkhoor\nExpected:\nkhoor zruog"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let k: isize = parts[0].parse().unwrap();\n    let text = parts[1];\n\n    let result: String = text.chars().map(|c| {\n        if c.is_ascii_lowercase() {\n            let shifted = ((c as u8 - b'a' + k as u8 + 26) % 26) + b'a';\n            shifted as char\n        } else {\n            c\n        }\n    }).collect();\n\n    println!(\"{}\", result);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let k: isize = parts[0].parse().unwrap();\n    let text = parts[1];\n\n    let result: String = text.chars().map(|c| {\n        if c.is_ascii_lowercase() {\n            let shifted = ((c as u8 - b'a' + k as u8 + 26) % 26) + b'a';\n            shifted as char\n        } else {\n            c\n        }\n    }).collect();\n\n    println!(\"{}\", result);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let k: isize = parts[0].parse().unwrap();\n    let text = parts[1];\n\n    let result: String = text.chars().map(|c| {\n        if c.is_ascii_lowercase() {\n            let shifted = ((c as u8 - b'a' + k as u8 + 26) % 26) + b'a';\n            shifted as char\n        } else {\n            c\n        }\n    }).collect();\n\n    println!(\"{}\", result);\n}\n"
+   ],
+   "cat": "str"
+  },
+  {
+   "task": "caesar",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5528,
+   "completion_tokens": 168,
+   "gen_seconds": 9.49,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:65: expected expression, found `|`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:65: expected expression, found `|`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:65: expected expression, found `|`. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "shift(k,s)=s|:char(c){c>='a'&c<='z'?char((c-'a'+k+26)%26+'a'):c}|join(_,\"\")\nprint(shift(int(read()),read()))\n",
+    "shift(k,s)=s|:char(c){c>='a'&c<='z'?char((c-'a'+k+26)%26+'a'):c}|join(_,\"\")\nprint(shift(int(read()),read()))\n",
+    "shift(k,s)=s|:char(c){c>='a'&c<='z'?char((c-'a'+k+26)%26+'a'):c}|join(_,\"\")\nprint(shift(int(read()),read()))\n"
+   ],
+   "cat": "str"
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 113,
+   "completion_tokens": 66,
+   "gen_seconds": 3.39,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\nfrom collections import Counter\n\ninput_line = sys.stdin.read().lower()\nfiltered_chars = [char for char in input_line if char.isalpha()]\nchar_counts = Counter(filtered_chars)\nmost_common_char = char_counts.most_common(1)[0][0]\nprint(most_common_char)\n"
+   ],
+   "final_code": "import sys\nfrom collections import Counter\n\ninput_line = sys.stdin.read().lower()\nfiltered_chars = [char for char in input_line if char.isalpha()]\nchar_counts = Counter(filtered_chars)\nmost_common_char = char_counts.most_common(1)[0][0]\nprint(most_common_char)\n",
+   "code_chars": 261,
+   "cat": "str"
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "rust",
+   "attempts": 1,
+   "prompt_tokens": 122,
+   "completion_tokens": 173,
+   "gen_seconds": 4.62,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "use std::collections::HashMap;\n\nfn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.to_lowercase();\n\n    let mut char_count = HashMap::new();\n    for c in input.chars() {\n        if c.is_alphabetic() {\n            *char_count.entry(c).or_insert(0) += 1;\n        }\n    }\n\n    let mut most_common_char = 'z';\n    let mut max_count = 0;\n\n    for (&c, &count) in char_count.iter() {\n        if count > max_count || (count == max_count && c < most_common_char) {\n            most_common_char = c;\n            max_count = count;\n        }\n    }\n\n    println!(\"{}\", most_common_char);\n}\n"
+   ],
+   "final_code": "use std::collections::HashMap;\n\nfn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.to_lowercase();\n\n    let mut char_count = HashMap::new();\n    for c in input.chars() {\n        if c.is_alphabetic() {\n            *char_count.entry(c).or_insert(0) += 1;\n        }\n    }\n\n    let mut most_common_char = 'z';\n    let mut max_count = 0;\n\n    for (&c, &count) in char_count.iter() {\n        if count > max_count || (count == max_count && c < most_common_char) {\n            most_common_char = c;\n            max_count = count;\n        }\n    }\n\n    println!(\"{}\", most_common_char);\n}\n",
+   "code_chars": 650,
+   "cat": "str"
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5504,
+   "completion_tokens": 207,
+   "gen_seconds": 9.77,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:104: expected `,` or `)` in argument list, found `:`. expected one of: , )",
+    "error E0201 at 1:104: expected `,` or `)` in argument list, found `:`. expected one of: , )",
+    "error E0201 at 1:104: expected `,` or `)` in argument list, found `:`. expected one of: , )"
+   ],
+   "codes": [
+    "c=[:] @w:split(read(),\"[^a-z]\")|:lower(){c[w]=(c[w]??0)+1} print(sortby(keys(c),\\k:c[k]|:int(_)|sum)|:k:c[k]|:int(_)|max|has(c,_)|k)\n",
+    "c=[:] @w:split(read(),\"[^a-z]\")|:lower(){c[w]=(c[w]??0)+1} print(sortby(keys(c),\\k:c[k]|:int(_)|sum)|:k:c[k]|:int(_)|max|has(c,_)|k)\n",
+    "c=[:] @w:split(read(),\"[^a-z]\")|:lower(){c[w]=(c[w]??0)+1} print(sortby(keys(c),\\k:c[k]|:int(_)|sum)|:k:c[k]|:int(_)|max|has(c,_)|k)\n"
+   ],
+   "cat": "str"
+  },
+  {
+   "task": "capitalize",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 104,
+   "completion_tokens": 51,
+   "gen_seconds": 3.04,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.readline().strip()\nwords = input_line.split()\ncapitalized_words = [word.capitalize() for word in words]\noutput_line = ' '.join(capitalized_words)\nprint(output_line)\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.readline().strip()\nwords = input_line.split()\ncapitalized_words = [word.capitalize() for word in words]\noutput_line = ' '.join(capitalized_words)\nprint(output_line)\n",
+   "code_chars": 200,
+   "cat": "str"
+  },
+  {
+   "task": "capitalize",
+   "lang": "rust",
+   "attempts": 1,
+   "prompt_tokens": 113,
+   "completion_tokens": 113,
+   "gen_seconds": 3.9,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().lines().next().unwrap().unwrap();\n    let output: String = input\n        .split_whitespace()\n        .map(|word| {\n            let mut chars = word.chars();\n            if let Some(first) = chars.next() {\n                first.to_uppercase().collect::<String>() + chars.as_str()\n            } else {\n                word.to_string()\n            }\n        })\n        .collect::<Vec<String>>()\n        .join(\" \");\n    println!(\"{}\", output);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let input = std::io::stdin().lines().next().unwrap().unwrap();\n    let output: String = input\n        .split_whitespace()\n        .map(|word| {\n            let mut chars = word.chars();\n            if let Some(first) = chars.next() {\n                first.to_uppercase().collect::<String>() + chars.as_str()\n            } else {\n                word.to_string()\n            }\n        })\n        .collect::<Vec<String>>()\n        .join(\" \");\n    println!(\"{}\", output);\n}\n",
+   "code_chars": 487,
+   "cat": "str"
+  },
+  {
+   "task": "capitalize",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5392,
+   "completion_tokens": 104,
+   "gen_seconds": 8.43,
+   "success": false,
+   "errors": [
+    "error E0417 at 1:1: built-in `read` cannot be used as a value. hint: to call it write `read(..)` with no space before `(`; to pass it as a value wrap it: `\\x.read(x)`",
+    "error E0303 at 1:1: `read` called with 0 argument(s). hint: signature: read(str)->str",
+    "error E0303 at 1:1: `read` called with 0 argument(s). hint: signature: read(str)->str"
+   ],
+   "codes": [
+    "read s print(s|split(\" \")|map(\\w.w[0].upper()+w[1..]|join(_,\" \"))|join(_,\" \"))\n",
+    "read() print(read()|split(\" \")|map(\\w.w[0].upper()+w[1..]|join(_,\" \"))|join(_,\" \"))\n",
+    "read() print(read(\"input()\")|split(\" \")|map(\\w.w[0].upper()+w[1..]|join(_,\" \"))|join(_,\" \"))\n"
+   ],
+   "cat": "str"
+  },
+  {
+   "task": "rle",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 126,
+   "completion_tokens": 97,
+   "gen_seconds": 3.69,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_string = sys.stdin.read().strip()\nencoded_string = \"\"\ncount = 1\n\nfor i in range(1, len(input_string)):\n    if input_string[i] == input_string[i - 1]:\n        count += 1\n    else:\n        encoded_string += input_string[i - 1] + str(count)\n        count = 1\n\nencoded_string += input_string[-1] + str(count)\nprint(encoded_string)\n"
+   ],
+   "final_code": "import sys\n\ninput_string = sys.stdin.read().strip()\nencoded_string = \"\"\ncount = 1\n\nfor i in range(1, len(input_string)):\n    if input_string[i] == input_string[i - 1]:\n        count += 1\n    else:\n        encoded_string += input_string[i - 1] + str(count)\n        count = 1\n\nencoded_string += input_string[-1] + str(count)\nprint(encoded_string)\n",
+   "code_chars": 345,
+   "cat": "str"
+  },
+  {
+   "task": "rle",
+   "lang": "rust",
+   "attempts": 1,
+   "prompt_tokens": 135,
+   "completion_tokens": 133,
+   "gen_seconds": 4.17,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "use std::io;\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim();\n\n    let mut encoded = String::new();\n    let mut chars = input.chars().peekable();\n    while let Some(c) = chars.next() {\n        let mut count = 1;\n        while chars.peek().is_some_and(|&x| x == c) {\n            chars.next();\n            count += 1;\n        }\n        encoded.push(c);\n        encoded.push_str(&count.to_string());\n    }\n\n    println!(\"{}\", encoded);\n}\n"
+   ],
+   "final_code": "use std::io;\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim();\n\n    let mut encoded = String::new();\n    let mut chars = input.chars().peekable();\n    while let Some(c) = chars.next() {\n        let mut count = 1;\n        while chars.peek().is_some_and(|&x| x == c) {\n            chars.next();\n            count += 1;\n        }\n        encoded.push(c);\n        encoded.push_str(&count.to_string());\n    }\n\n    println!(\"{}\", encoded);\n}\n",
+   "code_chars": 512,
+   "cat": "str"
+  },
+  {
+   "task": "rle",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5514,
+   "completion_tokens": 166,
+   "gen_seconds": 9.12,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:20: unknown variable `while`. hint: loops: `@x:xs{..}`, `@i:0..n{..}`, `@cond{..}`",
+    "error E0302 at 1:43: condition must be bool, found range. hint: conditions accept bool, numbers (0 is false) and str/array/map (empty is false)",
+    "error E0402 at 1:40: unknown variable `while`. hint: loops: `@x:xs{..}`, `@i:0..n{..}`, `@cond{..}`"
+   ],
+   "codes": [
+    "s=input() r=[] i=0 while i<len(s){j=i+1 while j<len(s)&&s[j]==s[i]j+=1 r.push(s[i]) r.push(j-i) i=j} print(r|join(_,\"\"))\n",
+    "s=input() r=[] i=0 @i:0..<len(s){j=i+1 @j:0..<len(s)&&s[j]==s[i]{j+=1} r.push(s[i]) r.push(j-i) i=j} print(r|join(_,\"\"))\n",
+    "s=input() r=[] i=0 @i:0..<len(s){j=i+1 while j<len(s)&&s[j]==s[i]j+=1 r.push(s[i]) r.push(j-i) i=j} print(r|join(_,\"\"))\n"
+   ],
+   "cat": "str"
+  },
+  {
+   "task": "longest_word",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 103,
+   "completion_tokens": 33,
+   "gen_seconds": 2.78,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\nwords = sys.stdin.read().strip().split()\nlongest_word = max(words, key=len)\nprint(longest_word)\n"
+   ],
+   "final_code": "import sys\n\nwords = sys.stdin.read().strip().split()\nlongest_word = max(words, key=len)\nprint(longest_word)\n",
+   "code_chars": 108,
+   "cat": "str"
+  },
+  {
+   "task": "longest_word",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 657,
+   "completion_tokens": 173,
+   "gen_seconds": 7.07,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_fjuiat7y\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let words: Vec<&str> = input.trim().split_whitespace().collect();\n    let mut longest_word = \"\";\n\n    for word in words {\n        if word.len() > longest_word.len() {\n            longest_word = word;\n        }\n    }\n\n    println!(\"{}\", longest_word);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let words: Vec<&str> = input.trim().split_whitespace().collect();\n    let mut longest_word = \"\";\n\n    for word in words {\n        if word.len() > longest_word.len() {\n            longest_word = word;\n        }\n    }\n\n    println!(\"{}\", longest_word);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let words: Vec<&str> = input.trim().split_whitespace().collect();\n    let mut longest_word = \"\";\n\n    for word in words {\n        if word.len() > longest_word.len() {\n            longest_word = word;\n        }\n    }\n\n    println!(\"{}\", longest_word);\n}\n",
+   "code_chars": 357,
+   "cat": "str"
+  },
+  {
+   "task": "longest_word",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3472,
+   "completion_tokens": 74,
+   "gen_seconds": 5.61,
+   "success": true,
+   "errors": [
+    "error E0304 at 1:1: cannot assign [str] to `longest_word` of type str"
+   ],
+   "codes": [
+    "longest_word=split(input(), \" \")|:len(_)>len(longest_word)?longest_word:_ print(longest_word)\n",
+    "longest_word=\"\"\n@word:split(input(), \" \"){\n    word.len()>longest_word.len()?longest_word=word\n}\nprint(longest_word)\n"
+   ],
+   "final_code": "longest_word=\"\"\n@word:split(input(), \" \"){\n    word.len()>longest_word.len()?longest_word=word\n}\nprint(longest_word)\n",
+   "code_chars": 117,
+   "cat": "str"
+  },
+  {
+   "task": "anagram",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 106,
+   "completion_tokens": 51,
+   "gen_seconds": 2.98,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.readline().strip().lower()\nword1, word2 = input_line.split()\n\nif sorted(word1) == sorted(word2):\n    print(\"yes\")\nelse:\n    print(\"no\")\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.readline().strip().lower()\nword1, word2 = input_line.split()\n\nif sorted(word1) == sorted(word2):\n    print(\"yes\")\nelse:\n    print(\"no\")\n",
+   "code_chars": 171,
+   "cat": "str"
+  },
+  {
+   "task": "anagram",
+   "lang": "rust",
+   "attempts": 1,
+   "prompt_tokens": 115,
+   "completion_tokens": 131,
+   "gen_seconds": 4.1,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let words: Vec<&str> = input.trim().split_whitespace().collect();\n    let mut chars1: Vec<char> = words[0].to_lowercase().chars().collect();\n    let mut chars2: Vec<char> = words[1].to_lowercase().chars().collect();\n    chars1.sort_unstable();\n    chars2.sort_unstable();\n    if chars1 == chars2 {\n        println!(\"yes\");\n    } else {\n        println!(\"no\");\n    }\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let words: Vec<&str> = input.trim().split_whitespace().collect();\n    let mut chars1: Vec<char> = words[0].to_lowercase().chars().collect();\n    let mut chars2: Vec<char> = words[1].to_lowercase().chars().collect();\n    chars1.sort_unstable();\n    chars2.sort_unstable();\n    if chars1 == chars2 {\n        println!(\"yes\");\n    } else {\n        println!(\"no\");\n    }\n}\n",
+   "code_chars": 472,
+   "cat": "str"
+  },
+  {
+   "task": "anagram",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5407,
+   "completion_tokens": 155,
+   "gen_seconds": 8.93,
+   "success": false,
+   "errors": [
+    "error E0304 at 1:41: `sort` expects [?5] here, found str. hint: signature: sort([T])->[T]",
+    "error E0304 at 1:31: cannot store [str] into a slot of type str",
+    "error E0304 at 1:31: cannot store [str] into a slot of type str"
+   ],
+   "codes": [
+    "@w:split(input().lower(),\" \"){w[0]=sort(w[0]) w[1]=sort(w[1])} print(w[0]==w[1]?\"yes\":\"no\")\n",
+    "@w:split(input().lower(),\" \"){w[0]=sort(split(w[0],\"\")) w[1]=sort(split(w[1],\"\"))} print(w[0]==w[1]?\"yes\":\"no\")\n",
+    "@w:split(input().lower(),\" \"){w[0]=sort(split(w[0],\"\")) w[1]=sort(split(w[1],\"\"))} print(w[0]==w[1]?\"yes\":\"no\")\n"
+   ],
+   "cat": "str"
+  },
+  {
+   "task": "unique_chars",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 98,
+   "completion_tokens": 44,
+   "gen_seconds": 2.97,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_string = sys.stdin.read().strip()\nresult = ''.join([char for idx, char in enumerate(input_string) if char not in input_string[:idx]])\nprint(result)\n"
+   ],
+   "final_code": "import sys\n\ninput_string = sys.stdin.read().strip()\nresult = ''.join([char for idx, char in enumerate(input_string) if char not in input_string[:idx]])\nprint(result)\n",
+   "code_chars": 166,
+   "cat": "str"
+  },
+  {
+   "task": "unique_chars",
+   "lang": "rust",
+   "attempts": 1,
+   "prompt_tokens": 107,
+   "completion_tokens": 95,
+   "gen_seconds": 3.56,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "use std::collections::HashSet;\n\nfn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim();\n\n    let mut seen = HashSet::new();\n    let mut result = String::new();\n\n    for c in input.chars() {\n        if seen.insert(c) {\n            result.push(c);\n        }\n    }\n\n    println!(\"{}\", result);\n}\n"
+   ],
+   "final_code": "use std::collections::HashSet;\n\nfn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim();\n\n    let mut seen = HashSet::new();\n    let mut result = String::new();\n\n    for c in input.chars() {\n        if seen.insert(c) {\n            result.push(c);\n        }\n    }\n\n    println!(\"{}\", result);\n}\n",
+   "code_chars": 367,
+   "cat": "str"
+  },
+  {
+   "task": "unique_chars",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5303,
+   "completion_tokens": 88,
+   "gen_seconds": 8.14,
+   "success": false,
+   "errors": [
+    "For input:\nprogramming\nruntime error[R0201]: cannot parse \"programming\" as int\n   in main.lambda9\n   in main",
+    "For input:\nprogramming\nThe program printed:\nprogramming\nExpected:\nprogamin",
+    "For input:\nprogramming\nThe program printed:\nprogramming\nExpected:\nprogamin"
+   ],
+   "codes": [
+    "xs=split(input(),\"\")|:int(_) r=[] @x:xs{!contains(r,x)?r.push(x)} print(join(r,\"\"))\n",
+    "xs=split(input(),\"\") r=[] @x:xs{!contains(r,x)?r.push(x)} print(join(r,\"\"))\n",
+    "xs=split(input(),\"\") r=[] @x:xs{!contains(r,x)?r.push(x)} print(join(r,\"\"))\n"
+   ],
+   "cat": "str"
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 152,
+   "completion_tokens": 83,
+   "gen_seconds": 3.43,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n"
+   ],
+   "final_code": "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n",
+   "code_chars": 216,
+   "cat": "num"
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 810,
+   "completion_tokens": 232,
+   "gen_seconds": 7.98,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_v0z_mfu2\\prog.rs:2:35\n  |\n2 |     let n: u32 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n  |                                   ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846"
+   ],
+   "codes": [
+    "fn main() {\n    let n: u32 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n    for i in 1..=n {\n        if i % 15 == 0 {\n            println!(\"FizzBuzz\");\n        } else if i % 3 == 0 {\n            println!(\"Fizz\");\n        } else if i % 5 == 0 {\n            println!(\"Buzz\");\n        } else {\n            println!(\"{}\", i);\n        }\n    }\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    for i in 1..=n {\n        if i % 15 == 0 {\n            println!(\"FizzBuzz\");\n        } else if i % 3 == 0 {\n            println!(\"Fizz\");\n        } else if i % 5 == 0 {\n            println!(\"Buzz\");\n        } else {\n            println!(\"{}\", i);\n        }\n    }\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    for i in 1..=n {\n        if i % 15 == 0 {\n            println!(\"FizzBuzz\");\n        } else if i % 3 == 0 {\n            println!(\"Fizz\");\n        } else if i % 5 == 0 {\n            println!(\"Buzz\");\n        } else {\n            println!(\"{}\", i);\n        }\n    }\n}\n",
+   "code_chars": 416,
+   "cat": "num"
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5526,
+   "completion_tokens": 138,
+   "gen_seconds": 8.86,
+   "success": false,
+   "errors": [
+    "error E0303 at 1:4: `read` called with 0 argument(s). hint: signature: read(str)->str",
+    "error E0303 at 1:4: `read` called with 0 argument(s). hint: signature: read(str)->str",
+    "error E0303 at 1:4: `read` called with 0 argument(s). hint: signature: read(str)->str"
+   ],
+   "codes": [
+    "@n:read()|:int(_) @i:1..n{print(i%15==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i)}\n",
+    "@n:read()|:int() @i:1..n{print(i%15==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i)}\n",
+    "@n:read()|:int() @i:1..n{print(i%15==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i)}\n"
+   ],
+   "cat": "num"
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 106,
+   "completion_tokens": 44,
+   "gen_seconds": 2.96,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import math\n\na, b = map(int, input().split())\ngcd = math.gcd(a, b)\nlcm = abs(a*b) // gcd\nprint(gcd, lcm)\n"
+   ],
+   "final_code": "import math\n\na, b = map(int, input().split())\ngcd = math.gcd(a, b)\nlcm = abs(a*b) // gcd\nprint(gcd, lcm)\n",
+   "code_chars": 105,
+   "cat": "num"
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 742,
+   "completion_tokens": 307,
+   "gen_seconds": 8.9,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_mtvg6_7j\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let (a, b) = (numbers[0], numbers[1]);\n    let gcd = gcd(a, b);\n    let lcm = (a * b) / gcd;\n    println!(\"{} {}\", gcd, lcm);\n}\n\nfn gcd(mut a: i32, mut b: i32) -> i32 {\n    while b != 0 {\n        let temp = b;\n        b = a % b;\n        a = temp;\n    }\n    a\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let (a, b) = (numbers[0], numbers[1]);\n    let gcd = gcd(a, b);\n    let lcm = (a * b) / gcd;\n    println!(\"{} {}\", gcd, lcm);\n}\n\nfn gcd(mut a: i32, mut b: i32) -> i32 {\n    while b != 0 {\n        let temp = b;\n        b = a % b;\n        a = temp;\n    }\n    a\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let (a, b) = (numbers[0], numbers[1]);\n    let gcd = gcd(a, b);\n    let lcm = (a * b) / gcd;\n    println!(\"{} {}\", gcd, lcm);\n}\n\nfn gcd(mut a: i32, mut b: i32) -> i32 {\n    while b != 0 {\n        let temp = b;\n        b = a % b;\n        a = temp;\n    }\n    a\n}\n",
+   "code_chars": 457,
+   "cat": "num"
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5428,
+   "completion_tokens": 179,
+   "gen_seconds": 9.52,
+   "success": false,
+   "errors": [
+    "error E0408 at 3:1: `read` is a built-in function and cannot be redefined. hint: choose another name",
+    "error E0208 at 4:5: functions can only be defined at the top level. hint: use a lambda instead: `name=\\x.body`",
+    "error E0208 at 4:5: functions can only be defined at the top level. hint: use a lambda instead: `name=\\x.body`"
+   ],
+   "codes": [
+    "gcd(a,b)=b?gcd(b,a%b):a\nlcm(a,b)=a*b/gcd(a,b)\nread(a,b)=split(input(),\"\")|:int(_) print(gcd(a,b),lcm(a,b))\n",
+    "gcd(a,b)=b?gcd(b,a%b):a\nlcm(a,b)=a*b/gcd(a,b)\nmain()={\n    read(a,b)=split(input(),\"\")|:int(_)\n    print(gcd(a,b),lcm(a,b))\n}\n",
+    "gcd(a,b)=b?gcd(b,a%b):a\nlcm(a,b)=a*b/gcd(a,b)\nmain()={\n    read(a,b)=split(input(),\"\")|:int(_)\n    print(gcd(a,b),lcm(a,b))\n}\n"
+   ],
+   "cat": "num"
+  },
+  {
+   "task": "digit_sum",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 95,
+   "completion_tokens": 16,
+   "gen_seconds": 2.51,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "print(sum(int(digit) for digit in input()))\n"
+   ],
+   "final_code": "print(sum(int(digit) for digit in input()))\n",
+   "code_chars": 44,
+   "cat": "num"
+  },
+  {
+   "task": "digit_sum",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 628,
+   "completion_tokens": 125,
+   "gen_seconds": 6.38,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_cw6md4_m\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let sum: u32 = input.trim().chars().map(|c| c.to_digit(10).unwrap()).sum();\n    println!(\"{}\", sum);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let sum: u32 = input.trim().chars().map(|c| c.to_digit(10).unwrap()).sum();\n    println!(\"{}\", sum);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let sum: u32 = input.trim().chars().map(|c| c.to_digit(10).unwrap()).sum();\n    println!(\"{}\", sum);\n}\n",
+   "code_chars": 207,
+   "cat": "num"
+  },
+  {
+   "task": "digit_sum",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5261,
+   "completion_tokens": 48,
+   "gen_seconds": 7.59,
+   "success": false,
+   "errors": [
+    "For input:\n12345\nThe program printed:\n12345\nExpected:\n15",
+    "For input:\n12345\nThe program printed:\n12345\nExpected:\n15",
+    "For input:\n12345\nThe program printed:\n12345\nExpected:\n15"
+   ],
+   "codes": [
+    "xs=split(input(),\"\")|:int(_) print(xs|sum)\n",
+    "xs=split(input(),\"\")|:int(_) print(xs|sum)\n",
+    "xs=split(input(),\"\")|:int(_) print(xs|sum)\n"
+   ],
+   "cat": "num"
+  },
+  {
+   "task": "fib_n",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 108,
+   "completion_tokens": 40,
+   "gen_seconds": 2.9,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n = int(input())\na, b = 0, 1\nfor _ in range(n):\n    a, b = b, a + b\nprint(a)\n"
+   ],
+   "final_code": "n = int(input())\na, b = 0, 1\nfor _ in range(n):\n    a, b = b, a + b\nprint(a)\n",
+   "code_chars": 77,
+   "cat": "num"
+  },
+  {
+   "task": "fib_n",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 388,
+   "completion_tokens": 195,
+   "gen_seconds": 7.27,
+   "success": true,
+   "errors": [
+    "For input:\n80\nThe program printed:\n-285007387\nExpected:\n23416728348467685"
+   ],
+   "codes": [
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: usize = input.trim().parse().unwrap();\n    let mut fib = vec![0, 1];\n    for i in 2..=n {\n        fib.push(fib[i-1] + fib[i-2]);\n    }\n    println!(\"{}\", fib[n]);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: usize = input.trim().parse().unwrap();\n    let mut fib = vec![0, 1];\n    for i in 2..=n {\n        fib.push(fib[i-1] as u128 + fib[i-2] as u128);\n    }\n    println!(\"{}\", fib[n]);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: usize = input.trim().parse().unwrap();\n    let mut fib = vec![0, 1];\n    for i in 2..=n {\n        fib.push(fib[i-1] as u128 + fib[i-2] as u128);\n    }\n    println!(\"{}\", fib[n]);\n}\n",
+   "code_chars": 292,
+   "cat": "num"
+  },
+  {
+   "task": "fib_n",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1700,
+   "completion_tokens": 26,
+   "gen_seconds": 2.66,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(int(input())))\n"
+   ],
+   "final_code": "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(int(input())))\n",
+   "code_chars": 56,
+   "cat": "num"
+  },
+  {
+   "task": "binary",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 99,
+   "completion_tokens": 13,
+   "gen_seconds": 2.55,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "print(bin(int(input()))[2:])\n"
+   ],
+   "final_code": "print(bin(int(input()))[2:])\n",
+   "code_chars": 29,
+   "cat": "num"
+  },
+  {
+   "task": "binary",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 636,
+   "completion_tokens": 100,
+   "gen_seconds": 6.13,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_ty1rwamz\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap().trim().parse::<u32>().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap().trim().parse::<u32>().unwrap();\n    println!(\"{:b}\", input);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim().parse::<u32>().unwrap();\n    println!(\"{:b}\", input);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim().parse::<u32>().unwrap();\n    println!(\"{:b}\", input);\n}\n",
+   "code_chars": 185,
+   "cat": "num"
+  },
+  {
+   "task": "binary",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5252,
+   "completion_tokens": 48,
+   "gen_seconds": 7.61,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:6: unknown variable `n`",
+    "error E0402 at 1:6: unknown variable `n`",
+    "error E0402 at 1:6: unknown variable `n`"
+   ],
+   "codes": [
+    "read(n) bin(n) |:int(_)|join(_,2)\n",
+    "read(n) bin(n) |:int(_)|join(_,2)\n",
+    "read(n) bin(n) |:int(_)|join(_,2)\n"
+   ],
+   "cat": "num"
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "python",
+   "attempts": 2,
+   "prompt_tokens": 323,
+   "completion_tokens": 130,
+   "gen_seconds": 6.45,
+   "success": true,
+   "errors": [
+    "For input:\n5\nThe program printed:\n\nExpected:\nnone"
+   ],
+   "codes": [
+    "n = int(input())\nperfect_numbers = [i for i in range(2, n+1) if sum(j for j in range(1, i) if i % j == 0) == i]\nprint(' '.join(map(str, perfect_numbers)))\n",
+    "n = int(input())\nperfect_numbers = [i for i in range(2, n+1) if sum(j for j in range(1, i) if i % j == 0) == i]\nif perfect_numbers:\n    print(' '.join(map(str, perfect_numbers)))\nelse:\n    print('none')\n"
+   ],
+   "final_code": "n = int(input())\nperfect_numbers = [i for i in range(2, n+1) if sum(j for j in range(1, i) if i % j == 0) == i]\nif perfect_numbers:\n    print(' '.join(map(str, perfect_numbers)))\nelse:\n    print('none')\n",
+   "code_chars": 203,
+   "cat": "num"
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 1540,
+   "completion_tokens": 412,
+   "gen_seconds": 12.76,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_7b62ht2q\\prog.rs:2:35\n  |\n2 |     let n: u32 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n  |                                   ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846",
+    "For input:\n5\nThe program printed:\n\nExpected:\nnone"
+   ],
+   "codes": [
+    "fn main() {\n    let n: u32 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n    for i in 1..=n {\n        if is_perfect(i) {\n            print!(\"{} \", i);\n        }\n    }\n}\n\nfn is_perfect(num: u32) -> bool {\n    let mut sum = 0;\n    for i in 1..num {\n        if num % i == 0 {\n            sum += i;\n        }\n    }\n    sum == num\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    for i in 1..=n {\n        if is_perfect(i) {\n            print!(\"{} \", i);\n        }\n    }\n}\n\nfn is_perfect(num: u32) -> bool {\n    let mut sum = 0;\n    for i in 1..num {\n        if num % i == 0 {\n            sum += i;\n        }\n    }\n    sum == num\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    let mut has_perfect = false;\n    for i in 1..=n {\n        if is_perfect(i) {\n            print!(\"{} \", i);\n            has_perfect = true;\n        }\n    }\n    if !has_perfect {\n        println!(\"none\");\n    }\n}\n\nfn is_perfect(num: u32) -> bool {\n    let mut sum = 0;\n    for i in 1..num {\n        if num % i == 0 {\n            sum += i;\n        }\n    }\n    sum == num\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    let mut has_perfect = false;\n    for i in 1..=n {\n        if is_perfect(i) {\n            print!(\"{} \", i);\n            has_perfect = true;\n        }\n    }\n    if !has_perfect {\n        println!(\"none\");\n    }\n}\n\nfn is_perfect(num: u32) -> bool {\n    let mut sum = 0;\n    for i in 1..num {\n        if num % i == 0 {\n            sum += i;\n        }\n    }\n    sum == num\n}\n",
+   "code_chars": 522,
+   "cat": "num"
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3509,
+   "completion_tokens": 137,
+   "gen_seconds": 6.48,
+   "success": true,
+   "errors": [
+    "For input:\n5\nThe program printed:\n\nExpected:\nnone"
+   ],
+   "codes": [
+    "n=int(input()) perfects=[] @i:2..n{sum=1 @j:2..i/2{if(i%j==0){sum+=j}} if(sum==i){perfects.push(i)}} print(perfects|:int(_)|join(_,\" \"))\n",
+    "n=int(input()) perfects=[] @i:2..n{sum=1 @j:2..i/2{if(i%j==0){sum+=j}} if(sum==i){perfects.push(i)}} if(perfects.len()==0){print(\"none\")}else{print(perfects|:int(_)|join(_,\" \"))}\n"
+   ],
+   "final_code": "n=int(input()) perfects=[] @i:2..n{sum=1 @j:2..i/2{if(i%j==0){sum+=j}} if(sum==i){perfects.push(i)}} if(perfects.len()==0){print(\"none\")}else{print(perfects|:int(_)|join(_,\" \"))}\n",
+   "code_chars": 179,
+   "cat": "num"
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 112,
+   "completion_tokens": 62,
+   "gen_seconds": 3.18,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n = int(input())\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    steps += 1\nprint(steps)\n"
+   ],
+   "final_code": "n = int(input())\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    steps += 1\nprint(steps)\n",
+   "code_chars": 139,
+   "cat": "num"
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 719,
+   "completion_tokens": 214,
+   "gen_seconds": 7.66,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_nignkb3v\\prog.rs:2:39\n  |\n2 |     let mut n: u64 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n  |                                       ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae3"
+   ],
+   "codes": [
+    "fn main() {\n    let mut n: u64 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n    let mut steps = 0;\n    while n != 1 {\n        if n % 2 == 0 {\n            n /= 2;\n        } else {\n            n = 3 * n + 1;\n        }\n        steps += 1;\n    }\n    println!(\"{}\", steps);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u64 = input.trim().parse().unwrap();\n    let mut steps = 0;\n    let mut current = n;\n    while current != 1 {\n        if current % 2 == 0 {\n            current /= 2;\n        } else {\n            current = 3 * current + 1;\n        }\n        steps += 1;\n    }\n    println!(\"{}\", steps);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u64 = input.trim().parse().unwrap();\n    let mut steps = 0;\n    let mut current = n;\n    while current != 1 {\n        if current % 2 == 0 {\n            current /= 2;\n        } else {\n            current = 3 * current + 1;\n        }\n        steps += 1;\n    }\n    println!(\"{}\", steps);\n}\n",
+   "code_chars": 398,
+   "cat": "num"
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1704,
+   "completion_tokens": 39,
+   "gen_seconds": 2.9,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(input()) steps=0 @n>1{if n%2==0{n/=2} else {n=3*n+1} steps+=1} print(steps)\n"
+   ],
+   "final_code": "n=int(input()) steps=0 @n>1{if n%2==0{n/=2} else {n=3*n+1} steps+=1} print(steps)\n",
+   "code_chars": 82,
+   "cat": "num"
+  },
+  {
+   "task": "is_prime",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 95,
+   "completion_tokens": 74,
+   "gen_seconds": 3.31,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\nn = int(sys.stdin.read().strip())\n\nif n <= 1:\n    print(\"no\")\nelse:\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            print(\"no\")\n            break\n    else:\n        print(\"yes\")\n"
+   ],
+   "final_code": "import sys\n\nn = int(sys.stdin.read().strip())\n\nif n <= 1:\n    print(\"no\")\nelse:\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            print(\"no\")\n            break\n    else:\n        print(\"yes\")\n",
+   "code_chars": 216,
+   "cat": "num"
+  },
+  {
+   "task": "is_prime",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 741,
+   "completion_tokens": 318,
+   "gen_seconds": 9.07,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_iq03l2bx\\prog.rs:2:35\n  |\n2 |     let n: u64 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n  |                                   ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846"
+   ],
+   "codes": [
+    "fn main() {\n    let n: u64 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n    if n <= 1 {\n        println!(\"no\");\n    } else if n <= 3 {\n        println!(\"yes\");\n    } else if n % 2 == 0 || n % 3 == 0 {\n        println!(\"no\");\n    } else {\n        let mut i = 5;\n        while i * i <= n {\n            if n % i == 0 || n % (i + 2) == 0 {\n                println!(\"no\");\n                return;\n            }\n            i += 6;\n        }\n        println!(\"yes\");\n    }\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u64 = input.trim().parse().unwrap();\n    if n <= 1 {\n        println!(\"no\");\n    } else if n <= 3 {\n        println!(\"yes\");\n    } else if n % 2 == 0 || n % 3 == 0 {\n        println!(\"no\");\n    } else {\n        let mut i = 5;\n        while i * i <= n {\n            if n % i == 0 || n % (i + 2) == 0 {\n                println!(\"no\");\n                return;\n            }\n            i += 6;\n        }\n        println!(\"yes\");\n    }\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u64 = input.trim().parse().unwrap();\n    if n <= 1 {\n        println!(\"no\");\n    } else if n <= 3 {\n        println!(\"yes\");\n    } else if n % 2 == 0 || n % 3 == 0 {\n        println!(\"no\");\n    } else {\n        let mut i = 5;\n        while i * i <= n {\n            if n % i == 0 || n % (i + 2) == 0 {\n                println!(\"no\");\n                return;\n            }\n            i += 6;\n        }\n        println!(\"yes\");\n    }\n}\n",
+   "code_chars": 545,
+   "cat": "num"
+  },
+  {
+   "task": "is_prime",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5315,
+   "completion_tokens": 87,
+   "gen_seconds": 8.19,
+   "success": false,
+   "errors": [
+    "error E0314 at 1:22: the two branches of `?:` have different types: str and [str]",
+    "error E0314 at 1:22: the two branches of `?:` have different types: str and [str]",
+    "error E0314 at 1:22: the two branches of `?:` have different types: str and [str]"
+   ],
+   "codes": [
+    "n=int(input()) print(n<2?\"no\":@i:2..sqrt(n){n%i==0?\"no\":\"yes\"})\n",
+    "n=int(input()) print(n<2?\"no\":@i:2..sqrt(n){n%i==0?\"no\":\"yes\"})\n",
+    "n=int(input()) print(n<2?\"no\":@i:2..sqrt(n){n%i==0?\"no\":\"yes\"})\n"
+   ],
+   "cat": "num"
+  },
+  {
+   "task": "count_primes",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 109,
+   "completion_tokens": 113,
+   "gen_seconds": 3.85,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ndef is_prime(num):\n    if num <= 1:\n        return False\n    for i in range(2, int(num**0.5) + 1):\n        if num % i == 0:\n            return False\n    return True\n\nn = int(sys.stdin.read().strip())\ncount = 0\nlargest_prime = None\n\nfor i in range(2, n):\n    if is_prime(i):\n        count += 1\n        largest_prime = i\n\nprint(count, largest_prime)\n"
+   ],
+   "final_code": "import sys\n\ndef is_prime(num):\n    if num <= 1:\n        return False\n    for i in range(2, int(num**0.5) + 1):\n        if num % i == 0:\n            return False\n    return True\n\nn = int(sys.stdin.read().strip())\ncount = 0\nlargest_prime = None\n\nfor i in range(2, n):\n    if is_prime(i):\n        count += 1\n        largest_prime = i\n\nprint(count, largest_prime)\n",
+   "code_chars": 360,
+   "run_seconds": 13.2566,
+   "cat": "num"
+  },
+  {
+   "task": "count_primes",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 779,
+   "completion_tokens": 342,
+   "gen_seconds": 9.5,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_pdsqhq43\\prog.rs:2:35\n  |\n2 |     let n: u32 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n  |                                   ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846"
+   ],
+   "codes": [
+    "fn main() {\n    let n: u32 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n    let mut primes = Vec::new();\n    for num in 2..n {\n        if is_prime(num) {\n            primes.push(num);\n        }\n    }\n    let count = primes.len();\n    let largest = *primes.last().unwrap();\n    println!(\"{} {}\", count, largest);\n}\n\nfn is_prime(num: u32) -> bool {\n    if num <= 1 {\n        return false;\n    }\n    for i in 2..=((num as f64).sqrt() as u32) {\n        if num % i == 0 {\n            return false;\n        }\n    }\n    true\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    let mut primes = Vec::new();\n    for num in 2..n {\n        if is_prime(num) {\n            primes.push(num);\n        }\n    }\n    let count = primes.len();\n    let largest = *primes.last().unwrap();\n    println!(\"{} {}\", count, largest);\n}\n\nfn is_prime(num: u32) -> bool {\n    if num <= 1 {\n        return false;\n    }\n    for i in 2..=((num as f64).sqrt() as u32) {\n        if num % i == 0 {\n            return false;\n        }\n    }\n    true\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    let mut primes = Vec::new();\n    for num in 2..n {\n        if is_prime(num) {\n            primes.push(num);\n        }\n    }\n    let count = primes.len();\n    let largest = *primes.last().unwrap();\n    println!(\"{} {}\", count, largest);\n}\n\nfn is_prime(num: u32) -> bool {\n    if num <= 1 {\n        return false;\n    }\n    for i in 2..=((num as f64).sqrt() as u32) {\n        if num % i == 0 {\n            return false;\n        }\n    }\n    true\n}\n",
+   "code_chars": 596,
+   "run_seconds": 0.5292,
+   "cat": "num"
+  },
+  {
+   "task": "count_primes",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3516,
+   "completion_tokens": 123,
+   "gen_seconds": 6.38,
+   "success": true,
+   "errors": [
+    "error E0402 at 1:90: unknown variable `break`. hint: use `@^` to break out of a loop"
+   ],
+   "codes": [
+    "n=int(input()) primes=[] @i:2..n-1{is_prime=true @j:2..sqrt(i){if(i%j==0){is_prime=false break}} if(is_prime){primes.push(i)}} print(len(primes),primes[len(primes)-1])\n",
+    "n=int(input()) primes=[] @i:2..n-1{is_prime=true @j:2..sqrt(i){if(i%j==0){is_prime=false @^}} if(is_prime){primes.push(i)}} print(len(primes),primes[len(primes)-1])\n"
+   ],
+   "final_code": "n=int(input()) primes=[] @i:2..n-1{is_prime=true @j:2..sqrt(i){if(i%j==0){is_prime=false @^}} if(is_prime){primes.push(i)}} print(len(primes),primes[len(primes)-1])\n",
+   "code_chars": 165,
+   "run_seconds": 36.0362,
+   "cat": "num"
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "python",
+   "attempts": 3,
+   "prompt_tokens": 860,
+   "completion_tokens": 348,
+   "gen_seconds": 50.06,
+   "success": false,
+   "errors": [
+    "For input:\n1\nThe program printed:\n0 0\nExpected:\n1 0",
+    "For input:\n1\nThe program printed:\n0 0\nExpected:\n1 0",
+    "For input:\n1\nThe program printed:\n0 0\nExpected:\n1 0"
+   ],
+   "codes": [
+    "n = int(input())\nmax_steps = 0\nmax_number = 0\nfor i in range(1, n + 1):\n    steps = 0\n    x = i\n    while x != 1:\n        if x % 2 == 0:\n            x = x // 2\n        else:\n            x = 3 * x + 1\n        steps += 1\n    if steps > max_steps:\n        max_steps = steps\n        max_number = i\nprint(max_number, max_steps)\n",
+    "n = int(input())\nmax_steps = 0\nmax_number = 0\nfor i in range(1, n + 1):\n    steps = 0\n    x = i\n    while x != 1:\n        if x % 2 == 0:\n            x = x // 2\n        else:\n            x = 3 * x + 1\n        steps += 1\n    if steps > max_steps:\n        max_steps = steps\n        max_number = i\nprint(max_number, max_steps)\n",
+    "n = int(input())\nmax_steps = 0\nmax_number = 0\nfor i in range(1, n + 1):\n    steps = 0\n    x = i\n    while x != 1:\n        if x % 2 == 0:\n            x = x // 2\n        else:\n            x = 3 * x + 1\n        steps += 1\n    if steps > max_steps:\n        max_steps = steps\n        max_number = i\nprint(max_number, max_steps)\n"
+   ],
+   "cat": "num"
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 1685,
+   "completion_tokens": 499,
+   "gen_seconds": 68.99,
+   "success": false,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_pnmza6kx\\prog.rs:2:35\n  |\n2 |     let n: u32 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n  |                                   ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846",
+    "For input:\n1\nThe program printed:\n0 0\nExpected:\n1 0",
+    "For input:\n1\nThe program printed:\n0 0\nExpected:\n1 0"
+   ],
+   "codes": [
+    "fn main() {\n    let n: u32 = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n    let mut max_steps = 0;\n    let mut number = 0;\n    for i in 1..=n {\n        let mut num = i;\n        let mut steps = 0;\n        while num != 1 {\n            if num % 2 == 0 {\n                num /= 2;\n            } else {\n                num = 3 * num + 1;\n            }\n            steps += 1;\n        }\n        if steps > max_steps {\n            max_steps = steps;\n            number = i;\n        }\n    }\n    println!(\"{} {}\", number, max_steps);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    let mut max_steps = 0;\n    let mut number = 0;\n    for i in 1..=n {\n        let mut num = i;\n        let mut steps = 0;\n        while num != 1 {\n            if num % 2 == 0 {\n                num /= 2;\n            } else {\n                num = 3 * num + 1;\n            }\n            steps += 1;\n        }\n        if steps > max_steps {\n            max_steps = steps;\n            number = i;\n        }\n    }\n    println!(\"{} {}\", number, max_steps);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    let mut max_steps = 0;\n    let mut number = 0;\n    for i in 1..=n {\n        let mut num = i;\n        let mut steps = 0;\n        while num != 1 {\n            if num % 2 == 0 {\n                num /= 2;\n            } else {\n                num = 3 * num + 1;\n            }\n            steps += 1;\n        }\n        if steps > max_steps {\n            max_steps = steps;\n            number = i;\n        }\n    }\n    println!(\"{} {}\", number, max_steps);\n}\n"
+   ],
+   "cat": "num"
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5585,
+   "completion_tokens": 217,
+   "gen_seconds": 35.66,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:58: unknown variable `while`. hint: loops: `@x:xs{..}`, `@i:0..n{..}`, `@cond{..}`",
+    "error E0402 at 1:58: unknown variable `while`. hint: loops: `@x:xs{..}`, `@i:0..n{..}`, `@cond{..}`",
+    "error E0213 at 1:65: expected `{` to start the loop body, found `x`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {"
+   ],
+   "codes": [
+    "n=int(input()) max_steps=0 max_num=0 @i:1..n{steps=0 x=i while x!=1{if x%2==0{x/=2} else{x=3*x+1} steps+=1} if steps>max_steps{max_steps=steps max_num=i}} print(max_num,max_steps)\n",
+    "n=int(input()) max_steps=0 max_num=0 @i:1..n{steps=0 x=i while x!=1{if x%2==0{x/=2} else{x=3*x+1} steps+=1} if steps>max_steps{max_steps=steps max_num=i}} print(max_num,max_steps)\n",
+    "n=int(input()) max_steps=0 max_num=0 @i:1..n{steps=0 x=i @while x!=1{if x%2==0{x/=2} else{x=3*x+1} steps+=1} if steps>max_steps{max_steps=steps max_num=i}} print(max_num,max_steps)\n"
+   ],
+   "cat": "num"
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 104,
+   "completion_tokens": 29,
+   "gen_seconds": 6.05,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n = int(input())\nresult = sum((i*i) % 7 for i in range(n))\nprint(result)\n"
+   ],
+   "final_code": "n = int(input())\nresult = sum((i*i) % 7 for i in range(n))\nprint(result)\n",
+   "code_chars": 73,
+   "run_seconds": 3.5937,
+   "cat": "num"
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 661,
+   "completion_tokens": 142,
+   "gen_seconds": 22.84,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_fd1dlpum\\prog.rs:2:37\n  |\n2 |     let n: usize = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n  |                                     ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e"
+   ],
+   "codes": [
+    "fn main() {\n    let n: usize = std::io::stdin().read_line().unwrap().trim().parse().unwrap();\n    let result: usize = (0..n).map(|i| (i * i) % 7).sum();\n    println!(\"{}\", result);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: usize = input.trim().parse().unwrap();\n    let result: usize = (0..n).map(|i| (i * i) % 7).sum();\n    println!(\"{}\", result);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let n: usize = input.trim().parse().unwrap();\n    let result: usize = (0..n).map(|i| (i * i) % 7).sum();\n    println!(\"{}\", result);\n}\n",
+   "code_chars": 239,
+   "run_seconds": 0.0503,
+   "cat": "num"
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5335,
+   "completion_tokens": 85,
+   "gen_seconds": 17.8,
+   "success": false,
+   "errors": [
+    "For input:\n10\nThe program printed:\n[0, 1, 4, 2, 2, 4, 1, 0, 1, 4]\nExpected:\n19",
+    "For input:\n10\nThe program printed:\n5\nExpected:\n19",
+    "For input:\n10\nThe program printed:\n5\nExpected:\n19"
+   ],
+   "codes": [
+    "n=int(input()) sum=@i:0..n-1{(i*i)%7} print(sum)\n",
+    "n=int(input()) sum=0 @i:0..n-1{sum=(sum+(i*i)%7)%7} print(sum)\n",
+    "n=int(input()) sum=0 @i:0..n-1{sum=(sum+(i*i)%7)%7} print(sum)\n"
+   ],
+   "cat": "num"
+  },
+  {
+   "task": "two_sum",
+   "lang": "python",
+   "attempts": 2,
+   "prompt_tokens": 392,
+   "completion_tokens": 139,
+   "gen_seconds": 21.95,
+   "success": true,
+   "errors": [
+    "For input:\n100 1 2 3\nThe program printed:\n\nExpected:\nnone"
+   ],
+   "codes": [
+    "target, *numbers = map(int, input().split())\nfor i in range(len(numbers)):\n    for j in range(i + 1, len(numbers)):\n        if numbers[i] + numbers[j] == target:\n            print(i, j)\n            exit()\n",
+    "target, *numbers = map(int, input().split())\nfound = False\nfor i in range(len(numbers)):\n    for j in range(i + 1, len(numbers)):\n        if numbers[i] + numbers[j] == target:\n            print(i, j)\n            found = True\n            break\n    if found:\n        break\nelse:\n    print(\"none\")\n"
+   ],
+   "final_code": "target, *numbers = map(int, input().split())\nfound = False\nfor i in range(len(numbers)):\n    for j in range(i + 1, len(numbers)):\n        if numbers[i] + numbers[j] == target:\n            print(i, j)\n            found = True\n            break\n    if found:\n        break\nelse:\n    print(\"none\")\n",
+   "code_chars": 295,
+   "cat": "arr"
+  },
+  {
+   "task": "two_sum",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 1639,
+   "completion_tokens": 468,
+   "gen_seconds": 65.44,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_f9oyjgrx\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std",
+    "For input:\n100 1 2 3\nThe program printed:\n\nExpected:\nnone"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let target: i32 = parts[0].parse().unwrap();\n    let numbers: Vec<i32> = parts[1..].iter().map(|&s| s.parse().unwrap()).collect();\n\n    for i in 0..numbers.len() {\n        for j in i + 1..numbers.len() {\n            if numbers[i] + numbers[j] == target {\n                println!(\"{} {}\", i, j);\n                return;\n            }\n        }\n    }\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let target: i32 = parts[0].parse().unwrap();\n    let numbers: Vec<i32> = parts[1..].iter().map(|&s| s.parse().unwrap()).collect();\n\n    for i in 0..numbers.len() {\n        for j in i + 1..numbers.len() {\n            if numbers[i] + numbers[j] == target {\n                println!(\"{} {}\", i, j);\n                return;\n            }\n        }\n    }\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let target: i32 = parts[0].parse().unwrap();\n    let numbers: Vec<i32> = parts[1..].iter().map(|&s| s.parse().unwrap()).collect();\n\n    let mut found = false;\n    for i in 0..numbers.len() {\n        for j in i + 1..numbers.len() {\n            if numbers[i] + numbers[j] == target {\n                println!(\"{} {}\", i, j);\n                found = true;\n                break;\n            }\n        }\n        if found {\n            break;\n        }\n    }\n    if !found {\n        println!(\"none\");\n    }\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let target: i32 = parts[0].parse().unwrap();\n    let numbers: Vec<i32> = parts[1..].iter().map(|&s| s.parse().unwrap()).collect();\n\n    let mut found = false;\n    for i in 0..numbers.len() {\n        for j in i + 1..numbers.len() {\n            if numbers[i] + numbers[j] == target {\n                println!(\"{} {}\", i, j);\n                found = true;\n                break;\n            }\n        }\n        if found {\n            break;\n        }\n    }\n    if !found {\n        println!(\"none\");\n    }\n}\n",
+   "code_chars": 671,
+   "cat": "arr"
+  },
+  {
+   "task": "two_sum",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5545,
+   "completion_tokens": 180,
+   "gen_seconds": 30.13,
+   "success": false,
+   "errors": [
+    "error E0416 at 1:119: `^` (return) is only allowed inside functions",
+    "error E0402 at 1:119: unknown variable `return`. hint: return early with `^value`; otherwise the last expression is the result",
+    "error E0416 at 1:119: `^` (return) is only allowed inside functions"
+   ],
+   "codes": [
+    "t=split(input(),\" \")|:int(_) target=t[0] xs=t[1..] @i:0..<len(xs){@j:i+1..<len(xs){if(xs[i]+xs[j]==target){print(i,j);^}}}\n",
+    "t=split(input(),\" \")|:int(_) target=t[0] xs=t[1..] @i:0..<len(xs){@j:i+1..<len(xs){if(xs[i]+xs[j]==target){print(i,j);return}}}\n",
+    "t=split(input(),\" \")|:int(_) target=t[0] xs=t[1..] @i:0..<len(xs){@j:i+1..<len(xs){if(xs[i]+xs[j]==target){print(i,j);^}}}\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "dedupe",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 118,
+   "completion_tokens": 43,
+   "gen_seconds": 7.87,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "input_list = input().split()\nunique_list = []\nfor item in input_list:\n    if item not in unique_list:\n        unique_list.append(item)\nprint(' '.join(unique_list))\n"
+   ],
+   "final_code": "input_list = input().split()\nunique_list = []\nfor item in input_list:\n    if item not in unique_list:\n        unique_list.append(item)\nprint(' '.join(unique_list))\n",
+   "code_chars": 164,
+   "cat": "arr"
+  },
+  {
+   "task": "dedupe",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 1869,
+   "completion_tokens": 389,
+   "gen_seconds": 56.46,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_yoy1coxt\\prog.rs:4:34\n  |\n4 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std",
+    "error[E0599]: the method `join` exists for struct `Vec<i32>`, but its trait bounds were not satisfied\n  --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_yoy1coxt\\prog.rs:16:27\n   |\n16 |     println!(\"{}\", result.join(\" \"));\n   |                           ^^^^ method cannot be called on `Vec<i32>` due to unsatisfied trait bounds\n   |\n   = note: the following trait bounds were not satisfied:\n           `[i"
+   ],
+   "codes": [
+    "use std::collections::HashSet;\n\nfn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let mut numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut seen = HashSet::new();\n    let mut result: Vec<i32> = Vec::new();\n\n    for &num in &numbers {\n        if seen.insert(num) {\n            result.push(num);\n        }\n    }\n\n    println!(\"{}\", result.join(\" \"));\n}\n",
+    "use std::collections::HashSet;\n\nfn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let mut numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut seen = HashSet::new();\n    let mut result: Vec<i32> = Vec::new();\n\n    for &num in &numbers {\n        if seen.insert(num) {\n            result.push(num);\n        }\n    }\n\n    println!(\"{}\", result.join(\" \"));\n}\n",
+    "use std::collections::HashSet;\n\nfn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut seen = HashSet::new();\n    let mut result: Vec<i32> = Vec::new();\n\n    for &num in &numbers {\n        if seen.insert(num) {\n            result.push(num);\n        }\n    }\n\n    let result_str: String = result.iter().map(|&num| num.to_string()).collect::<Vec<String>>().join(\" \");\n    println!(\"{}\", result_str);\n}\n"
+   ],
+   "final_code": "use std::collections::HashSet;\n\nfn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut seen = HashSet::new();\n    let mut result: Vec<i32> = Vec::new();\n\n    for &num in &numbers {\n        if seen.insert(num) {\n            result.push(num);\n        }\n    }\n\n    let result_str: String = result.iter().map(|&num| num.to_string()).collect::<Vec<String>>().join(\" \");\n    println!(\"{}\", result_str);\n}\n",
+   "code_chars": 555,
+   "cat": "arr"
+  },
+  {
+   "task": "dedupe",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1710,
+   "completion_tokens": 34,
+   "gen_seconds": 6.87,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "xs=split(input(),\"\")|:int(_) r=[] @x:xs{!contains(r,x)?r.push(x)} print(r|join(_,\" \"))\n"
+   ],
+   "final_code": "xs=split(input(),\"\")|:int(_) r=[] @x:xs{!contains(r,x)?r.push(x)} print(r|join(_,\" \"))\n",
+   "code_chars": 87,
+   "cat": "arr"
+  },
+  {
+   "task": "second_largest",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 109,
+   "completion_tokens": 62,
+   "gen_seconds": 10.14,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nnumbers = list(map(int, input_line.split()))\ndistinct_numbers = sorted(set(numbers), reverse=True)\n\nif len(distinct_numbers) > 1:\n    print(distinct_numbers[1])\nelse:\n    print(\"none\")\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nnumbers = list(map(int, input_line.split()))\ndistinct_numbers = sorted(set(numbers), reverse=True)\n\nif len(distinct_numbers) > 1:\n    print(distinct_numbers[1])\nelse:\n    print(\"none\")\n",
+   "code_chars": 235,
+   "cat": "arr"
+  },
+  {
+   "task": "second_largest",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 413,
+   "completion_tokens": 278,
+   "gen_seconds": 39.7,
+   "success": true,
+   "errors": [
+    "For input:\n5 5\nThe program printed:\nNone\nExpected:\nnone"
+   ],
+   "codes": [
+    "fn main() {\n    use std::io::{self, Write};\n\n    let mut input = String::new();\n    io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n\n    let mut unique_numbers: Vec<i32> = numbers.into_iter().collect::<std::collections::HashSet<_>>().into_iter().collect();\n    if unique_numbers.len() < 2 {\n        println!(\"None\");\n        return;\n    }\n\n    unique_numbers.sort_unstable();\n    println!(\"{}\", unique_numbers[unique_numbers.len() - 2]);\n}\n",
+    "fn main() {\n    use std::io::{self, Write};\n\n    let mut input = String::new();\n    io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n\n    let mut unique_numbers: Vec<i32> = numbers.into_iter().collect::<std::collections::HashSet<_>>().into_iter().collect();\n    if unique_numbers.len() < 2 {\n        println!(\"none\");\n        return;\n    }\n\n    unique_numbers.sort_unstable();\n    println!(\"{}\", unique_numbers[unique_numbers.len() - 2]);\n}\n"
+   ],
+   "final_code": "fn main() {\n    use std::io::{self, Write};\n\n    let mut input = String::new();\n    io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n\n    let mut unique_numbers: Vec<i32> = numbers.into_iter().collect::<std::collections::HashSet<_>>().into_iter().collect();\n    if unique_numbers.len() < 2 {\n        println!(\"none\");\n        return;\n    }\n\n    unique_numbers.sort_unstable();\n    println!(\"{}\", unique_numbers[unique_numbers.len() - 2]);\n}\n",
+   "code_chars": 528,
+   "cat": "arr"
+  },
+  {
+   "task": "second_largest",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5552,
+   "completion_tokens": 192,
+   "gen_seconds": 32.23,
+   "success": false,
+   "errors": [
+    "error E0201 at 2:33: expected expression, found `=`. hint: use `==` to compare; `=` is only valid at the start of a statement. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 2:33: expected expression, found `=`. hint: use `==` to compare; `=` is only valid at the start of a statement. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 2:33: expected expression, found `=`. hint: use `==` to compare; `=` is only valid at the start of a statement. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "xs=split(input(),\"\")|:int(_) \nunique_xs=sortby(xs,identity)|:x=>x|filter(x=>x!=xs[0]&&x!=xs[-1])\nsecond_largest=unique_xs[-2]??none\nprint(second_largest)\n",
+    "xs=split(input(),\"\")|:int(_) \nunique_xs=sortby(xs,identity)|:x=>x|filter(x=>x!=xs[0]&&x!=xs[-1])\nsecond_largest=unique_xs[-2]??none\nprint(second_largest)\n",
+    "xs=split(input(),\"\")|:int(_) \nunique_xs=sortby(xs,identity)|:x=>x|filter(x=>x!=xs[0]&&x!=xs[-1])\nsecond_largest=unique_xs[-2]??none\nprint(second_largest)\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "rotate",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 130,
+   "completion_tokens": 45,
+   "gen_seconds": 8.03,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "k, *lst = map(int, input().split())\nk %= len(lst)\nrotated_lst = lst[-k:] + lst[:-k]\nprint(' '.join(map(str, rotated_lst)))\n"
+   ],
+   "final_code": "k, *lst = map(int, input().split())\nk %= len(lst)\nrotated_lst = lst[-k:] + lst[:-k]\nprint(' '.join(map(str, rotated_lst)))\n",
+   "code_chars": 123,
+   "cat": "arr"
+  },
+  {
+   "task": "rotate",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 1598,
+   "completion_tokens": 372,
+   "gen_seconds": 53.58,
+   "success": false,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_rjk12v83\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std",
+    "error[E0599]: the method `join` exists for struct `Vec<usize>`, but its trait bounds were not satisfied\n  --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_rjk12v83\\prog.rs:10:28\n   |\n10 |     println!(\"{}\", rotated.join(\" \"));\n   |                            ^^^^ method cannot be called on `Vec<usize>` due to unsatisfied trait bounds\n   |\n   = note: the following trait bounds were not satisfied:\n        ",
+    "error[E0384]: cannot assign twice to immutable variable `k`\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_rjk12v83\\prog.rs:8:5\n  |\n5 |     let k: usize = parts.next().unwrap().parse().unwrap();\n  |         - first assignment to `k`\n...\n8 |     k %= len;\n  |     ^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n5 |     let mut k: usize = parts.next()"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let mut parts = input.split_whitespace();\n    let k: usize = parts.next().unwrap().parse().unwrap();\n    let mut nums: Vec<usize> = parts.map(|s| s.parse().unwrap()).collect();\n    let len = nums.len();\n    k %= len;\n    nums.rotate_right(k);\n    println!(\"{}\", nums.join(\" \"));\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let mut parts = input.split_whitespace();\n    let k: usize = parts.next().unwrap().parse().unwrap();\n    let nums: Vec<usize> = parts.map(|s| s.parse().unwrap()).collect();\n    let len = nums.len();\n    k %= len;\n    let rotated: Vec<usize> = nums.iter().rev().cycle().skip(len - k).take(len).cloned().collect();\n    println!(\"{}\", rotated.join(\" \"));\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let mut parts = input.split_whitespace();\n    let k: usize = parts.next().unwrap().parse().unwrap();\n    let nums: Vec<usize> = parts.map(|s| s.parse().unwrap()).collect();\n    let len = nums.len();\n    k %= len;\n    let rotated: Vec<usize> = nums.iter().rev().cycle().skip(len - k).take(len).cloned().collect();\n    let rotated_str: String = rotated.iter().map(|&n| n.to_string()).collect::<Vec<String>>().join(\" \");\n    println!(\"{}\", rotated_str);\n}\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "rotate",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5456,
+   "completion_tokens": 118,
+   "gen_seconds": 21.77,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:2: expected expression, found `,`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:2: expected expression, found `,`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:2: expected expression, found `,`. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "k,xs=split(input())|:int(_) xs|:int(_) n=len(xs) k%=n xs=xs|slice(n-k,n)|:join(\" \") print(xs)\n",
+    "k,xs=split(input())|:int(_) xs|:int(_) n=len(xs) k%=n xs=xs|slice(n-k,n)|join(\" \") print(xs)\n",
+    "k,xs=split(input())|:int(_) xs|:int(_) n=len(xs) k%=n xs=xs|slice(n-k,n)|join(\" \") print(xs)\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "max_subarray",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 114,
+   "completion_tokens": 92,
+   "gen_seconds": 13.68,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ndef max_subarray_sum(nums):\n    max_current = max_global = nums[0]\n    for num in nums[1:]:\n        max_current = max(num, max_current + num)\n        if max_current > max_global:\n            max_global = max_current\n    return max_global\n\ninput_line = sys.stdin.read().strip()\nnums = list(map(int, input_line.split()))\nprint(max_subarray_sum(nums))\n"
+   ],
+   "final_code": "import sys\n\ndef max_subarray_sum(nums):\n    max_current = max_global = nums[0]\n    for num in nums[1:]:\n        max_current = max(num, max_current + num)\n        if max_current > max_global:\n            max_global = max_current\n    return max_global\n\ninput_line = sys.stdin.read().strip()\nnums = list(map(int, input_line.split()))\nprint(max_subarray_sum(nums))\n",
+   "code_chars": 361,
+   "cat": "arr"
+  },
+  {
+   "task": "max_subarray",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 731,
+   "completion_tokens": 257,
+   "gen_seconds": 36.53,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_kppp9kdu\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let nums: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut max_sum = nums[0];\n    let mut current_sum = nums[0];\n    for &num in nums.iter().skip(1) {\n        current_sum = i32::max(num, current_sum + num);\n        max_sum = i32::max(max_sum, current_sum);\n    }\n    println!(\"{}\", max_sum);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let nums: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut max_sum = nums[0];\n    let mut current_sum = nums[0];\n    for &num in nums.iter().skip(1) {\n        current_sum = i32::max(num, current_sum + num);\n        max_sum = i32::max(max_sum, current_sum);\n    }\n    println!(\"{}\", max_sum);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let nums: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut max_sum = nums[0];\n    let mut current_sum = nums[0];\n    for &num in nums.iter().skip(1) {\n        current_sum = i32::max(num, current_sum + num);\n        max_sum = i32::max(max_sum, current_sum);\n    }\n    println!(\"{}\", max_sum);\n}\n",
+   "code_chars": 443,
+   "cat": "arr"
+  },
+  {
+   "task": "max_subarray",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5569,
+   "completion_tokens": 169,
+   "gen_seconds": 28.41,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:21: expected expression, found `>`. hint: `>` cannot start an expression; a pipeline `a|f` has the lowest precedence \u0432\u0402\u201d to use its result write `(a|f)>x`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:21: expected expression, found `>`. hint: `>` cannot start an expression; a pipeline `a|f` has the lowest precedence \u0432\u0402\u201d to use its result write `(a|f)>x`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:21: expected expression, found `>`. hint: `>` cannot start an expression; a pipeline `a|f` has the lowest precedence \u0432\u0402\u201d to use its result write `(a|f)>x`. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "max_subarray_sum=xs=>{max=xs[0] sum=0 @x:xs{sum=max(sum+x,x) max=max(max,sum)} max}\nprint(max_subarray_sum(split(input(),\"\")|:int(_)))\n",
+    "max_subarray_sum=xs=>{max=xs[0] sum=0 @x:xs{sum=max(sum+x,x) max=max(max,sum)} max}\nprint((max_subarray_sum(split(input(),\"\")|:int(_)))>0)\n",
+    "max_subarray_sum=xs=>{max=xs[0] sum=0 @x:xs{sum=max(sum+x,x) max=max(max,sum)} max}\nprint(max_subarray_sum(split(input(),\"\")|:int(_)))\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 106,
+   "completion_tokens": 53,
+   "gen_seconds": 8.92,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.readline().strip()\nnumbers = list(map(int, input_line.split()))\nrunning_sum = 0\nfor number in numbers:\n    running_sum += number\n    print(running_sum, end=' ')\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.readline().strip()\nnumbers = list(map(int, input_line.split()))\nrunning_sum = 0\nfor number in numbers:\n    running_sum += number\n    print(running_sum, end=' ')\n",
+   "code_chars": 196,
+   "cat": "arr"
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 677,
+   "completion_tokens": 173,
+   "gen_seconds": 26.29,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_o0s6i56m\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut sum = 0;\n    for &number in &numbers {\n        sum += number;\n        print!(\"{} \", sum);\n    }\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut sum = 0;\n    for &number in &numbers {\n        sum += number;\n        print!(\"{} \", sum);\n    }\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut sum = 0;\n    for &number in &numbers {\n        sum += number;\n        print!(\"{} \", sum);\n    }\n}\n",
+   "code_chars": 309,
+   "cat": "arr"
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5328,
+   "completion_tokens": 64,
+   "gen_seconds": 14.89,
+   "success": false,
+   "errors": [
+    "error E0311 at 1:40: cannot iterate over int. hint: iterate over an array, a range `a..b`, a string or a map",
+    "error E0311 at 1:47: cannot iterate over int. hint: iterate over an array, a range `a..b`, a string or a map",
+    "For input:\n1 2 3 4\nThe program printed:\n1\n3\n6\n10\nExpected:\n1 3 6 10"
+   ],
+   "codes": [
+    "xs=split(input(),\"\")|:int(_) print(xs|:sum(_))\n",
+    "xs=split(input(),\" \")|:int(_) sum=0 print(xs|:sum(_))\n",
+    "xs=split(input(),\" \")|:int(_) sum=0 @x:xs{sum+=x print(sum)}\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "python",
+   "attempts": 3,
+   "prompt_tokens": 1013,
+   "completion_tokens": 176,
+   "gen_seconds": 29.14,
+   "success": true,
+   "errors": [
+    "For input:\n1 4 9 | 2 3 10 12\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_k5a0l8h5\\prog.py\", line 5, in <module>\n    merged_list = sorted(map(int, list1.split()) + map(int, list2.split()))\n                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~\nTypeError: unsupported operand type(s) for +: 'map' and 'map'",
+    "For input:\n1 4 9 | 2 3 10 12\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_k5a0l8h5\\prog.py\", line 5, in <module>\n    merged_list = sorted(map(int, list1.split()) + map(int, list2.split()))\n                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~\nTypeError: unsupported operand type(s) for +: 'map' and 'map'"
+   ],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nmerged_list = sorted(map(int, list1.split()) + map(int, list2.split()))\nprint(' '.join(map(str, merged_list)))\n",
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nmerged_list = sorted(map(int, list1.split()) + map(int, list2.split()))\nprint(' '.join(map(str, merged_list)))\n",
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nmerged_list = sorted(list(map(int, list1.split())) + list(map(int, list2.split())))\nprint(' '.join(map(str, merged_list)))\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nmerged_list = sorted(list(map(int, list1.split())) + list(map(int, list2.split())))\nprint(' '.join(map(str, merged_list)))\n",
+   "code_chars": 212,
+   "cat": "arr"
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 1021,
+   "completion_tokens": 520,
+   "gen_seconds": 69.58,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_q0e5do4u\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let parts: Vec<&str> = input.split(\" | \").collect();\n    let list1: Vec<i32> = parts[0].split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let list2: Vec<i32> = parts[1].split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut merged: Vec<i32> = Vec::new();\n    let mut i = 0;\n    let mut j = 0;\n    while i < list1.len() && j < list2.len() {\n        if list1[i] < list2[j] {\n            merged.push(list1[i]);\n            i += 1;\n        } else {\n            merged.push(list2[j]);\n            j += 1;\n        }\n    }\n    while i < list1.len() {\n        merged.push(list1[i]);\n        i += 1;\n    }\n    while j < list2.len() {\n        merged.push(list2[j]);\n        j += 1;\n    }\n    println!(\"{}\", merged.join(\" \"));\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split(\" | \").collect();\n    let list1: Vec<i32> = parts[0].split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let list2: Vec<i32> = parts[1].split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut merged: Vec<i32> = Vec::new();\n    let mut i = 0;\n    let mut j = 0;\n    while i < list1.len() && j < list2.len() {\n        if list1[i] < list2[j] {\n            merged.push(list1[i]);\n            i += 1;\n        } else {\n            merged.push(list2[j]);\n            j += 1;\n        }\n    }\n    while i < list1.len() {\n        merged.push(list1[i]);\n        i += 1;\n    }\n    while j < list2.len() {\n        merged.push(list2[j]);\n        j += 1;\n    }\n    println!(\"{}\", merged.iter().map(|&x| x.to_string()).collect::<Vec<String>>().join(\" \"));\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split(\" | \").collect();\n    let list1: Vec<i32> = parts[0].split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let list2: Vec<i32> = parts[1].split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut merged: Vec<i32> = Vec::new();\n    let mut i = 0;\n    let mut j = 0;\n    while i < list1.len() && j < list2.len() {\n        if list1[i] < list2[j] {\n            merged.push(list1[i]);\n            i += 1;\n        } else {\n            merged.push(list2[j]);\n            j += 1;\n        }\n    }\n    while i < list1.len() {\n        merged.push(list1[i]);\n        i += 1;\n    }\n    while j < list2.len() {\n        merged.push(list2[j]);\n        j += 1;\n    }\n    println!(\"{}\", merged.iter().map(|&x| x.to_string()).collect::<Vec<String>>().join(\" \"));\n}\n",
+   "code_chars": 905,
+   "cat": "arr"
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5873,
+   "completion_tokens": 480,
+   "gen_seconds": 65.75,
+   "success": false,
+   "errors": [
+    "error E0201 at 24:7: expected expression, found `)`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 24:7: expected expression, found `)`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 24:7: expected expression, found `)`. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "merge(a,b)={\n    i=0 j=0\n    result=[]\n    @^{\n        if(i<len(a) && j<len(b)){\n            if(a[i]<=b[j]){\n                result.push(a[i])\n                i++\n            } else {\n                result.push(b[j])\n                j++\n            }\n        } else if(i<len(a)){\n            result.push(a[i])\n            i++\n        } else {\n            result.push(b[j])\n            j++\n        }\n    }\n    result\n}\n\nmain=(){\n    input=read()\n    a=split(input,\"|\")[0]|:int(_)\n    b=split(input,\"|\")[1]|:int(_)\n    merged=merge(a,b)\n    print(merged|:join(_,\" \"))\n}\n",
+    "merge(a,b)={\n    i=0 j=0\n    result=[]\n    @^{\n        if(i<len(a) && j<len(b)){\n            if(a[i]<=b[j]){\n                result.push(a[i])\n                i++\n            } else {\n                result.push(b[j])\n                j++\n            }\n        } else if(i<len(a)){\n            result.push(a[i])\n            i++\n        } else {\n            result.push(b[j])\n            j++\n        }\n    }\n    result\n}\n\nmain=(){\n    input=read()\n    a=split(input,\"|\")[0]|:int(_)\n    b=split(input,\"|\")[1]|:int(_)\n    merged=merge(a,b)\n    print(merged|:join(_,\" \"))\n}\n",
+    "merge(a,b)={\n    i=0 j=0\n    result=[]\n    @^{\n        if(i<len(a) && j<len(b)){\n            if(a[i]<=b[j]){\n                result.push(a[i])\n                i++\n            } else {\n                result.push(b[j])\n                j++\n            }\n        } else if(i<len(a)){\n            result.push(a[i])\n            i++\n        } else {\n            result.push(b[j])\n            j++\n        }\n    }\n    result\n}\n\nmain=(){\n    input=read()\n    a=split(input,\"|\")[0]|:int(_)\n    b=split(input,\"|\")[1]|:int(_)\n    merged=merge(a,b)\n    print(merged|:join(_,\" \"))\n}\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "moving_avg",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 132,
+   "completion_tokens": 113,
+   "gen_seconds": 15.15,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\nfrom typing import List\n\ndef window_averages(k: int, nums: List[int]) -> List[int]:\n    return [sum(nums[i:i+k]) // k for i in range(len(nums) - k + 1)]\n\ndef main():\n    input_line = sys.stdin.readline().strip()\n    k, *nums = map(int, input_line.split())\n    result = window_averages(k, nums)\n    print(' '.join(map(str, result)))\n\nif __name__ == \"__main__\":\n    main()\n"
+   ],
+   "final_code": "import sys\nfrom typing import List\n\ndef window_averages(k: int, nums: List[int]) -> List[int]:\n    return [sum(nums[i:i+k]) // k for i in range(len(nums) - k + 1)]\n\ndef main():\n    input_line = sys.stdin.readline().strip()\n    k, *nums = map(int, input_line.split())\n    result = window_averages(k, nums)\n    print(' '.join(map(str, result)))\n\nif __name__ == \"__main__\":\n    main()\n",
+   "code_chars": 382,
+   "cat": "arr"
+  },
+  {
+   "task": "moving_avg",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 774,
+   "completion_tokens": 287,
+   "gen_seconds": 37.28,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_y32gor0v\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let k: usize = parts[0].parse().unwrap();\n    let numbers: Vec<i32> = parts[1..].iter().map(|&s| s.parse().unwrap()).collect();\n\n    for i in 0..=numbers.len() - k {\n        let window_sum: i32 = numbers[i..i + k].iter().sum();\n        let average = window_sum / k as i32;\n        print!(\"{} \", average);\n    }\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let k: usize = parts[0].parse().unwrap();\n    let numbers: Vec<i32> = parts[1..].iter().map(|&s| s.parse().unwrap()).collect();\n\n    for i in 0..=numbers.len() - k {\n        let window_sum: i32 = numbers[i..i + k].iter().sum();\n        let average = window_sum / k as i32;\n        print!(\"{} \", average);\n    }\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let k: usize = parts[0].parse().unwrap();\n    let numbers: Vec<i32> = parts[1..].iter().map(|&s| s.parse().unwrap()).collect();\n\n    for i in 0..=numbers.len() - k {\n        let window_sum: i32 = numbers[i..i + k].iter().sum();\n        let average = window_sum / k as i32;\n        print!(\"{} \", average);\n    }\n}\n",
+   "code_chars": 480,
+   "cat": "arr"
+  },
+  {
+   "task": "moving_avg",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5606,
+   "completion_tokens": 246,
+   "gen_seconds": 35.47,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:2: expected expression, found `,`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:2: expected expression, found `,`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:2: expected expression, found `,`. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "k, xs = split(input(), \" \") |:int(_)\nwindow_sum = 0\nresult = []\n\n@i:0..<len(xs) {\n    window_sum += xs[i]\n    if i >= k {\n        window_sum -= xs[i-k]\n    }\n    if i >= k-1 {\n        result.push(floor(window_sum / k))\n    }\n}\n\nprint(result|join(\" \"))\n",
+    "k, xs = split(input(), \" \") |:int(_)\nwindow_sum = 0\nresult = []\n\n@i:0..<len(xs) {\n    window_sum += xs[i]\n    if i >= k {\n        window_sum -= xs[i-k]\n    }\n    if i >= k-1 {\n        result.push(floor(window_sum / k))\n    }\n}\n\nprint(result|join(\" \"))\n",
+    "k, xs = split(input(), \" \") |:int(_)\nwindow_sum = 0\nresult = []\n\n@i:0..<len(xs) {\n    window_sum += xs[i]\n    if i >= k {\n        window_sum -= xs[i-k]\n    }\n    if i >= k-1 {\n        result.push(floor(window_sum / k))\n    }\n}\n\nprint(result|join(\" \"))\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "binary_search",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 123,
+   "completion_tokens": 34,
+   "gen_seconds": 6.28,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "target, *numbers = map(int, input().split())\nindex = numbers.index(target) if target in numbers else -1\nprint(index)\n"
+   ],
+   "final_code": "target, *numbers = map(int, input().split())\nindex = numbers.index(target) if target in numbers else -1\nprint(index)\n",
+   "code_chars": 117,
+   "cat": "arr"
+  },
+  {
+   "task": "binary_search",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 1651,
+   "completion_tokens": 353,
+   "gen_seconds": 47.26,
+   "success": false,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_rywaahdi\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std",
+    "error[E0600]: cannot apply unary operator `-` to type `usize`\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_rywaahdi\\prog.rs:8:69\n  |\n8 |     let index = numbers.iter().position(|&x| x == target).unwrap_or(-1);\n  |                                                                     ^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated\nhelp: you may have meant the maximum ",
+    "For input:\n4 1 3 5\nThe program printed:\n18446744073709551615\nExpected:\n-1"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let target: i32 = parts[0].parse().unwrap();\n    let numbers: Vec<i32> = parts[1..].iter().map(|&s| s.parse().unwrap()).collect();\n\n    let index = numbers.iter().position(|&x| x == target).unwrap_or(-1);\n    println!(\"{}\", index);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let target: i32 = parts[0].parse().unwrap();\n    let numbers: Vec<i32> = parts[1..].iter().map(|&s| s.parse().unwrap()).collect();\n\n    let index = numbers.iter().position(|&x| x == target).unwrap_or(-1);\n    println!(\"{}\", index);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let target: i32 = parts[0].parse().unwrap();\n    let numbers: Vec<i32> = parts[1..].iter().map(|&s| s.parse().unwrap()).collect();\n\n    let index = numbers.iter().position(|&x| x == target).unwrap_or(usize::MAX);\n    println!(\"{}\", index);\n}\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "binary_search",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1715,
+   "completion_tokens": 80,
+   "gen_seconds": 11.73,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "bs(a,t)={lo=0 hi=len(a)-1 @lo<=hi{m=(lo+hi)/2 a[m]==t?^m; a[m]<t?lo=m+1:hi=m-1} -1}\nxs=split(input(),\" \")|:int(_) t=xs[1..]|:int(_) print(bs(t, xs[0]))\n"
+   ],
+   "final_code": "bs(a,t)={lo=0 hi=len(a)-1 @lo<=hi{m=(lo+hi)/2 a[m]==t?^m; a[m]<t?lo=m+1:hi=m-1} -1}\nxs=split(input(),\" \")|:int(_) t=xs[1..]|:int(_) print(bs(t, xs[0]))\n",
+   "code_chars": 152,
+   "cat": "arr"
+  },
+  {
+   "task": "transpose",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 137,
+   "completion_tokens": 116,
+   "gen_seconds": 15.42,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\n# Read input from standard input\ninput_matrix = sys.stdin.read().strip()\n\n# Split the input into rows\nrows = input_matrix.split(';')\n\n# Split each row into numbers and convert them to integers\nmatrix = [list(map(int, row.split())) for row in rows]\n\n# Transpose the matrix\ntransposed_matrix = [list(col) for col in zip(*matrix)]\n\n# Print the transposed matrix in the required format\nprint(';'.join(' '.join(map(str, row)) for row in transposed_matrix))\n"
+   ],
+   "final_code": "import sys\n\n# Read input from standard input\ninput_matrix = sys.stdin.read().strip()\n\n# Split the input into rows\nrows = input_matrix.split(';')\n\n# Split each row into numbers and convert them to integers\nmatrix = [list(map(int, row.split())) for row in rows]\n\n# Transpose the matrix\ntransposed_matrix = [list(col) for col in zip(*matrix)]\n\n# Print the transposed matrix in the required format\nprint(';'.join(' '.join(map(str, row)) for row in transposed_matrix))\n",
+   "code_chars": 464,
+   "cat": "arr"
+  },
+  {
+   "task": "transpose",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 1662,
+   "completion_tokens": 447,
+   "gen_seconds": 57.69,
+   "success": false,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_orpxa966\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std",
+    "For input:\n1 2 3;4 5 6\nThe program printed:\n1 4\n2 5\n3 6\nExpected:\n1 4;2 5;3 6",
+    "For input:\n1 2 3;4 5 6\nThe program printed:\n1 4;\n2 5;\n3 6\nExpected:\n1 4;2 5;3 6"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let matrix: Vec<Vec<i32>> = input\n        .trim()\n        .split(';')\n        .map(|row| row.split_whitespace().map(|num| num.parse().unwrap()).collect())\n        .collect();\n\n    let rows = matrix.len();\n    let cols = matrix[0].len();\n\n    for i in 0..cols {\n        for j in 0..rows {\n            if j != 0 {\n                print!(\" \");\n            }\n            print!(\"{}\", matrix[j][i]);\n        }\n        println!();\n    }\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim();\n    let matrix: Vec<Vec<i32>> = input\n        .split(';')\n        .map(|row| row.split_whitespace().map(|num| num.parse().unwrap()).collect())\n        .collect();\n\n    let rows = matrix.len();\n    let cols = matrix[0].len();\n\n    for i in 0..cols {\n        for j in 0..rows {\n            if j != 0 {\n                print!(\" \");\n            }\n            print!(\"{}\", matrix[j][i]);\n        }\n        println!();\n    }\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim();\n    let matrix: Vec<Vec<i32>> = input\n        .split(';')\n        .map(|row| row.split_whitespace().map(|num| num.parse().unwrap()).collect())\n        .collect();\n\n    let rows = matrix.len();\n    let cols = matrix[0].len();\n\n    for i in 0..cols {\n        for j in 0..rows {\n            if j != 0 {\n                print!(\" \");\n            }\n            print!(\"{}\", matrix[j][i]);\n        }\n        if i != cols - 1 {\n            print!(\";\");\n        }\n        println!();\n    }\n}\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "transpose",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5534,
+   "completion_tokens": 204,
+   "gen_seconds": 30.6,
+   "success": false,
+   "errors": [
+    "error E0303 at 1:9: `read` called with 0 argument(s). hint: signature: read(str)->str",
+    "error E0312 at 1:96: cannot index into int",
+    "error E0312 at 1:96: cannot index into int"
+   ],
+   "codes": [
+    "m=split(read(),\";\")|:split(_,\",\")|:int(_) t=[] @i:0..<len(m){row=[] @j:0..<len(m[0]){row.push(m[j][i])} t.push(row)} print(t|join(\";\")|join(_,\",\"))\n",
+    "m=split(input(),\";\")|:split(_,\",\")|:int(_) t=[] @i:0..<len(m){row=[] @j:0..<len(m[0]){row.push(m[j][i])} t.push(row)} print(t|join(\";\")|join(_,\",\"))\n",
+    "m=split(input(),\";\")|:split(_,\",\")|:int(_) t=[] @i:0..<len(m){row=[] @j:0..<len(m[0]){row.push(m[j][i])} t.push(row)} print(t|join(\";\")|join(_,\",\"))\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "row_sums",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 113,
+   "completion_tokens": 52,
+   "gen_seconds": 8.34,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nrows = input_line.split(';')\nrow_sums = [sum(map(int, row.split())) for row in rows]\nprint(' '.join(map(str, row_sums)))\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nrows = input_line.split(';')\nrow_sums = [sum(map(int, row.split())) for row in rows]\nprint(' '.join(map(str, row_sums)))\n",
+   "code_chars": 171,
+   "cat": "arr"
+  },
+  {
+   "task": "row_sums",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 688,
+   "completion_tokens": 199,
+   "gen_seconds": 27.43,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_cmoocvw9\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let rows: Vec<&str> = input.trim().split(';').collect();\n    for row in rows {\n        let numbers: Vec<i32> = row.split_whitespace().map(|s| s.parse().unwrap()).collect();\n        let sum: i32 = numbers.iter().sum();\n        print!(\"{} \", sum);\n    }\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let rows: Vec<&str> = input.trim().split(';').collect();\n    for row in rows {\n        let numbers: Vec<i32> = row.split_whitespace().map(|s| s.parse().unwrap()).collect();\n        let sum: i32 = numbers.iter().sum();\n        print!(\"{} \", sum);\n    }\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let rows: Vec<&str> = input.trim().split(';').collect();\n    for row in rows {\n        let numbers: Vec<i32> = row.split_whitespace().map(|s| s.parse().unwrap()).collect();\n        let sum: i32 = numbers.iter().sum();\n        print!(\"{} \", sum);\n    }\n}\n",
+   "code_chars": 358,
+   "cat": "arr"
+  },
+  {
+   "task": "row_sums",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5363,
+   "completion_tokens": 75,
+   "gen_seconds": 15.72,
+   "success": false,
+   "errors": [
+    "error E0303 at 1:1: `read` called with 0 argument(s). hint: signature: read(str)->str",
+    "error E0303 at 1:1: `read` called with 0 argument(s). hint: signature: read(str)->str",
+    "error E0303 at 1:1: `read` called with 0 argument(s). hint: signature: read(str)->str"
+   ],
+   "codes": [
+    "read()|split(\";\")|map(\\r:r|split(\" \")|map(int)|sum)|join(\" \")\n",
+    "read()|split(\";\")|map(\\r:r|split(\" \")|map(int)|sum)|join(\" \")\n",
+    "read()|split(\";\")|map(\\r:r|split(\" \")|map(int)|sum)|join(\" \")\n"
+   ],
+   "cat": "arr"
+  },
+  {
+   "task": "word_freq",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 144,
+   "completion_tokens": 64,
+   "gen_seconds": 9.66,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "from collections import Counter\nimport sys\n\ninput_line = sys.stdin.read().strip()\nwords = input_line.split()\nword_counts = Counter(words)\nmost_common_words = word_counts.most_common(3)\n\nfor word, count in most_common_words:\n    print(f\"{word} {count}\")\n"
+   ],
+   "final_code": "from collections import Counter\nimport sys\n\ninput_line = sys.stdin.read().strip()\nwords = input_line.split()\nword_counts = Counter(words)\nmost_common_words = word_counts.most_common(3)\n\nfor word, count in most_common_words:\n    print(f\"{word} {count}\")\n",
+   "code_chars": 253,
+   "cat": "data"
+  },
+  {
+   "task": "word_freq",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 2019,
+   "completion_tokens": 579,
+   "gen_seconds": 72.95,
+   "success": false,
+   "errors": [
+    "error[E0382]: borrow of moved value: `words`\n  --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_vgaezqe9\\prog.rs:15:26\n   |\n 7 |     let words: Vec<&str> = input.trim().split_whitespace().collect();\n   |         ----- move occurs because `words` has type `Vec<&str>`, which does not implement the `Copy` trait\n...\n10 |     for word in words {\n   |                 ----- `words` moved due to this implicit ca",
+    "error: mismatched closing delimiter: `}`\n  --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_vgaezqe9\\prog.rs:15:25\n   |\n 4 | fn main() {\n   |           - closing delimiter possibly meant for this\n...\n15 |     sorted_words.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| words.iter().position(|&w| w == a.0).cmp(&words.iter().position(|&w| w ==...\n   |                         ^ unclosed delimiter\n...\n20 | }\n   | ",
+    "error: mismatched closing delimiter: `}`\n  --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_vgaezqe9\\prog.rs:15:25\n   |\n 4 | fn main() {\n   |           - closing delimiter possibly meant for this\n...\n15 |     sorted_words.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| words.iter().position(|&w| w == a.0).cmp(&words.iter().position(|&w| w ==...\n   |                         ^ unclosed delimiter\n...\n20 | }\n   | "
+   ],
+   "codes": [
+    "use std::collections::HashMap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let words: Vec<&str> = input.trim().split_whitespace().collect();\n    let mut word_count = HashMap::new();\n\n    for word in words {\n        *word_count.entry(word).or_insert(0) += 1;\n    }\n\n    let mut sorted_words: Vec<_> = word_count.into_iter().collect();\n    sorted_words.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| words.iter().position(|&w| w == a.0).cmp(&words.iter().position(|&w| w == b.0))));\n\n    for (word, count) in sorted_words {\n        println!(\"{} {}\", word, count);\n    }\n}\n",
+    "use std::collections::HashMap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let words: Vec<&str> = input.trim().split_whitespace().collect();\n    let mut word_count = HashMap::new();\n\n    for word in &words {\n        *word_count.entry(word).or_insert(0) += 1;\n    }\n\n    let mut sorted_words: Vec<_> = word_count.into_iter().collect();\n    sorted_words.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| words.iter().position(|&w| w == a.0).cmp(&words.iter().position(|&w| w == b.0)));\n\n    for (word, count) in sorted_words {\n        println!(\"{} {}\", word, count);\n    }\n}\n",
+    "use std::collections::HashMap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let words: Vec<&str> = input.trim().split_whitespace().collect();\n    let mut word_count = HashMap::new();\n\n    for word in &words {\n        *word_count.entry(word).or_insert(0) += 1;\n    }\n\n    let mut sorted_words: Vec<_> = word_count.into_iter().collect();\n    sorted_words.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| words.iter().position(|&w| w == a.0).cmp(&words.iter().position(|&w| w == b.0)));\n\n    for (word, count) in sorted_words {\n        println!(\"{} {}\", word, count);\n    }\n}\n"
+   ],
+   "cat": "data"
+  },
+  {
+   "task": "word_freq",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5555,
+   "completion_tokens": 153,
+   "gen_seconds": 24.65,
+   "success": false,
+   "errors": [
+    "error E0311 at 1:71: cannot iterate over int. hint: iterate over an array, a range `a..b`, a string or a map",
+    "error E0311 at 1:71: cannot iterate over int. hint: iterate over an array, a range `a..b`, a string or a map",
+    "error E0311 at 1:71: cannot iterate over int. hint: iterate over an array, a range `a..b`, a string or a map"
+   ],
+   "codes": [
+    "c=[:] @w:split(input(),\"\"){c[w]=(c[w]??0)+1} sorted=sortby(keys(c),\\k:c[k]|:int(_)|sum) @w:sorted{print(w,c[w])}\n",
+    "c=[:] @w:split(input(),\"\"){c[w]=(c[w]??0)+1} sorted=sortby(keys(c),\\k:c[k]|:int(_)|sum) @w:sorted{print(w,c[w])}\n",
+    "c=[:] @w:split(input(),\"\"){c[w]=(c[w]??0)+1} sorted=sortby(keys(c),\\k:c[k]|:int(_)|sum) @w:sorted{print(w,c[w])}\n"
+   ],
+   "cat": "data"
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 134,
+   "completion_tokens": 54,
+   "gen_seconds": 8.6,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "from collections import Counter\n\nwords = input().split()\nfirst_letters = [word[0] for word in words]\nletter_counts = Counter(first_letters)\n\nfor letter, count in sorted(letter_counts.items()):\n    print(f\"{letter}:{count}\")\n"
+   ],
+   "final_code": "from collections import Counter\n\nwords = input().split()\nfirst_letters = [word[0] for word in words]\nletter_counts = Counter(first_letters)\n\nfor letter, count in sorted(letter_counts.items()):\n    print(f\"{letter}:{count}\")\n",
+   "code_chars": 224,
+   "cat": "data"
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 1532,
+   "completion_tokens": 360,
+   "gen_seconds": 47.97,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_2tt0x68t\\prog.rs:5:34\n  |\n5 |     let input = std::io::stdin().read_line().unwrap().trim();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src",
+    "For input:\napple avocado banana cherry\nThe program printed:\nb:1\na:2\nc:1\nExpected:\na:2\nb:1\nc:1"
+   ],
+   "codes": [
+    "use std::collections::HashMap;\n\nfn main() {\n    let mut counts = HashMap::new();\n    let input = std::io::stdin().read_line().unwrap().trim();\n    for word in input.split_whitespace() {\n        let first_letter = word.chars().next().unwrap();\n        *counts.entry(first_letter).or_insert(0) += 1;\n    }\n    for (letter, count) in counts {\n        println!(\"{}:{}\", letter, count);\n    }\n}\n",
+    "use std::collections::HashMap;\n\nfn main() {\n    let mut counts = HashMap::new();\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim();\n    for word in input.split_whitespace() {\n        let first_letter = word.chars().next().unwrap();\n        *counts.entry(first_letter).or_insert(0) += 1;\n    }\n    for (letter, count) in counts {\n        println!(\"{}:{}\", letter, count);\n    }\n}\n",
+    "use std::collections::HashMap;\n\nfn main() {\n    let mut counts = HashMap::new();\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim();\n    for word in input.split_whitespace() {\n        let first_letter = word.chars().next().unwrap();\n        *counts.entry(first_letter).or_insert(0) += 1;\n    }\n    let mut keys: Vec<char> = counts.keys().cloned().collect();\n    keys.sort();\n    for key in keys {\n        println!(\"{}:{}\", key, counts[&key]);\n    }\n}\n"
+   ],
+   "final_code": "use std::collections::HashMap;\n\nfn main() {\n    let mut counts = HashMap::new();\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let input = input.trim();\n    for word in input.split_whitespace() {\n        let first_letter = word.chars().next().unwrap();\n        *counts.entry(first_letter).or_insert(0) += 1;\n    }\n    let mut keys: Vec<char> = counts.keys().cloned().collect();\n    keys.sort();\n    for key in keys {\n        println!(\"{}:{}\", key, counts[&key]);\n    }\n}\n",
+   "code_chars": 517,
+   "cat": "data"
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3559,
+   "completion_tokens": 96,
+   "gen_seconds": 15.8,
+   "success": true,
+   "errors": [
+    "error E0302 at 1:75: operator `+` cannot combine str and ?12. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "c=[:] @w:split(input(),\"\"){c[w[0]]=(c[w[0]]??0)+1} @k:sort(keys(c)){print(k+\":\"+c[k])}\n",
+    "c=[:] @w:split(input(),\"\"){c[w[0]]=(c[w[0]]??0)+1} @k:sort(keys(c)){print(str(k)+\":\"+str(c[k]))}\n"
+   ],
+   "final_code": "c=[:] @w:split(input(),\"\"){c[w[0]]=(c[w[0]]??0)+1} @k:sort(keys(c)){print(str(k)+\":\"+str(c[k]))}\n",
+   "code_chars": 97,
+   "cat": "data"
+  },
+  {
+   "task": "median",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 109,
+   "completion_tokens": 31,
+   "gen_seconds": 5.89,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\nfrom statistics import median\n\nnumbers = list(map(int, sys.stdin.readline().split()))\nprint(int(median(numbers)))\n"
+   ],
+   "final_code": "import sys\nfrom statistics import median\n\nnumbers = list(map(int, sys.stdin.readline().split()))\nprint(int(median(numbers)))\n",
+   "code_chars": 125,
+   "cat": "data"
+  },
+  {
+   "task": "median",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 730,
+   "completion_tokens": 271,
+   "gen_seconds": 35.42,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_64a60scv\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let mut numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    numbers.sort();\n    let len = numbers.len();\n    if len % 2 == 0 {\n        let mid1 = numbers[len / 2 - 1];\n        let mid2 = numbers[len / 2];\n        println!(\"{}\", (mid1 + mid2) / 2);\n    } else {\n        println!(\"{}\", numbers[len / 2]);\n    }\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut numbers = numbers;\n    numbers.sort();\n    let len = numbers.len();\n    if len % 2 == 0 {\n        let mid1 = numbers[len / 2 - 1];\n        let mid2 = numbers[len / 2];\n        println!(\"{}\", (mid1 + mid2) / 2);\n    } else {\n        println!(\"{}\", numbers[len / 2]);\n    }\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let mut numbers = numbers;\n    numbers.sort();\n    let len = numbers.len();\n    if len % 2 == 0 {\n        let mid1 = numbers[len / 2 - 1];\n        let mid2 = numbers[len / 2];\n        println!(\"{}\", (mid1 + mid2) / 2);\n    } else {\n        println!(\"{}\", numbers[len / 2]);\n    }\n}\n",
+   "code_chars": 485,
+   "cat": "data"
+  },
+  {
+   "task": "median",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1701,
+   "completion_tokens": 50,
+   "gen_seconds": 8.24,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "xs=split(input(),\"\")|:int(_) sort(xs) n=len(xs) mid=n/2 if n%2==0{print(floor((xs[mid-1]+xs[mid])/2))}else{print(xs[mid])}\n"
+   ],
+   "final_code": "xs=split(input(),\"\")|:int(_) sort(xs) n=len(xs) mid=n/2 if n%2==0{print(floor((xs[mid-1]+xs[mid])/2))}else{print(xs[mid])}\n",
+   "code_chars": 123,
+   "cat": "data"
+  },
+  {
+   "task": "mode",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 106,
+   "completion_tokens": 68,
+   "gen_seconds": 10.01,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "from collections import Counter\n\ninput_line = input()\nvalues = list(map(int, input_line.split()))\ncounter = Counter(values)\nmost_common = counter.most_common()\nmost_frequent = min(most_common, key=lambda x: (-x[1], x[0]))\nprint(most_frequent[0])\n"
+   ],
+   "final_code": "from collections import Counter\n\ninput_line = input()\nvalues = list(map(int, input_line.split()))\ncounter = Counter(values)\nmost_common = counter.most_common()\nmost_frequent = min(most_common, key=lambda x: (-x[1], x[0]))\nprint(most_frequent[0])\n",
+   "code_chars": 246,
+   "cat": "data"
+  },
+  {
+   "task": "mode",
+   "lang": "rust",
+   "attempts": 1,
+   "prompt_tokens": 115,
+   "completion_tokens": 191,
+   "gen_seconds": 23.65,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "use std::collections::HashMap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n    \n    let mut frequency = HashMap::new();\n    for &num in &numbers {\n        *frequency.entry(num).or_insert(0) += 1;\n    }\n    \n    let mut most_frequent = (i32::MAX, 0);\n    for (&num, &count) in &frequency {\n        if count > most_frequent.1 || (count == most_frequent.1 && num < most_frequent.0) {\n            most_frequent = (num, count);\n        }\n    }\n    \n    println!(\"{}\", most_frequent.0);\n}\n"
+   ],
+   "final_code": "use std::collections::HashMap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n    \n    let mut frequency = HashMap::new();\n    for &num in &numbers {\n        *frequency.entry(num).or_insert(0) += 1;\n    }\n    \n    let mut most_frequent = (i32::MAX, 0);\n    for (&num, &count) in &frequency {\n        if count > most_frequent.1 || (count == most_frequent.1 && num < most_frequent.0) {\n            most_frequent = (num, count);\n        }\n    }\n    \n    println!(\"{}\", most_frequent.0);\n}\n",
+   "code_chars": 659,
+   "cat": "data"
+  },
+  {
+   "task": "mode",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5397,
+   "completion_tokens": 138,
+   "gen_seconds": 22.82,
+   "success": false,
+   "errors": [
+    "error E0303 at 1:16: `read` called with 0 argument(s). hint: signature: read(str)->str",
+    "error E0311 at 1:71: cannot iterate over int. hint: iterate over an array, a range `a..b`, a string or a map",
+    "error E0311 at 1:71: cannot iterate over int. hint: iterate over an array, a range `a..b`, a string or a map"
+   ],
+   "codes": [
+    "c=[:] @w:split(read(),\",\"){c[w]=(c[w]??0)+1} print(sortby(keys(c),\\k:c[k]|:int(_)|sum)|:int(_)|min)\n",
+    "c=[:] @w:split(input(),\",\"){c[w]=(c[w]??0)+1} print(sortby(keys(c),\\k:c[k]|:int(_)|sum)|:int(_)|min)\n",
+    "c=[:] @w:split(input(),\",\"){c[w]=(c[w]??0)+1} print(sortby(keys(c),\\k:c[k]|:int(_)|sum)|:int(_)|min)\n"
+   ],
+   "cat": "data"
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 107,
+   "completion_tokens": 37,
+   "gen_seconds": 6.56,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\nwords = input().split()\nsorted_words = sorted(words, key=lambda x: (len(x), x))\nprint(' '.join(sorted_words))\n"
+   ],
+   "final_code": "import sys\n\nwords = input().split()\nsorted_words = sorted(words, key=lambda x: (len(x), x))\nprint(' '.join(sorted_words))\n",
+   "code_chars": 122,
+   "cat": "data"
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "rust",
+   "attempts": 1,
+   "prompt_tokens": 116,
+   "completion_tokens": 80,
+   "gen_seconds": 11.34,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().lines().next().unwrap().unwrap();\n    let mut words: Vec<&str> = input.split_whitespace().collect();\n    words.sort_by(|a, b| {\n        a.len().cmp(&b.len()).then_with(|| a.cmp(b))\n    });\n    println!(\"{}\", words.join(\" \"));\n}\n"
+   ],
+   "final_code": "fn main() {\n    let input = std::io::stdin().lines().next().unwrap().unwrap();\n    let mut words: Vec<&str> = input.split_whitespace().collect();\n    words.sort_by(|a, b| {\n        a.len().cmp(&b.len()).then_with(|| a.cmp(b))\n    });\n    println!(\"{}\", words.join(\" \"));\n}\n",
+   "code_chars": 273,
+   "cat": "data"
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5354,
+   "completion_tokens": 111,
+   "gen_seconds": 19.54,
+   "success": false,
+   "errors": [
+    "error E0308 at 1:56: `len` is not defined for int",
+    "error E0308 at 1:56: `len` is not defined for int",
+    "error E0308 at 1:56: `len` is not defined for int"
+   ],
+   "codes": [
+    "words=split(input(),\" \")|:int(_) print(words|sortby(\\w.w.len())|sortby(\\w.w)|join(_,\" \"))\n",
+    "words=split(input(),\" \")|:int(_) print(words|sortby(\\w.w.len())|sortby(\\w.w)|join(_,\" \"))\n",
+    "words=split(input(),\" \")|:int(_) print(words|sortby(\\w.w.len())|sortby(\\w.w)|join(_,\" \"))\n"
+   ],
+   "cat": "data"
+  },
+  {
+   "task": "histogram",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 167,
+   "completion_tokens": 92,
+   "gen_seconds": 12.86,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.readline().strip()\nnumbers = list(map(int, input_line.split()))\n\nbuckets = [0] * 10\n\nfor number in numbers:\n    bucket_index = number // 10\n    buckets[bucket_index] += 1\n\nfor i in range(10):\n    if buckets[i] > 0:\n        print(f\"{i*10}:{buckets[i]}\")\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.readline().strip()\nnumbers = list(map(int, input_line.split()))\n\nbuckets = [0] * 10\n\nfor number in numbers:\n    bucket_index = number // 10\n    buckets[bucket_index] += 1\n\nfor i in range(10):\n    if buckets[i] > 0:\n        print(f\"{i*10}:{buckets[i]}\")\n",
+   "code_chars": 288,
+   "cat": "data"
+  },
+  {
+   "task": "histogram",
+   "lang": "rust",
+   "attempts": 3,
+   "prompt_tokens": 1196,
+   "completion_tokens": 429,
+   "gen_seconds": 55.29,
+   "success": false,
+   "errors": [
+    "For input:\n1 5 12 18 19 95\nThe program printed:\n0:2 \n10:3 \n90:1\nExpected:\n0:2\n10:3\n90:1",
+    "For input:\n1 5 12 18 19 95\nThe program printed:\n0:2 \n10:3 \n90:1\nExpected:\n0:2\n10:3\n90:1",
+    "For input:\n1 5 12 18 19 95\nThe program printed:\n0:2 \n10:3 \n90:1\nExpected:\n0:2\n10:3\n90:1"
+   ],
+   "codes": [
+    "fn main() {\n    use std::io::{self, Write};\n\n    let mut input = String::new();\n    io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n\n    let mut buckets = [0; 10];\n\n    for &num in &numbers {\n        buckets[(num / 10) as usize] += 1;\n    }\n\n    for i in 0..10 {\n        if buckets[i] > 0 {\n            println!(\"{}:{} \", i * 10, buckets[i]);\n        }\n    }\n}\n",
+    "fn main() {\n    use std::io::{self, Write};\n\n    let mut input = String::new();\n    io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n\n    let mut buckets = [0; 10];\n\n    for &num in &numbers {\n        buckets[(num / 10) as usize] += 1;\n    }\n\n    for i in 0..10 {\n        if buckets[i] > 0 {\n            println!(\"{}:{} \", i * 10, buckets[i]);\n        }\n    }\n}\n",
+    "fn main() {\n    use std::io::{self, Write};\n\n    let mut input = String::new();\n    io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.split_whitespace().map(|s| s.parse().unwrap()).collect();\n\n    let mut buckets = [0; 10];\n\n    for &num in &numbers {\n        buckets[(num / 10) as usize] += 1;\n    }\n\n    for i in 0..10 {\n        if buckets[i] > 0 {\n            println!(\"{}:{} \", i * 10, buckets[i]);\n        }\n    }\n}\n"
+   ],
+   "cat": "data"
+  },
+  {
+   "task": "histogram",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5656,
+   "completion_tokens": 200,
+   "gen_seconds": 30.24,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:78: operator `+` cannot combine str and ?13. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 1:78: operator `+` cannot combine str and ?13. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 1:78: operator `+` cannot combine str and ?13. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "@x:split(input(),\"\")|:int(_) {b=x/10; c=(b==0?0:b*10); d=(c==0?\"0\":c); print(d+\":\"+(b==0?1:(b==9?1:2)))}\n",
+    "@x:split(input(),\"\")|:int(_) {b=x/10; c=(b==0?0:b*10); d=(c==0?\"0\":c); print(str(d)+\":\"+(b==0?1:(b==9?1:2)))}\n",
+    "@x:split(input(),\"\")|:int(_) {b=x/10; c=(b==0?0:b*10); d=(c==0?\"0\":c); print(str(d)+\":\"+(b==0?1:(b==9?1:2)))}\n"
+   ],
+   "cat": "data"
+  },
+  {
+   "task": "range_stats",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 113,
+   "completion_tokens": 55,
+   "gen_seconds": 8.66,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nnumbers = list(map(int, input_line.split()))\nmin_num = min(numbers)\nmax_num = max(numbers)\nsum_num = sum(numbers)\nprint(min_num, max_num, sum_num)\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nnumbers = list(map(int, input_line.split()))\nmin_num = min(numbers)\nmax_num = max(numbers)\nsum_num = sum(numbers)\nprint(min_num, max_num, sum_num)\n",
+   "code_chars": 197,
+   "cat": "data"
+  },
+  {
+   "task": "range_stats",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 704,
+   "completion_tokens": 207,
+   "gen_seconds": 28.35,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm__28ynfwt\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let min = numbers.iter().min().unwrap();\n    let max = numbers.iter().max().unwrap();\n    let sum: i32 = numbers.iter().sum();\n    println!(\"{} {} {}\", min, max, sum);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let min = numbers.iter().min().unwrap();\n    let max = numbers.iter().max().unwrap();\n    let sum: i32 = numbers.iter().sum();\n    println!(\"{} {} {}\", min, max, sum);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let numbers: Vec<i32> = input.trim().split_whitespace().map(|s| s.parse().unwrap()).collect();\n    let min = numbers.iter().min().unwrap();\n    let max = numbers.iter().max().unwrap();\n    let sum: i32 = numbers.iter().sum();\n    println!(\"{} {} {}\", min, max, sum);\n}\n",
+   "code_chars": 373,
+   "cat": "data"
+  },
+  {
+   "task": "range_stats",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1705,
+   "completion_tokens": 52,
+   "gen_seconds": 8.49,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "xs=split(input(),\"\")|:int(_) min=xs[0] max=xs[0] sum=0 @x:xs{min=min<x?min:x max=max>x?max:x sum=sum+x} print(min,max,sum)\n"
+   ],
+   "final_code": "xs=split(input(),\"\")|:int(_) min=xs[0] max=xs[0] sum=0 @x:xs{min=min<x?min:x max=max>x?max:x sum=sum+x} print(min,max,sum)\n",
+   "code_chars": 123,
+   "cat": "data"
+  },
+  {
+   "task": "dot_product",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 112,
+   "completion_tokens": 74,
+   "gen_seconds": 10.81,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nlist1 = list(map(int, list1.split()))\nlist2 = list(map(int, list2.split()))\ndot_product = sum(a * b for a, b in zip(list1, list2))\nprint(dot_product)\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nlist1 = list(map(int, list1.split()))\nlist2 = list(map(int, list2.split()))\ndot_product = sum(a * b for a, b in zip(list1, list2))\nprint(dot_product)\n",
+   "code_chars": 239,
+   "cat": "arr"
+  },
+  {
+   "task": "dot_product",
+   "lang": "rust",
+   "attempts": 2,
+   "prompt_tokens": 728,
+   "completion_tokens": 281,
+   "gen_seconds": 36.65,
+   "success": true,
+   "errors": [
+    "error[E0061]: this method takes 1 argument but 0 arguments were supplied\n --> C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_y2di9652\\prog.rs:2:34\n  |\n2 |     let input = std::io::stdin().read_line().unwrap();\n  |                                  ^^^^^^^^^-- argument #1 of type `&mut String` is missing\n  |\nnote: method defined here\n --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\\std\\src\\io\\std"
+   ],
+   "codes": [
+    "fn main() {\n    let input = std::io::stdin().read_line().unwrap();\n    let parts: Vec<&str> = input.split('|').collect();\n    let vec1: Vec<i32> = parts[0].split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let vec2: Vec<i32> = parts[1].split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let dot_product: i32 = vec1.iter().zip(vec2.iter()).map(|(&a, &b)| a * b).sum();\n    println!(\"{}\", dot_product);\n}\n",
+    "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split('|').collect();\n    let vec1: Vec<i32> = parts[0].split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let vec2: Vec<i32> = parts[1].split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let dot_product: i32 = vec1.iter().zip(vec2.iter()).map(|(&a, &b)| a * b).sum();\n    println!(\"{}\", dot_product);\n}\n"
+   ],
+   "final_code": "fn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).unwrap();\n    let parts: Vec<&str> = input.split('|').collect();\n    let vec1: Vec<i32> = parts[0].split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let vec2: Vec<i32> = parts[1].split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let dot_product: i32 = vec1.iter().zip(vec2.iter()).map(|(&a, &b)| a * b).sum();\n    println!(\"{}\", dot_product);\n}\n",
+   "code_chars": 459,
+   "cat": "arr"
+  },
+  {
+   "task": "dot_product",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5403,
+   "completion_tokens": 139,
+   "gen_seconds": 22.89,
+   "success": false,
+   "errors": [
+    "error E0408 at 1:1: `dot` is a built-in function and cannot be redefined. hint: choose another name",
+    "error E0401 at 1:28: unknown function `zip`. hint: did you mean `min`?",
+    "error E0401 at 1:28: unknown function `zip`. hint: did you mean `min`?"
+   ],
+   "codes": [
+    "dot(a,b)=a|:int(_)|zip(b)|:int(_)|map(\\x,y.x*y)|sum\nprint(dot(split(input(), \"|\"), split(input(), \" \")))\n",
+    "dot_product(a,b)=a|:int(_)|zip(b)|:int(_)|map(\\x,y.x*y)|sum\nprint(dot_product(split(input(), \"|\"), split(input(), \" \")))\n",
+    "dot_product(a,b)=a|:int(_)|zip(b)|:int(_)|map(\\x,y.x*y)|sum\nprint(dot_product(split(input(), \"|\"), split(input(), \" \")))\n"
+   ],
+   "cat": "arr"
+  }
+ ]
+}

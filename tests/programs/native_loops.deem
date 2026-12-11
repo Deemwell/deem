@@ -1,0 +1,14 @@
+// loops, break/continue and early exits in the native subset (JIT and the LLVM path use structured loops)
+collatz(n)={s=0 x=n @x!=1{x=x%2==0?x/2:3*x+1 s+=1} s}
+gcd(a,b)={@b!=0{t=a%b a=b b=t} a}
+firstdiv(n)={d=2 r=n @d*d<=n{n%d==0?{r=d @^} d+=1} r}
+nest(n)={t=0 @i:0..<n{@j:0..<n{(i+j)%3==0?{@>} t+=i*j (i*j)>200?{@^}}} t}
+tri(n)={c=0 @i:1..n{j=i @j>0{j%2==0?c+=j j-=3}} c}
+a=fill(50,0)
+@i:0..<50{a[i]=(i*7)%11}
+best=0 bi=0
+@i:0..<50{a[i]>best?{best=a[i] bi=i}}
+print(collatz(27), gcd(1071,462), firstdiv(91), firstdiv(97))
+print(nest(30), tri(40), best, bi, sum(a))
+s=0.0 @i:0..<20{@j:0..<20{s+=float(i-j)*0.5}}
+print(s)

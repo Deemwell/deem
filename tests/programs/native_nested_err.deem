@@ -1,0 +1,8 @@
+// out-of-range row / column in native code that handles nested arrays: errors are caught by `??`
+grid(n,m)={g=fill(n,fill(m,0)) @i:0..<n{r=fill(m,0) @j:0..<m{r[j]=i*10+j} g[i]=r} g}
+oob(g,i)=g[i][0]
+oob2(g,i)=g[0][i]
+put(g,i)={g[i]=fill(2,7) g}
+g=grid(4,5)
+print(oob(g,9)??-1, oob(g,-1), oob2(g,9)??-2, oob2(g,4))
+print(len(put(g,9)??[[0]]), put(g,0)[0])

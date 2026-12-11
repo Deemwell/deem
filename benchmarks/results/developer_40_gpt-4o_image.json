@@ -1,0 +1,864 @@
+{
+ "suite": "40",
+ "model": "gpt-4o",
+ "base": "https://api.openai.com/v1",
+ "temperature": 0.0,
+ "attempts": 3,
+ "feedback": "human",
+ "grammar": false,
+ "summary": {
+  "aix": {
+   "success_rate": 0.075,
+   "first_try_success": 0.0,
+   "mean_attempts": 2.95,
+   "completion_tokens": 3000,
+   "prompt_tokens": 73416,
+   "gen_seconds": 130.6,
+   "total_tokens": 76416,
+   "solved_dev": "1/20",
+   "solved_test": "2/20"
+  }
+ },
+ "results": [
+  {
+   "task": "reverse_words",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1807,
+   "completion_tokens": 34,
+   "gen_seconds": 3.27,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0417 at 1:1: built-in `print` cannot be used as a value. hint: to call it write `print(..)` with no space before `(`; to pass it as a value wrap it: `\\x.print(x)`",
+    "error E0304 at 1:16: `join` expects str here, found [str]. hint: signature: join([T],str)->str"
+   ],
+   "codes": [
+    "`print(\" \".join(input().split()[::-1]))`\n",
+    "print join(\" \",rev split(\" \",input()))\n",
+    "print(join(\" \",rev(split(\" \",input()))))\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "vowel_count",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1944,
+   "completion_tokens": 106,
+   "gen_seconds": 3.47,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0212 at 1:19: expected `.` after lambda parameters, found `{`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,",
+    "error E0212 at 1:19: expected `.` after lambda parameters, found `{`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,"
+   ],
+   "codes": [
+    "`words(input())\\map{x->x+\" \"+(x|count{contains(\"aeiouAEIOU\",_)}|str)}\\join(\"\\n\")\\print`\n",
+    "words(input())\\map{x->x+\" \"+(x|count{contains(\"aeiouAEIOU\",_)})|str}\\join(\"\\n\")\\print\n",
+    "words(input())\\map{x->x+\" \"+(x|count(\\c.contains(\"aeiouAEIOU\",c)))|str}\\join(\"\\n\")\\print\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "palindrome",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1777,
+   "completion_tokens": 48,
+   "gen_seconds": 3.09,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0201 at 1:53: expected expression, found `:`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0312 at 1:7: array index must be int or a range, found bool"
+   ],
+   "codes": [
+    "`print([\"no\",\"yes\"][input().lower()==_[::-1]])`\n",
+    "print([\"no\",\"yes\"][input().lower()==input().lower()[::-1]])\n",
+    "print([\"no\",\"yes\"][lower(input())==rev(lower(input()))])\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "caesar",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1952,
+   "completion_tokens": 127,
+   "gen_seconds": 3.66,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:69: expected `,` or `)` in argument list, found `if`. expected one of: , )",
+    "error E0201 at 1:70: expected `,` or `]` in array literal, found `if`. expected one of: , ]",
+    "error E0201 at 1:70: expected `,` or `]` in array literal, found `for`. expected one of: , ]"
+   ],
+   "codes": [
+    "k,x=input().split(\" \",1);print(\"\".join(chr((ord(c)-97+int(k))%26+97)if c!=\" \"else\" \"for c in x))\n",
+    "k,x=input().split(\" \",1);print(\"\".join([chr((ord(c)-97+int(k))%26+97)if c!=\" \"else\" \"for c in x]))\n",
+    "k,x=input().split(\" \",1);print(\"\".join([chr((ord(c)-97+int(k))%26+97)for c in x]if c!=\" \"else\" \"for c in x))\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1820,
+   "completion_tokens": 58,
+   "gen_seconds": 3.16,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1"
+   ],
+   "codes": [
+    "`print(max(freq(filter(isalpha,lower(input())))))`\n",
+    "`print(max(freq(filter(isalpha,lower(input()))),key={x:-ord(x)}))`\n",
+    "`print(max(freq(filter(isalpha,lower(input()))),key={x:[-x,ord(x)]}))`\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "capitalize",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 1118,
+   "completion_tokens": 13,
+   "gen_seconds": 2.11,
+   "success": true,
+   "errors": [
+    "error E0304 at 1:1: argument 1 of `title` must be str, found [str]"
+   ],
+   "codes": [
+    "words(input())|title|print\n",
+    "input()|title|print\n"
+   ],
+   "final_code": "input()|title|print\n",
+   "code_chars": 20,
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "rle",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1937,
+   "completion_tokens": 119,
+   "gen_seconds": 3.81,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0201 at 1:18: expected `,` or `]` in array literal, found `:`. expected one of: , ]"
+   ],
+   "codes": [
+    "`r=1;[print(f\"{x}{r}\"),r:=1][x==y,r:=r+1][1:]for x,y in zip(input(),input()[1:]+\" \")`\n",
+    "`r=1;[print(x+r),r:=1][x==y,r:=r+1][1:]for x,y in zip(input(),input()[1:]+\" \")`\n",
+    "r=1;[print(x+r),r:=1][x==y,r:=r+1][1:]for x,y in zip(input(),input()[1:]+\" \")\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "longest_word",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1784,
+   "completion_tokens": 38,
+   "gen_seconds": 3.37,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:30: expected `,` or `)` in argument list, found `=`. expected one of: , )",
+    "error E0303 at 1:11: `split` called with 1 argument(s). hint: signature: split(str,str)->[str]",
+    "error E0201 at 1:18: expected `,` or `)` in argument list, found a string. expected one of: , )"
+   ],
+   "codes": [
+    "print(max(input().split(),key=len))\n",
+    "print(max(input().split(),len))\n",
+    "print(max(input()'split'(' '),len))\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "anagram",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1825,
+   "completion_tokens": 68,
+   "gen_seconds": 3.35,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:29: expected `,` or `)` in argument list, found `split`. expected one of: , )",
+    "error E0201 at 1:55: expected `,` or `)` in argument list, found `if`. expected one of: , )",
+    "error E0402 at 1:9: unknown variable `sorted`. hint: did you mean `sort`?"
+   ],
+   "codes": [
+    "a=b=sorted(map(lower,input()split()));print(\"yes\"if a==b else\"no\")\n",
+    "a,b=map(sorted,map(lower,input().split()));print(\"yes\"if a==b else\"no\")\n",
+    "a,b=map(sorted,map(lower,input().split()));print(\"yes\" if a==b else \"no\")\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "unique_chars",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1756,
+   "completion_tokens": 27,
+   "gen_seconds": 3.0,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1"
+   ],
+   "codes": [
+    "`print({*input()})`\n",
+    "`print({*input()}|[])`\n",
+    "`print([*{*input()}])`\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2016,
+   "completion_tokens": 122,
+   "gen_seconds": 3.25,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:18: expected expression, found `:`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:18: expected expression, found `:`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0207 at 1:22: expected a type, found `1`. expected one of: int float bool str [T] [K:V] (A)->R"
+   ],
+   "codes": [
+    "n=ints(input())|i:1..n:{i%3==0?\"Fizz\":i%5==0?\"Buzz\":i%15==0?\"FizzBuzz\":i}|print\n",
+    "n=ints(input())|i:1..n:{i%15==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i}|print\n",
+    "n=ints(input())map i:1..n{(i%15==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i)}|print\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1841,
+   "completion_tokens": 69,
+   "gen_seconds": 3.27,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:12: expected `,` or `]` in array literal, found `for`. expected one of: , ]",
+    "error E0417 at 1:9: built-in `int` cannot be used as a value. hint: to call it write `int(..)` with no space before `(`; to pass it as a value wrap it: `\\x.int(x)`",
+    "error E0311 at 1:9: cannot iterate over (?4)->?3. hint: iterate over an array, a range `a..b`, a string or a map"
+   ],
+   "codes": [
+    "a,b=[int(x)for x in input().split()];print(gcd(a,b),lcm(a,b))\n",
+    "a,b=map(int,input().split());print(gcd(a,b),lcm(a,b))\n",
+    "a,b=map(\\x.int(x),input().split());print(gcd(a,b),lcm(a,b))\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "digit_sum",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1748,
+   "completion_tokens": 24,
+   "gen_seconds": 3.17,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1"
+   ],
+   "codes": [
+    "`print(sum(ints(input())))`\n",
+    "`print(sum(ints(input())))`\n",
+    "`print(sum(ints(input())))`\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "fib_n",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1880,
+   "completion_tokens": 78,
+   "gen_seconds": 3.25,
+   "success": true,
+   "errors": [
+    "error E0417 at 1:32: built-in `print` cannot be used as a value. hint: to call it write `print(..)` with no space before `(`; to pass it as a value wrap it: `\\x.print(x)`",
+    "error E0302 at 1:8: operator `<` cannot combine str and ?2. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "fib(n)=n<2?n:fib(n-1)+fib(n-2) print fib(input())\n",
+    "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(input()))\n",
+    "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(int(input())))\n"
+   ],
+   "final_code": "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(int(input())))\n",
+   "code_chars": 56,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "binary",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1746,
+   "completion_tokens": 41,
+   "gen_seconds": 3.02,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:34: expected `]`, found `:`. expected one of: ]",
+    "error E0201 at 1:33: expected `]`, found `:`. expected one of: ]",
+    "error E0401 at 1:25: unknown function `bin`. hint: did you mean `min`?"
+   ],
+   "codes": [
+    "n=ints(input())[0];print(bin(n)[2:])\n",
+    "n=ints(input())[0]print(bin(n)[2:])\n",
+    "n=ints(input())[0]print(bin(n)[2])\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1976,
+   "completion_tokens": 119,
+   "gen_seconds": 3.5,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:21: expected expression, found `*`. hint: `*` cannot start an expression; a pipeline `a|f` has the lowest precedence \u0432\u0402\u201d to use its result write `(a|f)*x`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:31: expected `,` or `]` in array literal, found `for`. expected one of: , ]",
+    "error E0201 at 1:31: expected `,` or `]` in array literal, found `for`. expected one of: , ]"
+   ],
+   "codes": [
+    "n=int(input())print(*[x for x in range(2,n+1)if x==sum(i for i in range(1,x)if x%i==0)])\n",
+    "n=int(input())\" \".join([x|str for x in range(2,n+1)if x==sum(i for i in range(1,x)if x%i==0)])|print\n",
+    "n=int(input())\" \".join([x|str for x in 2..n+1|x==sum(i for i in 1..x|x%i==0)])|print\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1899,
+   "completion_tokens": 111,
+   "gen_seconds": 3.47,
+   "success": false,
+   "errors": [
+    "error E0402 at 3:1: unknown variable `while`. hint: loops: `@x:xs{..}`, `@i:0..n{..}`, `@cond{..}`",
+    "error E0304 at 3:6: cannot assign int to `n` of type [int]",
+    "error E0304 at 3:6: cannot assign int to `n` of type [int]"
+   ],
+   "codes": [
+    "n=ints(input())\nc=0\nwhile n>1\n n=n%2<1?n/2:3*n+1\n c+=1\nprint c\n",
+    "n=ints(input())\nc=0\n@x:n{n=x%2<1?x/2:3*x+1;c+=1}1==n\nprint c\n",
+    "n=ints(input())\nc=0\n@x:n{n=x%2<1?x/2:3*x+1;c+=1}n==1\nprint c\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "is_prime",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1790,
+   "completion_tokens": 51,
+   "gen_seconds": 4.61,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:27: expected `,` or `)` in argument list, found `if`. expected one of: , )",
+    "error E0201 at 1:27: expected `,` or `)` in argument list, found `if`. expected one of: , )",
+    "error E0201 at 1:27: expected `,` or `)` in argument list, found `if`. expected one of: , )"
+   ],
+   "codes": [
+    "n=ints(input())print(\"yes\"if primes(n)else\"no\")\n",
+    "n=ints(input())print(\"yes\"if primes(n)else\"no\")\n",
+    "n=ints(input())print(\"yes\"if primes(n)else\"no\")\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "count_primes",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 1141,
+   "completion_tokens": 37,
+   "gen_seconds": 2.06,
+   "success": true,
+   "errors": [
+    "error E0304 at 64:19: `fill` expects int here, found [int]. hint: signature: fill(int,T)->[T]"
+   ],
+   "codes": [
+    "n=ints(input())\np=primes(n)\nprint(len(p),p[-1])\n",
+    "n=int(input())\np=primes(n)\nprint(len(p),p[-1])\n"
+   ],
+   "final_code": "n=int(input())\np=primes(n)\nprint(len(p),p[-1])\n",
+   "code_chars": 47,
+   "run_seconds": 0.0481,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1991,
+   "completion_tokens": 166,
+   "gen_seconds": 3.84,
+   "success": false,
+   "errors": [
+    "error E0201 at 2:13: expected `=` after type annotation, found `>`. expected one of: =",
+    "error E0201 at 2:9: expected expression, found `=`. hint: use `==` to compare; `=` is only valid at the start of a statement. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 2:14: expected `,` or `)` in argument list, found `and`. expected one of: , )"
+   ],
+   "codes": [
+    "n=int(input())\nf=lambda x:x>1and(x%2and f(3*x+1)or f(x//2))+1\nprint(max((f(i),-i)for i in range(1,n+1))[::-1])\n",
+    "n=int(input())\nf=def(x)=x>1and(x%2and f(3*x+1)or f(x//2))+1\nprint(max((f(i),-i)for i in range(1,n+1))[::-1])\n",
+    "n=int(input())\nf={x>1and(x%2and f(3*x+1)or f(x//2))+1}\nprint(max((f(i),-i)for i in range(1,n+1))[::-1])\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1805,
+   "completion_tokens": 73,
+   "gen_seconds": 3.0,
+   "success": false,
+   "errors": [
+    "error E0201 at 2:18: expected `,` or `]` in array literal, found `for`. expected one of: , ]",
+    "error E0402 at 2:16: unknown variable `i`",
+    "error E0311 at 2:15: cannot iterate over (?6)->?5. hint: iterate over an array, a range `a..b`, a string or a map"
+   ],
+   "codes": [
+    "n=ints(input())\nprint(sum([i*i%7 for i in 0..n-1]))\n",
+    "n=ints(input())\nprint(sum(map({i*i%7},0..n-1)))\n",
+    "n=ints(input())\nprint(sum(map(\\i->i*i%7,0..n-1)))\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "two_sum",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2033,
+   "completion_tokens": 155,
+   "gen_seconds": 3.62,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:34: expected `=` after type annotation, found `in`. expected one of: =",
+    "error E0201 at 1:34: expected `=` after type annotation, found `in`. expected one of: =",
+    "error E0201 at 1:73: expected expression, found `,`. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "f=ints(input())t=f[0]m={}for i:x in@1..len(f)-1{y=t-x;if y in m{print m[y],i;return}m[x]=i}print\"none\"\n",
+    "f=ints(input())t=f[0]m={}for i:x in@1..len(f)-1{y=t-x;if y in m{print m[y],i;return}m[x]=i}print\"none\"\n",
+    "f=ints(input())t=f[0]m={}for i:x=@1..len(f)-1{y=t-x;if y in m{print m[y],i;return}m[x]=i}print\"none\"\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "dedupe",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1839,
+   "completion_tokens": 51,
+   "gen_seconds": 2.96,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1"
+   ],
+   "codes": [
+    "`print(\" \".join({}[x]:=x for x in input().split()))`\n",
+    "`print(\" \".join(dict.fromkeys(input().split())))`\n",
+    "`print(\" \".join({}[x]:=x for x in input().split()))`\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "second_largest",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1803,
+   "completion_tokens": 46,
+   "gen_seconds": 2.91,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1"
+   ],
+   "codes": [
+    "`print({*ints(input())}[-2]?)`\n",
+    "`print({*ints(input())}[-2]?:'none')`\n",
+    "`print(sorted({*ints(input())})[-2]?:'none')`\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "rotate",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1946,
+   "completion_tokens": 116,
+   "gen_seconds": 3.58,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0207 at 1:3: expected a type, found `:`. expected one of: int float bool str [T] [K:V] (A)->R",
+    "error E0201 at 1:29: expected expression, found `->`. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "`k::int=0;xs::[int]=input()^split()^map x->int x;print xs@[-k..]++xs@[:-k]`\n",
+    "k::int=0;xs::[int]=input()^split()^map x->int x;print xs@[-k..]++xs@[:-k]\n",
+    "k=0;xs=input()^split()^map x->int x;k,xs=xs[0],xs[1:];print xs@[-k..]++xs@[:-k]\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "max_subarray",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1839,
+   "completion_tokens": 58,
+   "gen_seconds": 3.1,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0201 at 1:23: expected `,` or `)` in argument list, found `1`. expected one of: , )",
+    "error E0201 at 1:23: expected `,` or `)` in argument list, found `1`. expected one of: , )"
+   ],
+   "codes": [
+    "`print(max(scanl({max($1+$2,$2)},0,ints(input()))))`\n",
+    "print(max(scanl({max($1+$2,$2)},0,ints(input()))))\n",
+    "print(max(scanl({max($1+$2,$2)},0,ints(input))))\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1811,
+   "completion_tokens": 67,
+   "gen_seconds": 3.48,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:28: expected `=` after type annotation, found `(`. expected one of: =",
+    "error E0201 at 1:24: expected `,` or `)` in argument list, found `:`. expected one of: , )",
+    "error E0201 at 1:24: expected `,` or `)` in argument list, found `->`. expected one of: , )"
+   ],
+   "codes": [
+    "xs=split(input())|map x:int(x)\nprint xs|scan(0,+)\n",
+    "xs=split(input())|map(x:int x)\nprint xs|scan(0,+)\n",
+    "xs=split(input())|map(x->int x)\nprint xs|scan(0,+)\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1914,
+   "completion_tokens": 61,
+   "gen_seconds": 3.28,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:10: expected `,` or `]` in array literal, found `int`. expected one of: , ]",
+    "error E0201 at 1:13: expected `,` or `)` in argument list, found `@`. expected one of: , )",
+    "error E0201 at 1:49: expected `,` or `)` in argument list, found `b`. expected one of: , )"
+   ],
+   "codes": [
+    "a,b=[map int@i.split()|i.split\" | \"]print(a++b)\n",
+    "a,b=[map(int@i.split())|i.split(\" | \")]print(a++b)\n",
+    "a,b=[map(int,i.split())|i.split(\" | \")]print(a++b)\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "moving_avg",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1945,
+   "completion_tokens": 92,
+   "gen_seconds": 3.86,
+   "success": false,
+   "errors": [
+    "error E0207 at 1:3: expected a type, found `:`. expected one of: int float bool str [T] [K:V] (A)->R",
+    "error E0212 at 2:1: expected `.` after lambda parameters, found `map`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,",
+    "error E0212 at 2:1: expected `.` after lambda parameters, found `(`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,"
+   ],
+   "codes": [
+    "n::=2;n::fib(n-1)*fib(n-2) print(fib(20))\n",
+    "k:xs=split(input())\\int\nmap(\\i->sum(xs[i:i+k])/k|int,0..len(xs)-k)|join\" \"|print\n",
+    "k:xs=split(input())\\int\n(0..len(xs)-k).map(\\i.sum(xs[i:i+k])/k|int)|join\" \"|print\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "binary_search",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1892,
+   "completion_tokens": 62,
+   "gen_seconds": 3.41,
+   "success": false,
+   "errors": [
+    "error E0210 at 1:9: cannot assign to this expression. hint: assignment targets are variables `x`, elements `a[i]` or fields `p.f`; use `==` to compare",
+    "error E0201 at 1:26: expected `]`, found `:`. expected one of: ]",
+    "error E0201 at 1:26: expected `]`, found `:`. expected one of: ]"
+   ],
+   "codes": [
+    "f=split;[t]=f(input());print(bsearch(f[1:],t)-1)\n",
+    "f=split;print(bsearch(f[1:],f[0])-1)\n",
+    "f=split;print(bsearch(f[1:],f[0]))\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "transpose",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1938,
+   "completion_tokens": 91,
+   "gen_seconds": 3.53,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:11: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0201 at 1:16: expected `,` or `]` in array literal, found `for`. expected one of: , ]",
+    "error E0201 at 1:16: expected `,` or `]` in array literal, found `for`. expected one of: , ]"
+   ],
+   "codes": [
+    "a=[l.split` `for l in input()split`;`]print`;`.join` `.join(x)for x in zip(*a)\n",
+    "a=[l.split(\" \")for l in input().split(\";\")]print(\";\".join(\" \".join(x)for x in zip(*a)))\n",
+    "a=[l.split(\" \")for l in input().split(\";\")]print(\";\".join([\" \".join(x)for x in zip(*a)]))\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "row_sums",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1840,
+   "completion_tokens": 62,
+   "gen_seconds": 3.22,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:19: expected `,` or `]` in array literal, found `for`. expected one of: , ]",
+    "error E0201 at 1:27: expected `,` or `]` in array literal, found `for`. expected one of: , ]",
+    "error E0201 at 1:29: expected `,` or `]` in array literal, found `<`. expected one of: , ]"
+   ],
+   "codes": [
+    "s=[sum(map(int,x))for x in input().split(';')];print(*s)\n",
+    "s=[sum(map(int,x.split()))for x in input().split(';')];print(*s)\n",
+    "s=[sum(map(int,x.split()))|x<-input().split(';')];print(*s)\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "word_freq",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1948,
+   "completion_tokens": 76,
+   "gen_seconds": 2.91,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:37: expected `,` or `)` in argument list, found `:`. expected one of: , )",
+    "error E0201 at 1:37: expected `,` or `)` in argument list, found `->`. expected one of: , )",
+    "error E0201 at 1:37: expected `,` or `)` in argument list, found `:`. expected one of: , )"
+   ],
+   "codes": [
+    "f=words(input())|freq|top(_,3)|map(x:\" \".join(x))|print\n",
+    "f=words(input())|freq|top(_,3)|map(x->\" \".join(x))|print\n",
+    "f=words(input())|freq|top(_,3)|map(x:\" \".join(x))|print\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1911,
+   "completion_tokens": 94,
+   "gen_seconds": 3.31,
+   "success": false,
+   "errors": [
+    "For input:\napple avocado banana cherry\nThe program printed:\n[\"apple\"]\nExpected:\na:2\nb:1\nc:1",
+    "error E0201 at 1:25: expected `,` or `)` in argument list, found `->`. expected one of: , )",
+    "error E0201 at 1:25: expected `,` or `)` in argument list, found `:`. expected one of: , )"
+   ],
+   "codes": [
+    "f=words(input())|freq|top(_,1)|print\n",
+    "words(input())|groupby(x->x[0])|map{k,v->print(k+\":\"+str(len(v)))}|sortby(x,x[0])|_\n",
+    "words(input())|groupby(x:x[0])|map{k,v->print(k+\":\"+str(len(v)))}|sortby(x,x[0])|_\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "median",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1837,
+   "completion_tokens": 64,
+   "gen_seconds": 3.2,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0201 at 1:4: expected expression, found `|`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 2:1: expected `]`, found end of input. expected one of: ]"
+   ],
+   "codes": [
+    "`xs=|int(input())|;n=len(xs);print((xs|sort)[n/2])`\n",
+    "xs=|int(input())|;n=len(xs);print((xs|sort)[n//2])\n",
+    "xs=ints();n=len(xs);print((xs|sort)[n//2])\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "mode",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1808,
+   "completion_tokens": 41,
+   "gen_seconds": 2.79,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1"
+   ],
+   "codes": [
+    "`ints(input())|freq|top(_,1)|print`\n",
+    "`ints(input())|freq|top(_,1)|print`\n",
+    "`ints(input())|freq|top(_,1)|min|print`\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1813,
+   "completion_tokens": 53,
+   "gen_seconds": 3.11,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0303 at 1:16: `sortby` called with 3 argument(s). hint: signature: sortby([T],(T)->K)->[T]",
+    "error E0201 at 1:49: expected `)`, found `,`. expected one of: )"
+   ],
+   "codes": [
+    "`print(\" \".join(sorted(input().split(),key=lambda x:(len(x),x))))`\n",
+    "print(join(\" \",sortby(words(input()),len,\\x->x)))\n",
+    "print(join(\" \",sortby(words(input()),\\x->(len(x),x))))\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "histogram",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2072,
+   "completion_tokens": 151,
+   "gen_seconds": 3.48,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0212 at 1:21: expected `.` after lambda parameters, found `i`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,",
+    "error E0212 at 1:21: expected `.` after lambda parameters, found `i`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,"
+   ],
+   "codes": [
+    "`f=ints(input())\\for i:range(0,100,10)\\if any(x>=i and x<i+10 for x:f):print(i,\":\",sum(x>=i and x<i+10 for x:f))`\n",
+    "f=ints(input())\\for i:range(0,100,10)\\if any(x>=i and x<i+10 for x:f):print(i,\":\",sum(x>=i and x<i+10 for x:f))\n",
+    "f=ints(input())\\for i:range(0,100,10)\\if any(\\x.x>=i and x<i+10)(f):print(i,\":\",sum(\\x.x>=i and x<i+10)(f))\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "range_stats",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1830,
+   "completion_tokens": 56,
+   "gen_seconds": 2.9,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0303 at 1:4: `split` called with 1 argument(s). hint: signature: split(str,str)->[str]",
+    "error E0417 at 1:7: built-in `split` cannot be used as a value. hint: to call it write `split(..)` with no space before `(`; to pass it as a value wrap it: `\\x.split(x)`"
+   ],
+   "codes": [
+    "`xs=split(input())(int)print(min(xs),max(xs),sum(xs))`\n",
+    "xs=split(input())(int)print(min(xs),max(xs),sum(xs))\n",
+    "xs=\" \"split input()(int)print(min(xs),max(xs),sum(xs))\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "dot_product",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1844,
+   "completion_tokens": 75,
+   "gen_seconds": 3.2,
+   "success": false,
+   "errors": [
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1",
+    "error E0101 at 1:1: unexpected character ```. hint: this character has no meaning in AIX v0.1"
+   ],
+   "codes": [
+    "`print(sum(map(*,zip(*[map(int,x.split())for x in input().split(\"|\")]))))`\n",
+    "`print(sum(map(*,zip(*[map(int,x.split())for x in input()|\" \"]))))`\n",
+    "`print(sum(map(*,zip(*[map(int,x.split())for x in input()|split(\"|\")]))))`\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  }
+ ]
+}

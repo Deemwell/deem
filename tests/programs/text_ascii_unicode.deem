@@ -1,0 +1,13 @@
+// split / upper / int on ASCII and Unicode paths
+a=split("  alpha beta\tgamma\n delta  ","")
+print(len(a), a[0], a[3])
+u=split(" héllo  wörld x ","")
+print(len(u), u[0], u[1], upper(u[1]))
+print(split("a,b,,c",","), split("é,ü,é,ü",","), split("a--b--c","--"))
+w=split("x y x y x y x y z x","")
+print(len(w), w[8], w[9], w[0]==w[2])
+w[0]+="!"
+print(w[0], w[2])
+print(int("42"), int(" -17 "), int("+5"), int("007"), int("123456789012345678"), int("9223372036854775807"))
+print(int("99999999999999999999") > 0)
+print(upper("straße"), lower("ÀB"), upper("abc"))

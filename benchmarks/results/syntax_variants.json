@@ -1,0 +1,76 @@
+{
+ "programs": 438,
+ "base_tokens": 26140,
+ "rules": {
+  "for_in": {
+   "tokens": 26444,
+   "delta_pct": 1.16,
+   "programs_touched": 275
+  },
+  "map_dot": {
+   "tokens": 26087,
+   "delta_pct": -0.2,
+   "programs_touched": 76
+  },
+  "filter_dot": {
+   "tokens": 26113,
+   "delta_pct": -0.1,
+   "programs_touched": 94
+  },
+  "lambda_arrow": {
+   "tokens": 26174,
+   "delta_pct": 0.13,
+   "programs_touched": 41
+  },
+  "comprehension_for": {
+   "tokens": 26230,
+   "delta_pct": 0.34,
+   "programs_touched": 119
+  },
+  "break_kw": {
+   "tokens": 26123,
+   "delta_pct": -0.07,
+   "programs_touched": 11
+  },
+  "return_kw": {
+   "tokens": 26140,
+   "delta_pct": 0.0,
+   "programs_touched": 10
+  },
+  "ternary_if": {
+   "tokens": 26565,
+   "delta_pct": 1.63,
+   "programs_touched": 153
+  },
+  "no_space_ops": {
+   "tokens": 26140,
+   "delta_pct": 0.0,
+   "programs_touched": 3
+  },
+  "unicode_for": {
+   "tokens": 26682,
+   "delta_pct": 2.07,
+   "programs_touched": 301
+  },
+  "unicode_map": {
+   "tokens": 26158,
+   "delta_pct": 0.07,
+   "programs_touched": 76
+  },
+  "unicode_lambda": {
+   "tokens": 26150,
+   "delta_pct": 0.04,
+   "programs_touched": 41
+  },
+  "short_len": {
+   "tokens": 26300,
+   "delta_pct": 0.61,
+   "programs_touched": 168
+  },
+  "range_dots_unicode": {
+   "tokens": 26227,
+   "delta_pct": 0.33,
+   "programs_touched": 69
+  }
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "kind": "http",
+ "scenarios": [
+  {
+   "name": "create_list_filter",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/todos",
+     "status": 201,
+     "expect": {
+      "id": 1,
+      "title": "milk",
+      "done": false
+     },
+     "json": {
+      "title": "milk"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/todos",
+     "status": 201,
+     "expect": {
+      "id": 2,
+      "title": "bread",
+      "done": false
+     },
+     "json": {
+      "title": "bread"
+     }
+    },
+    {
+     "method": "PATCH",
+     "path": "/todos/1",
+     "status": 200,
+     "expect": {
+      "id": 1,
+      "title": "milk",
+      "done": true
+     },
+     "json": {
+      "done": true
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/todos",
+     "status": 200,
+     "expect": [
+      {
+       "id": 1,
+       "done": true
+      },
+      {
+       "id": 2,
+       "done": false
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/todos?done=true",
+     "status": 200,
+     "expect": [
+      {
+       "id": 1
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/todos?done=false",
+     "status": 200,
+     "expect": [
+      {
+       "id": 2
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/todos/2",
+     "status": 200,
+     "expect": {
+      "title": "bread"
+     }
+    }
+   ]
+  },
+  {
+   "name": "validation",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/todos",
+     "status": 400,
+     "expect": {
+      "error": "title required"
+     },
+     "json": {}
+    },
+    {
+     "method": "POST",
+     "path": "/todos",
+     "status": 400,
+     "expect": {
+      "error": "title required"
+     },
+     "json": {
+      "title": "  "
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/todos",
+     "status": 400,
+     "expect": {
+      "error": "title required"
+     },
+     "json": {
+      "title": 5
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/todos",
+     "status": 201,
+     "expect": {
+      "id": 1
+     },
+     "json": {
+      "title": "ok"
+     }
+    },
+    {
+     "method": "PATCH",
+     "path": "/todos/1",
+     "status": 400,
+     "expect": {
+      "error": "done must be boolean"
+     },
+     "json": {
+      "done": "yes"
+     }
+    },
+    {
+     "method": "PATCH",
+     "path": "/todos/1",
+     "status": 400,
+     "expect": {
+      "error": "title required"
+     },
+     "json": {
+      "title": ""
+     }
+    },
+    {
+     "method": "PATCH",
+     "path": "/todos/1",
+     "status": 200,
+     "expect": {
+      "title": "renamed",
+      "done": false
+     },
+     "json": {
+      "title": "renamed"
+     }
+    }
+   ]
+  },
+  {
+   "name": "delete_no_reuse",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/todos",
+     "status": 201,
+     "expect": {
+      "id": 1
+     },
+     "json": {
+      "title": "a"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/todos",
+     "status": 201,
+     "expect": {
+      "id": 2
+     },
+     "json": {
+      "title": "b"
+     }
+    },
+    {
+     "method": "DELETE",
+     "path": "/todos/2",
+     "status": 204
+    },
+    {
+     "method": "DELETE",
+     "path": "/todos/2",
+     "status": 404,
+     "expect": {
+      "error": "not found"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/todos",
+     "status": 201,
+     "expect": {
+      "id": 3
+     },
+     "json": {
+      "title": "c"
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/todos",
+     "status": 200,
+     "expect": [
+      {
+       "id": 1
+      },
+      {
+       "id": 3
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/todos/2",
+     "status": 404
+    },
+    {
+     "method": "PATCH",
+     "path": "/todos/9",
+     "status": 404,
+     "json": {
+      "done": true
+     }
+    }
+   ]
+  }
+ ]
+}

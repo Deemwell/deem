@@ -1,0 +1,18 @@
+// LLVM path (`deem build --llvm`): nested arrays, closures with captures in |: |? sortby any all
+n=6
+a=(0..<n)|:{i=_ (0..<n)|:float((i*_)%7+1)}
+b=(0..<n)|:{i=_ (0..<n)|:float((i+_)%5+1)}
+c=fill(n,fill(n,0.0))
+@i:0..<n{ai=a[i] row=fill(n,0.0) @k:0..<n{aik=ai[k] bk=b[k] @j:0..<n{row[j]+=aik*bk[j]}} c[i]=row}
+print(c[2], c[5][5], a[1])
+g=fill(3,fill(4,0)) g[1][2]=7 g[0][0]=-1 print(g, g|:sum(_))
+m=(1..<5)|:{k=_ (0..<k)|:k*_}
+print(m, len(m), m[3][2])
+off=10 sc=3
+xs=(0..<20)|?_%sc==0|:_+off
+print(xs, sum(xs), max(xs), min(xs))
+ws=["pear","fig","apple","kiwi"]
+print(sortby(ws,\w.len(w)), sum(ws|:len(_)), any(ws,\w.len(w)>4), all(ws,\w.len(w)>2))
+r=0..<5 print(r|:_*2, len(r), r|?_>2)
+t=[[1,2],[3]] t+=[[4,5,6]] t[2]+=[7] print(t, t[-1][-1], sort([[3,1],[2,9],[2,1]]))
+fl=[2.5,-1.0,7.25] print(max(fl), min(fl), sort(fl), fl|:_*2.0, [true,false]|:!_)

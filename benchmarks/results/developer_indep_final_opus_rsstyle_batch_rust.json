@@ -1,0 +1,276 @@
+{
+ "suite": "indep",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "final_opus_rsstyle",
+ "pack": "spec/prompt_rust_style.txt",
+ "summary": {
+  "solved": "20/20",
+  "solved_dev": "10/10",
+  "solved_test": "10/10",
+  "first_try": 20,
+  "completion_tokens_est": 4136,
+  "prompt_tokens_est": 5887
+ },
+ "results": [
+  {
+   "task": "a_plus_b",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();println!(\"{}\",s.split_whitespace().map(|x|x.parse::<i64>().unwrap()).sum::<i64>())}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 47,
+   "prompt_tokens": 203
+  },
+  {
+   "task": "aks_test",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let p:i64=std::io::read_to_string(std::io::stdin()).unwrap().trim().parse().unwrap();let c:Vec<i64>=(0..=p).scan(1i64,|a,k|{let r=*a;*a=*a*(p-k)/(k+1);Some(if k%2==0{r}else{-r})}).collect();println!(\"{}\",c.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(\" \"));println!(\"{}\",if c[1..p as usize].iter().all(|x|x%p==0){\"prime\"}else{\"composite\"});}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 141,
+   "prompt_tokens": 271
+  },
+  {
+   "task": "attractive_numbers",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let n:u64=std::io::read_to_string(std::io::stdin()).unwrap().trim().parse().unwrap();let f=|mut x:u64|{let mut c=0u64;let mut d=2;while d*d<=x{while x%d==0{x/=d;c+=1}d+=1}if x>1{c+=1}c};let pr=|x:u64|x>1&&(2..x).take_while(|d|d*d<=x).all(|d|x%d!=0);println!(\"{}\",(1..=n).filter(|&x|pr(f(x))).map(|x|x.to_string()).collect::<Vec<_>>().join(\" \"));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 158,
+   "prompt_tokens": 393
+  },
+  {
+   "task": "bernstein_basis",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn g(a:i64,b:i64)->i64{if b==0{a.abs()}else{g(b,a%b)}}\nfn c(n:i64,k:i64)->i64{(0..k).fold(1,|r,i|r*(n-i)/(i+1))}\nfn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let a:Vec<i64>=s.split_whitespace().map(|x|x.parse().unwrap()).collect();let n=a.len() as i64-1;println!(\"{}\",(0..=n).map(|k|{let(p,q)=(0..=k).fold((0i64,1i64),|(p,q),i|{let(x,y)=(c(k,i)*a[i as usize],c(n,i));let(p,q)=(p*y+x*q,q*y);let d=g(p,q);(p/d,q/d)});if q==1{p.to_string()}else{format!(\"{}/{}\",p,q)}}).collect::<Vec<_>>().join(\" \"));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 230,
+   "prompt_tokens": 280
+  },
+  {
+   "task": "calendar_month",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let v:Vec<usize>=s.split_whitespace().map(|x|x.parse().unwrap()).collect();let(y,m)=(v[0],v[1]);let t=[0,3,2,5,0,3,5,1,4,6,2,4];let a=if m<3{y-1}else{y};let o=((a+a/4-a/100+a/400+t[m-1]+1)%7+6)%7;let d=[31,if y%4==0&&y%100!=0||y%400==0{29}else{28},31,30,31,30,31,31,30,31,30,31][m-1];let c:Vec<String>=(0..o).map(|_|\"  \".to_string()).chain((1..=d).map(|i|format!(\"{:2}\",i))).collect();println!(\"Mo Tu We Th Fr Sa Su\");for w in c.chunks(7){println!(\"{}\",w.join(\" \").trim_end())}}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 247,
+   "prompt_tokens": 336
+  },
+  {
+   "task": "lexical_analyzer",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let c:Vec<char>=s.trim_end_matches(|x:char|x=='\\r'||x=='\\n').chars().collect();let mut t=vec![];let mut i=0;while i<c.len(){let x=c[i];if x==' '||x=='\\t'{i+=1;continue}if x.is_ascii_alphabetic(){let j=i;while i<c.len()&&(c[i].is_ascii_alphanumeric()||c[i]=='_'){i+=1}let w:String=c[j..i].iter().collect();t.push(format!(\"{}:{}\",if [\"if\",\"while\",\"print\"].contains(&w.as_str()){\"Keyword\"}else{\"Identifier\"},w));}else if x.is_ascii_digit(){let j=i;while i<c.len()&&c[i].is_ascii_digit(){i+=1}t.push(format!(\"Integer:{}\",c[j..i].iter().collect::<String>()));}else if x=='\"'{match c[i+1..].iter().position(|&y|y=='\"'){Some(k)=>{t.push(format!(\"String:{}\",c[i..i+k+2].iter().collect::<String>()));i+=k+2}None=>{t.push(\"Error:\\\"\".to_string());break}}}else{let w:String=c[i..(i+2).min(c.len())].iter().collect();if [\"==\",\"!=\",\"<=\",\">=\"].contains(&w.as_str()){t.push(format!(\"Op:{}\",w));i+=2}else if \"<>=+-*/(){};\".contains(x){t.push(format!(\"Op:{}\",x));i+=1}else{t.push(format!(\"Error:{}\",x));break}}}println!(\"{}\",t.join(\" \"));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 386,
+   "prompt_tokens": 372
+  },
+  {
+   "task": "count_octal",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let n:u64=std::io::read_to_string(std::io::stdin()).unwrap().trim().parse().unwrap();println!(\"{}\",(0..=n).map(|i|format!(\"{:o}\",i)).collect::<Vec<_>>().join(\" \"));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 59,
+   "prompt_tokens": 229
+  },
+  {
+   "task": "damm_algorithm",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let t=[\"0317598642\",\"7092154863\",\"4206871359\",\"1750983426\",\"6123045978\",\"3674209581\",\"5869720134\",\"8945362017\",\"9438617205\",\"2581436790\"];println!(\"{}\",if s.trim().bytes().fold(0,|a,d|(t[a].as_bytes()[(d-b'0') as usize]-b'0') as usize)==0{\"valid\"}else{\"invalid\"});}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 121,
+   "prompt_tokens": 310
+  },
+  {
+   "task": "unique_chars",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let c:Vec<char>=s.trim_end_matches(|x:char|x=='\\r'||x=='\\n').chars().collect();match (0..c.len()).find_map(|j|c[..j].iter().position(|&x|x==c[j]).map(|i|(i,j))){Some((i,j))=>println!(\"{} {} {}\",c[j],i,j),None=>println!(\"unique\")}}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 110,
+   "prompt_tokens": 241
+  },
+  {
+   "task": "egyptian_division",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let v:Vec<u64>=s.split_whitespace().map(|x|x.parse().unwrap()).collect();let(n,d)=(v[0],v[1]);let r:Vec<(u64,u64)>=(0..).map(|i|(1u64<<i,d<<i)).take_while(|&(_,x)|x<=n).collect();let(q,a)=r.iter().rev().fold((0,0),|(q,a),&(p,x)|if a+x<=n{(q+p,a+x)}else{(q,a)});println!(\"{} {}\",q,n-a);}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 148,
+   "prompt_tokens": 288
+  },
+  {
+   "task": "faulhaber_formula",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn g(a:i64,b:i64)->i64{if b==0{a.abs()}else{g(b,a%b)}}\nfn r(p:i64,q:i64)->(i64,i64){let d=g(p,q).max(1);let s=if q<0{-1}else{1};(s*p/d,s*q/d)}\nfn c(n:i64,k:i64)->i64{(0..k).fold(1,|a,i|a*(n-i)/(i+1))}\nfn main(){let p:i64=std::io::read_to_string(std::io::stdin()).unwrap().trim().parse().unwrap();let mut b=vec![(1i64,1i64)];for m in 1..=p{let x=(0..m).fold((1,1),|(x,y),k|{let(u,v)=b[k as usize];let(u,v)=(c(m,k)*u,v*(m-k+1));r(x*v-u*y,y*v)});b.push(x);}println!(\"{}\",(0..=p).map(|j|{let(x,y)=r(c(p+1,j)*b[j as usize].0,b[j as usize].1*(p+1));if y==1{x.to_string()}else{format!(\"{}/{}\",x,y)}}).collect::<Vec<_>>().join(\" \"));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 291,
+   "prompt_tokens": 279
+  },
+  {
+   "task": "line_intersection",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let v:Vec<f64>=s.split_whitespace().map(|x|x.parse().unwrap()).collect();let [a,b,c,d,e,f,g,h]=v[..] else{return};let n=(a-c)*(f-h)-(b-d)*(e-g);if n.abs()<1e-12{println!(\"parallel\");return}let(u,w)=(a*d-b*c,e*h-f*g);let z=|t:f64|{let s=format!(\"{:.2}\",t);if s==\"-0.00\"{\"0.00\".to_string()}else{s}};println!(\"{} {}\",z((u*(e-g)-(a-c)*w)/n),z((u*(f-h)-(b-d)*w)/n));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 176,
+   "prompt_tokens": 289
+  },
+  {
+   "task": "forward_difference",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let(k,l)=s.split_once('|').unwrap();let k:usize=k.trim().parse().unwrap();let v:Vec<i64>=l.split_whitespace().map(|x|x.parse().unwrap()).collect();let v=(0..k).fold(v,|v,_|v.windows(2).map(|w|w[1]-w[0]).collect());println!(\"{}\",v.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(\" \"));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 123,
+   "prompt_tokens": 290
+  },
+  {
+   "task": "gstrans",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn e(v:u32)->String{match v{128..=255=>format!(\"|!{}\",e(v-128)),0..=31=>format!(\"|{}\",char::from_u32(v+64).unwrap()),34=>\"|\\\"\".to_string(),124=>\"||\".to_string(),127=>\"|?\".to_string(),_=>char::from_u32(v).unwrap().to_string()}}\nfn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let s=s.trim_end_matches(|x:char|x=='\\r'||x=='\\n');let(k,t)=s.split_once(' ').unwrap_or((s,\"\"));if k==\"enc\"{println!(\"{}\",t.split(',').filter(|x|!x.trim().is_empty()).map(|x|e(x.trim().parse().unwrap())).collect::<String>());}else{let c:Vec<char>=t.chars().collect();let mut i=0;let mut o=0;let mut r=vec![];while i<c.len(){if c[i]=='|'&&i+1<c.len(){let x=c[i+1];i+=2;if x=='!'{o+=128;continue}r.push(o+match x{'?'=>127,'\"'=>34,'|'=>124,_=>{let u=x.to_ascii_uppercase() as u32;if (64..96).contains(&u){u-64}else{u}}});}else{r.push(o+c[i] as u32);i+=1}o=0;}println!(\"{}\",r.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(\",\"));}}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 344,
+   "prompt_tokens": 355
+  },
+  {
+   "task": "inconsummate_numbers",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let k:usize=std::io::read_to_string(std::io::stdin()).unwrap().trim().parse().unwrap();let d=|mut x:u64|{let mut s=0;while x>0{s+=x%10;x/=10}s};println!(\"{}\",(1u64..).filter(|&m|!(1..=200).any(|s|d(m*s)==s)).take(k).map(|x|x.to_string()).collect::<Vec<_>>().join(\" \"));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 110,
+   "prompt_tokens": 267
+  },
+  {
+   "task": "jacobsthal_numbers",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn mm(a:u128,b:u128,m:u128)->u128{let(mut a,mut b,mut r)=(a%m,b,0);while b>0{if b&1==1{r=(r+a)%m}a=(a+a)%m;b>>=1}r}\nfn pw(mut a:u128,mut e:u128,m:u128)->u128{let mut r=1;while e>0{if e&1==1{r=mm(r,a,m)}a=mm(a,a,m);e>>=1}r}\nfn ip(n:u128)->bool{if n<2{return false}let b=[2u128,3,5,7,11,13,17,19,23,29,31,37,41,43,47];for &p in b.iter(){if n%p==0{return n==p}}let(mut d,mut s)=(n-1,0);while d%2==0{d/=2;s+=1}b.iter().all(|&a|{let mut x=pw(a,d,n);if x==1||x==n-1{return true}for _ in 1..s{x=mm(x,x,n);if x==n-1{return true}}false})}\nfn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let(k,n)=s.trim().split_once(' ').unwrap();let n:usize=n.trim().parse().unwrap();let j:Vec<u128>=(0..128).scan((0u128,1u128),|s,_|{let r=s.0;*s=(s.1,s.1.wrapping_add(s.0.wrapping_mul(2)));Some(r)}).collect();let r:Vec<u128>=match k{\"jacobsthal\"=>j[..n].to_vec(),\"lucas\"=>(0..n).scan((2u128,1u128),|s,_|{let r=s.0;*s=(s.1,s.1.wrapping_add(s.0.wrapping_mul(2)));Some(r)}).collect(),\"oblong\"=>(0..n).map(|i|j[i].wrapping_mul(j[i+1])).collect(),_=>j.iter().copied().filter(|&x|ip(x)).take(n).collect()};println!(\"{}\",r.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(\" \"));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 534,
+   "prompt_tokens": 393
+  },
+  {
+   "task": "last_list_item",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();println!(\"{}\",s.split_whitespace().map(|x|x.parse::<u64>().unwrap()).sum::<u64>())}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 47,
+   "prompt_tokens": 235
+  },
+  {
+   "task": "long_primes",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let n:u64=std::io::read_to_string(std::io::stdin()).unwrap().trim().parse().unwrap();let pr=|x:u64|x>1&&(2..x).take_while(|d|d*d<=x).all(|d|x%d!=0);println!(\"{}\",(3..=n).filter(|&p|pr(p)&&(1..p).scan(1u64,|r,_|{*r=*r*10%p;Some(*r)}).position(|r|r==1)==Some(p as usize-2)).map(|x|x.to_string()).collect::<Vec<_>>().join(\" \"));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 144,
+   "prompt_tokens": 309
+  },
+  {
+   "task": "lucas_lehmer",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn shr(x:&[u64],p:usize)->Vec<u64>{let(q,r)=(p/32,p%32);(0..x.len()).map(|i|{let a=*x.get(i+q).unwrap_or(&0);let b=*x.get(i+q+1).unwrap_or(&0);((a>>r)|(b<<(32-r)))&0xffffffff}).collect()}\nfn msk(x:&[u64],p:usize)->Vec<u64>{let(q,r)=(p/32,p%32);x.iter().enumerate().map(|(i,&a)|if i<q{a}else if i==q{a&((1u64<<r)-1)}else{0}).collect()}\nfn add(a:&[u64],b:&[u64])->Vec<u64>{let mut c=0u64;a.iter().zip(b).map(|(x,y)|{let t=x+y+c;c=t>>32;t&0xffffffff}).collect()}\nfn red(mut x:Vec<u64>,p:usize,l:usize)->Vec<u64>{loop{let h=shr(&x,p);if h.iter().all(|&v|v==0){x.resize(l,0);return x}x=add(&msk(&x,p),&h)}}\nfn main(){let n:usize=std::io::read_to_string(std::io::stdin()).unwrap().trim().parse().unwrap();let pr=|x:usize|x>1&&(2..x).take_while(|d|d*d<=x).all(|d|x%d!=0);let r:Vec<String>=(2..=n).filter(|&p|pr(p)&&(p==2||{let l=p/32+2;let m=msk(&vec![0xffffffffu64;l],p);let mut t=m.clone();t[0]^=2;let mut s=vec![0u64;l];s[0]=4;for _ in 0..p-2{let mut q=vec![0u128;2*l];for i in 0..l{for j in 0..l{q[i+j]+=(s[i]*s[j]) as u128}}let mut c=0u128;s=red(q.iter().map(|&v|{let w=v+c;c=w>>32;(w&0xffffffff) as u64}).collect(),p,l);s=red(add(&s,&t),p,l);}s.iter().all(|&v|v==0)||s==m})).map(|p|p.to_string()).collect();println!(\"{}\",r.join(\" \"));}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 563,
+   "prompt_tokens": 307
+  },
+  {
+   "task": "matrix_chain",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "fn main(){let s=std::io::read_to_string(std::io::stdin()).unwrap();let d:Vec<u64>=s.split_whitespace().map(|x|x.parse().unwrap()).collect();let n=d.len()-1;if n<2{println!(\"0\");return}let mut m=vec![vec![0u64;n];n];for l in 1..n{for i in 0..n-l{let j=i+l;let x=(i..j).map(|k|m[i][k]+m[k+1][j]+d[i]*d[k+1]*d[j+1]).min().unwrap();m[i][j]=x;}}println!(\"{}\",m[0][n-1]);}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 157,
+   "prompt_tokens": 240
+  }
+ ]
+}

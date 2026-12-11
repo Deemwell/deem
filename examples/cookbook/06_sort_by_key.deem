@@ -1,0 +1,5 @@
+// # Sort by a key
+// `sortby` is stable; negate the key for descending order.
+P{name:str,age:int}
+ps=[P("ann",31),P("bob",25),P("cid",40)]
+print(sortby(ps,\p.p.age)|:_.name, sortby(ps,\p.-p.age)[0].name)

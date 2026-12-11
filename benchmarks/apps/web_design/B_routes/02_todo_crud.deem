@@ -1,0 +1,7 @@
+t=[:] n=0
+on "POST /todos"{x=b["title"]??0 chk(isstr(x)&&trim(x)!="",400,"title required") n+=1 t[n]=["id":n,"title":x,"done":false] st(201,t[n])}
+on "GET /todos"{d=q["done"]??"" d==""?vals(t):vals(t)|?_["done"]==(d=="true")}
+on "GET /todos/#i"{chk(i in t,404) t[i]}
+on "DELETE /todos/#i"{chk(i in t,404) del(t,i) st(204,"")}
+on "PATCH /todos/#i"{chk(i in t,404) if("title" in b){chk(isstr(b["title"])&&trim(b["title"])!="",400,"title required")} if("done" in b){chk(isbool(b["done"]),400,"done must be boolean")} @k:["title","done"]{if(k in b){t[i][k]=b[k]}} t[i]}
+serve()

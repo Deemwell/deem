@@ -1,0 +1,2 @@
+// expect: E0402
+print(lenght)

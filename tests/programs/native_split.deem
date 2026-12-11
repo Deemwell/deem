@@ -1,0 +1,14 @@
+// loops `@j:0..<n` indexing arrays by the counter: the unchecked fast copy must stop at the shortest array,
+// and the checked loop must then fail at the same iteration (after the same side effects) as before
+dot(a,b,n)={s=0 @j:0..<n{s+=a[j]*b[j]} s}
+axpy(x,y,n)={@j:0..<n{y[j]+=x[j]*2} y}
+trace(a,n)={s=0 @j:0..<n{print(j) s+=a[j]} s}
+twice(a,n)={@j:0..<n{a[j]=a[j]+1 a[j]=a[j]*2} a}
+a=fill(5,1) b=fill(8,2) c=fill(0,0)
+print(dot(a,b,5), dot(b,a,5), dot(a,b,8)??-1, dot(b,a,8)??-1, dot(a,b,0), dot(a,b,-3), dot(c,c,0))
+print(axpy(fill(4,3),fill(4,1),4), axpy(fill(4,3),fill(6,1),4), axpy(fill(4,3),fill(6,1),6)??[9])
+print(trace(a,5), trace(a,7)??-5)
+print(twice(fill(3,1),3), twice(fill(3,1),5)??[0], twice(fill(3,1),-2))
+fdot(a,b,n)={s=0.0 @j:0..<n{s+=a[j]*b[j]} s}
+x=[1.5,2.5,3.5] y=[0.5,0.5]
+print(fdot(x,x,3), fdot(x,y,3)??-1.0, fdot(y,x,2), fdot(x,y,2))

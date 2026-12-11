@@ -1,0 +1,6 @@
+// # Structs and updates
+// Structs are values: copies are independent; nested updates are in place.
+Acc{owner:str,balance:float}
+deposit(a,x)={a.balance+=x a}
+//> deposit(Acc("a",1.0),2.0).balance==3.0
+a=Acc("ann",100.0) b=deposit(a,50) print(a.balance, b.balance)

@@ -1,0 +1,31 @@
+// nested arrays ([[int]], [[float]]) in native code: rows read, replaced, pushed, shared (copy-on-write)
+grid(n,m)={g=fill(n,fill(m,0)) @i:0..<n{r=fill(m,0) @j:0..<m{r[j]=i*10+j} g[i]=r} g}
+colsum(g,j)={s=0 @i:0..<len(g){s+=g[i][j]} s}
+rows(n)={g=[] @i:0..<n{g=push(g,fill(i+1,i))} g}
+share(n)={a=fill(n,fill(3,1.5)) b=a b[0]=fill(3,9.0) a[1][1]+=1.0 [a[0][0],a[1][1],b[0][0],b[1][1]]}
+negidx(g)={g[-1][-1]+g[0][0]}
+bump(g,n)={@i:0..<n{r=g[i] r[0]+=100 g[i]=r} g}
+cat2(a,b)=a+b
+fl(n)={m=fill(n,fill(n,0.0)) @i:0..<n{r=fill(n,0.0) @j:0..<n{r[j]=float(i)*0.5+float(j)} m[i]=r} m}
+fsum(m)={t=0.0 @i:0..<len(m){@j:0..<len(m[i]){t+=m[i][j]}} t}
+oob(g,i)=g[i][0]
+oob2(g,i)=g[0][i]
+g=grid(4,5)
+print(g)
+print(colsum(g,3), len(g), len(g[0]))
+print(rows(4))
+print(share(3))
+print(negidx(g))
+h=bump(grid(3,2),3)
+print(h, g[0])
+print(cat2(rows(2),rows(3)))
+m=fl(4)
+print(m, fsum(m))
+print(oob(g,-1), oob2(g,4), oob(g,3))
+e=fill(0,fill(2,0))
+print(len(e), e)
+cow2()={a=fill(3,fill(3,0)) b=a a[1][2]+=5 a[-1][-1]=7 b[2][2]=b[1][2]+1 [a[0][2],a[1][2],a[2][2],b[1][2],b[2][2]]}
+print(cow2())
+f2=fill(2,fill(2,0.5))
+f2[0][1]*=4.0
+print(f2)

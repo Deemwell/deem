@@ -1,0 +1,20 @@
+{
+ "kind": "cli",
+ "scenarios": [
+  {
+   "name": "mixed",
+   "stdin": "2024-01-01T10:00:00 INFO 1.1.1.1 started\n2024-01-01T10:00:05 ERROR 2.2.2.2 db down\ngarbage\n2024-01-01T10:00:09 WARN 1.1.1.1 slow query\n\n2024-01-01T10:01:00 ERROR 1.1.1.1 db still down\n2024-01-01T10:02:00 FATAL 3.3.3.3 x\n2024-01-01T10:03:00 INFO 3.3.3.3 ok\n",
+   "stdout": "ERROR: 2\nWARN: 1\nINFO: 2\nTop IPs:\n1.1.1.1 3\n2.2.2.2 1\n3.3.3.3 1\nFirst error: 2024-01-01T10:00:05 db down\nMalformed: 2\n"
+  },
+  {
+   "name": "empty",
+   "stdin": "",
+   "stdout": "ERROR: 0\nWARN: 0\nINFO: 0\nTop IPs:\nFirst error: none\n"
+  },
+  {
+   "name": "top3_ties",
+   "stdin": "t INFO 9.9.9.9 a\nt INFO 10.0.0.1 b\nt INFO 10.0.0.1 b\nt INFO 5.5.5.5 c\nt INFO 5.5.5.5 c\nt INFO 7.7.7.7 d\nt WARN 7.7.7.7 d e f\nt ERROR 8.8.8.8 multi word  message\nt ERROR 8.8.8.8\n",
+   "stdout": "ERROR: 1\nWARN: 1\nINFO: 6\nTop IPs:\n10.0.0.1 2\n5.5.5.5 2\n7.7.7.7 2\nFirst error: t multi word  message\nMalformed: 1\n"
+  }
+ ]
+}

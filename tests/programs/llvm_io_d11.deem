@@ -1,0 +1,24 @@
+// LLVM runtime D11: allocator, short/long owned texts, file reading (ASCII, Unicode, CRLF, empty lines)
+p="deem_llvm_d11.tmp"
+write(p,"1,a,10\r\n2,b,20\r\n\r\n3,c,30\r\n")
+ls=lines(p)
+print(len(ls), ls)
+write(p,"\n\n1,x,5\n\n")
+print(len(lines(p)), lines(p))
+write(p,"1,héllo,7\n2,wörld,8\n3,日本語,9\n")
+t=0 @l:lines(p){f=split(l,",") t+=int(f[2]) print(f[1], len(f[1]), upper(f[1]))}
+print(t)
+write(p,"")
+print(len(lines(p)), len(read(p)))
+s="" @i:0..<400{s+="{i},"} print(len(s), s[0..<20], s[-10..<9999])
+u="" @i:0..<60{u=u+"é{i}"} print(len(u), u)
+words=0..<3000|:"w{_*_}"
+print(len(words), words[2999], len(join(words,"")), sort(words)[0])
+big=join(0..<5000|:"{_}", ",")
+parts=split(big,",")
+print(len(big), len(parts), parts[4999], int(parts[1234])+1)
+m=[:] @w:words{k=upper(w) m[k]=(m[k]??0)+1}
+print(len(keys(m)), m["W0"], m["W1"])
+write(p,join(0..<4000|:"{_},it{_},{_*7%1000}","\n")+"\n")
+a=0 c=0 @l:lines(p){v=int(split(l,",")[2]) v>500?{a+=v c+=1}}
+print(c, a, len(read(p)))

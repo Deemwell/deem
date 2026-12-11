@@ -1,0 +1,8 @@
+a=[:] l=[:]
+amt(b)={x=b["amount"]??0 chk(isint(x)&&x>0,400,"invalid amount") x}
+on "POST /accounts"{o=b["owner"]??0 chk(isstr(o)&&o!="",400,"owner required") i=len(a)+1 a[i]=["id":i,"owner":o,"balance":0] l[i]=[] st(201,a[i])}
+on "GET /accounts/#i"{chk(i in a,404) a[i]}
+on "GET /accounts/#i/history"{chk(i in a,404) l[i]}
+on "POST /accounts/#i/:op"{chk(i in a&&op in ["deposit","withdraw"],404) x=amt(b) s=op=="deposit"?x:-x chk(a[i]["balance"]+s>=0,409,"insufficient funds") a[i]["balance"]+=s l[i]+=[["type":op,"amount":x]] a[i]}
+on "POST /transfer"{x=amt(b) f=b["from"]??0 t=b["to"]??0 chk(f!=t,400,"same account") chk(f in a&&t in a,404) chk(a[f]["balance"]>=x,409,"insufficient funds") a[f]["balance"]-=x a[t]["balance"]+=x l[f]+=[["type":"transfer_out","amount":x]] l[t]+=[["type":"transfer_in","amount":x]] ["from":a[f],"to":a[t]]}
+serve()

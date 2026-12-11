@@ -1,0 +1,285 @@
+{
+ "suite": "indep",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "step4_core300",
+ "pack": "spec/prompt_core300.txt",
+ "summary": {
+  "solved": "20/20",
+  "solved_dev": "10/10",
+  "solved_test": "10/10",
+  "first_try": 17,
+  "completion_tokens_est": 2362,
+  "prompt_tokens_est": 10710
+ },
+ "results": [
+  {
+   "task": "a_plus_b",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "sum(nums)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 3,
+   "prompt_tokens": 347
+  },
+  {
+   "task": "aks_test",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "p=nums[0] cs=[binom(p,k)*(1-2*(k%2)) @k:0..p] [cs,[(len(cs[1:p]|?_%p!=0)==0)?\"prime\":\"composite\"]]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 53,
+   "prompt_tokens": 415
+  },
+  {
+   "task": "attractive_numbers",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "N=nums[0] f(n)={c=0 d=2 while n>1{while n%d==0{n=n/d c+=1} d+=1} c} [i @i:1..N]|?isprime(f(_))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 55,
+   "prompt_tokens": 537
+  },
+  {
+   "task": "bernstein_basis",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a=nums n=len(a)-1 D=1 @i:0..n{D=lcm(D,binom(n,i))} r=[] @k:0..n{s=0 @i:0..k{s+=binom(k,i)*a[i]*(D/binom(n,i))} g=gcd(abs(s),D) r.push((D/g)==1?str(s/g):str(s/g)+\"/\"+str(D/g))} join(r,\" \")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 98,
+   "prompt_tokens": 424
+  },
+  {
+   "task": "calendar_month",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 2,
+   "codes": [
+    "y=nums[0] m=nums[1] T=[0,3,2,5,0,3,5,2,6,4,1,4] DM=[31,28,31,30,31,30,31,31,30,31,30,31] z=m<3?y-1:y dw=(z+z/4-z/100+z/400+T[m-1]+1)%7 off=(dw+6)%7 lp=y%400==0?1:(y%100==0?0:(y%4==0?1:0)) dim=m==2?28+lp:DM[m-1] cs=fill(off,\"  \") @d:1..dim{cs.push(d<10?\" \"+str(d):str(d))} lines=[\"Mo Tu We Th Fr Sa Su\"] @r:chunks(cs,7){lines.push(join(r,\" \"))} join(lines,\"\\n\")\n",
+    "y=nums[0] m=nums[1] DM=[31,28,31,30,31,30,31,31,30,31,30,31] lp=y%400==0?1:(y%100==0?0:(y%4==0?1:0)) c=0 @i:0..<m-1{c+=DM[i]} c+=m>2?lp:0 t=365*(y-1)+(y-1)/4-(y-1)/100+(y-1)/400+c off=t%7 dim=m==2?28+lp:DM[m-1] cs=fill(off,\"  \") @d:1..dim{cs.push(d<10?\" \"+str(d):str(d))} lines=[\"Mo Tu We Th Fr Sa Su\"] @r:chunks(cs,7){lines.push(join(r,\" \"))} join(lines,\"\n\")\n"
+   ],
+   "errors": [
+    "For input:\n2026 11\nThe program printed:\nMo Tu We Th Fr Sa Su\n                1  2\n 3  4  5  6  7  8  9\n10 11 12 13 14 15 16\n17 18 19 20 21 22 23\n24 25 26 27 28 29 30\nExpected:\nMo Tu We Th Fr Sa Su\n                   1\n 2  3  4  5  6  7  8\n 9 10 11 12 13 14 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+   ],
+   "completion_tokens": 394,
+   "prompt_tokens": 1343
+  },
+  {
+   "task": "lexical_analyzer",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s=line n=len(s) i=0 out=[] LT=chars(\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\") IC=chars(\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_\") DG=chars(\"0123456789\") OP=chars(\"<>=+-*/();\\{\\}\") while i<n{c=s[i] if(c==\" \"){i+=1}else{if(c in LT){j=i+1 while j<n{if(s[j] in IC){j+=1}else{@^}} t=s[i:j] out.push((t in [\"if\",\"while\",\"print\"]?\"Keyword\":\"Identifier\")+\":\"+t) i=j}else{if(c in DG){j=i+1 while j<n{if(s[j] in DG){j+=1}else{@^}} t=s[i:j] out.push(\"Integer:\"+t) i=j}else{if(c==\"\\\"\"){j=i+1 while j<n{if(s[j]==\"\\\"\"){@^}else{j+=1}} t=s[i:j+1] out.push(\"String:\"+t) i=j+1}else{if(s[i:i+2] in [\"==\",\"!=\",\"<=\",\">=\"]){out.push(\"Op:\"+s[i:i+2]) i+=2}else{if(c in OP){out.push(\"Op:\"+c) i+=1}else{out.push(\"Error:\"+c) @^}}}}}}} join(out,\" \")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 284,
+   "prompt_tokens": 516
+  },
+  {
+   "task": "count_octal",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "N=nums[0] [base(i,8) @i:0..N]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 19,
+   "prompt_tokens": 373
+  },
+  {
+   "task": "damm_algorithm",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "T=[\"0317598642\",\"7092154863\",\"4206871359\",\"1750983426\",\"6123045978\",\"3674209581\",\"5869720134\",\"8945362017\",\"9438617205\",\"2581436790\"] x=0 @c:chars(line){x=int(T[x][int(c)])} x==0?\"valid\":\"invalid\"\n"
+   ],
+   "errors": [],
+   "completion_tokens": 78,
+   "prompt_tokens": 454
+  },
+  {
+   "task": "unique_chars",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s=line seen=[:] r=\"unique\" @j:0..<len(s){c=s[j] if(c in keys(seen)){r=c+\" \"+str(seen[c])+\" \"+str(j) @^} seen[c]=j} r\n"
+   ],
+   "errors": [],
+   "completion_tokens": 52,
+   "prompt_tokens": 385
+  },
+  {
+   "task": "egyptian_division",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a=nums[0] b=nums[1] ps=[] ds=[] p=1 d=b while d<=a{ps.push(p) ds.push(d) p=p*2 d=d*2} acc=0 q=0 @i:rev([k @k:0..<len(ps)]){if(acc+ds[i]<=a){acc=acc+ds[i] q=q+ps[i]}} [q,a-acc]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 92,
+   "prompt_tokens": 432
+  },
+  {
+   "task": "faulhaber_formula",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "p=nums[0] Bn=[1] Bd=[1] if(p>0){@m:1..p{sn=0 sd=1 @k:0..<m{tn=binom(m+1,k)*Bn[k] td=Bd[k] nn=sn*td+tn*sd dd=sd*td g=gcd(abs(nn),dd) sn=nn/g sd=dd/g} nn=0-sn dd=sd*(m+1) g=gcd(abs(nn),dd) Bn.push(nn/g) Bd.push(dd/g)}} if(p>=1){Bn[1]=0-Bn[1]} r=[] @j:0..p{nn=binom(p+1,j)*Bn[j] dd=Bd[j]*(p+1) g=gcd(abs(nn),dd) a=nn/g b=dd/g r.push(b==1?str(a):str(a)+\"/\"+str(b))} join(r,\" \")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 202,
+   "prompt_tokens": 423
+  },
+  {
+   "task": "line_intersection",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "x1,y1,x2,y2,x3,y3,x4,y4=nums fmt(nx,d)={if(d<0){nx=0-nx d=0-d} r=(200*nx+d)/(2*d) s=abs(r) t=s%100 (r<0?\"-\":\"\")+str(s/100)+\".\"+(t<10?\"0\":\"\")+str(t)} D=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4) D==0?\"parallel\":fmt((x1*y2-y1*x2)*(x3-x4)-(x1-x2)*(x3*y4-y3*x4),D)+\" \"+fmt((x1*y2-y1*x2)*(y3-y4)-(y1-y2)*(x3*y4-y3*x4),D)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 175,
+   "prompt_tokens": 433
+  },
+  {
+   "task": "forward_difference",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "k=nums[0] xs=nums[1:] @t:1..k{xs=[xs[i+1]-xs[i] @i:0..<len(xs)-1]} xs\n"
+   ],
+   "errors": [],
+   "completion_tokens": 41,
+   "prompt_tokens": 434
+  },
+  {
+   "task": "gstrans",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "P=\" !\\\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_`abcdefghijklmnopqrstuvwxyz\\{|\\}~\" Pc=chars(P) e(v)=v>=128?\"|!\"+e(v-128):(v<32?\"|\"+Pc[v+32]:(v==127?\"|?\":(v==34?\"|\\\"\":(v==124?\"||\":Pc[v-32])))) ix(c)={k=0 while Pc[k]!=c{k+=1} k+32} w=split(line,\" \") res=\"\" if(w[0]==\"enc\"){res=join(nums|:e(_),\"\")}else{t=line[4:] n=len(t) i=0 out=[] add=0 while i<n{c=t[i] if(c==\"|\"){d=t[i+1] if(d==\"!\"){add+=128 i+=2}else{v=(d==\"|\")?124:((d==\"\\\"\")?34:((d==\"?\")?127:ix(upper(d))-64)) out.push(v+add) add=0 i+=2}}else{out.push(ix(c)+add) add=0 i+=1}} res=join(out,\",\")} res\n"
+   ],
+   "errors": [],
+   "completion_tokens": 259,
+   "prompt_tokens": 499
+  },
+  {
+   "task": "inconsummate_numbers",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "K=nums[0] res=[] k=1 while len(res)<K{f=0 @s:1..9*len(str(k))+40{if(sum(digits(k*s))==s){f=1 @^}} if(f==0){res.push(k)} k+=1} res\n"
+   ],
+   "errors": [],
+   "completion_tokens": 64,
+   "prompt_tokens": 411
+  },
+  {
+   "task": "jacobsthal_numbers",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "k=ws[0] n=int(ws[1]) a=(k==\"lucas\")?2:0 b=1 out=[] while len(out)<n{v=(k==\"oblong\")?a*b:a if(k==\"primes\"){if(isprime(a)){out.push(a)}}else{out.push(v)} t=b b=b+2*a a=t} out\n"
+   ],
+   "errors": [],
+   "completion_tokens": 78,
+   "prompt_tokens": 537
+  },
+  {
+   "task": "last_list_item",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "xs=nums while len(xs)>1{xs=sort(xs) t=xs[0]+xs[1] xs=xs[2:] xs.push(t)} xs[0]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 38,
+   "prompt_tokens": 379
+  },
+  {
+   "task": "long_primes",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 2,
+   "codes": [
+    "N=nums[0] f(p)={r=10%p c=1 while r!=1{r=r*10%p c+=1} c==p-1} primes(N)|?_>6|?f(_)\n",
+    "N=nums[0] f(p)={r=10%p c=1 while r!=1{r=r*10%p c+=1} c==p-1} primes(N+1)|?_>6|?f(_)\n"
+   ],
+   "errors": [
+    "For input:\n7\nThe program printed:\n\nExpected:\n7"
+   ],
+   "completion_tokens": 102,
+   "prompt_tokens": 980
+  },
+  {
+   "task": "lucas_lehmer",
+   "lang": "aix",
+   "split": "dev",
+   "success": true,
+   "attempts": 2,
+   "codes": [
+    "N=nums[0] r=[] @p:primes(N){if(p==2){r.push(2)}else{M=1 @i:1..p{M=M*2} M=M-1 s=4 @i:1..p-2{s=(s*s-2)%M} if(s==0){r.push(p)}}} r\n",
+    "N=nums[0] r=[] @p:primes(N+1){if(p==2){r.push(2)}else{M=1 @i:1..p{M=M*2} M=M-1 s=4 @i:1..p-2{s=(s*s-2)%M} if(s==0){r.push(p)}}} r\n"
+   ],
+   "errors": [
+    "For input:\n2\nThe program printed:\n\nExpected:\n2"
+   ],
+   "completion_tokens": 158,
+   "prompt_tokens": 1004
+  },
+  {
+   "task": "matrix_chain",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "d=nums n=len(d)-1 c=[:] @L:2..n{@i:1..n-L+1{j=i+L-1 b=0-1 @k:i..j-1{t=(c[i*1000+k]??0)+(c[(k+1)*1000+j]??0)+d[i-1]*d[k]*d[j] if(b<0){b=t}else{if(t<b){b=t}}} c[i*1000+j]=b}} c[1000+n]??0\n"
+   ],
+   "errors": [],
+   "completion_tokens": 117,
+   "prompt_tokens": 384
+  }
+ ]
+}

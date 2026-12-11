@@ -1,0 +1,15 @@
+// std/collections — generic helpers over arrays and maps (Deem source)
+//> counts(["a","b","a"])["a"]==2
+counts(xs)={c=[:] @x:xs{c[x]=(c[x]??0)+1} c}
+//> uniq([3,1,3,2,1])==[3,1,2]
+uniq(xs)={seen=[:] o=[] @x:xs{!has(seen,x)?{seen[x]=true o+=[x]}} o}
+//> chunk([1,2,3,4,5],2)==[[1,2],[3,4],[5]]
+chunk(xs,n)=0..<(len(xs)+n-1)/n|:xs[_*n..<min(_*n+n,len(xs))]
+//> flatten([[1,2],[3]])==[1,2,3]
+flatten(xss)=fold(xss,[],\a,x.a+x)
+//> argmax([3,9,2])==1
+argmax(xs)={b=0 @i,x:xs{x>xs[b]?b=i} b}
+//> top(["a":3,"b":5,"c":1],2)==["b","a"]
+top(m,k)=sortby(keys(m),\x.-m[x])[0..<k]
+//> group(["apple","avocado","bean"],\s.s[0])["a"]==["apple","avocado"]
+group(xs,key)={g=[:] @x:xs{k=key(x) g[k]=(g[k]??[])+[x]} g}

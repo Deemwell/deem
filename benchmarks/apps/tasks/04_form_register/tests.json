@@ -1,0 +1,266 @@
+{
+ "kind": "http",
+ "scenarios": [
+  {
+   "name": "form_page",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/form",
+     "status": 200,
+     "contains": [
+      "<form",
+      "method=\"post\"",
+      "action=\"/register\"",
+      "name=\"name\"",
+      "name=\"email\"",
+      "name=\"age\""
+     ]
+    }
+   ]
+  },
+  {
+   "name": "register_ok",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 201,
+     "expect": {
+      "id": 1,
+      "name": "Ann",
+      "email": "ann@x.org",
+      "age": 30
+     },
+     "form": {
+      "name": " Ann ",
+      "email": "ann@x.org",
+      "age": "30"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 201,
+     "expect": {
+      "id": 2,
+      "age": 18
+     },
+     "form": {
+      "name": "Bob",
+      "email": "bob@y.com",
+      "age": "18"
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/users",
+     "status": 200,
+     "expect": [
+      {
+       "id": 1,
+       "name": "Ann"
+      },
+      {
+       "id": 2,
+       "name": "Bob"
+      }
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/users/2",
+     "status": 200,
+     "expect": {
+      "email": "bob@y.com"
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/users/3",
+     "status": 404,
+     "expect": {
+      "error": "not found"
+     }
+    }
+   ]
+  },
+  {
+   "name": "validation",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 422,
+     "expect": {
+      "errors": {
+       "name": "required",
+       "email": "required",
+       "age": "required"
+      }
+     },
+     "form": {}
+    },
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 422,
+     "expect": {
+      "errors": {
+       "email": "invalid",
+       "age": "invalid"
+      }
+     },
+     "form": {
+      "name": "A",
+      "email": "a@b",
+      "age": "x1"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 422,
+     "expect": {
+      "errors": {
+       "age": "out of range"
+      }
+     },
+     "form": {
+      "name": "A",
+      "email": "a@b.c",
+      "age": "17"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 422,
+     "expect": {
+      "errors": {
+       "age": "out of range"
+      }
+     },
+     "form": {
+      "name": "A",
+      "email": "a@b.c",
+      "age": "121"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 422,
+     "expect": {
+      "errors": {
+       "name": "required",
+       "email": "invalid"
+      }
+     },
+     "form": {
+      "name": "  ",
+      "email": "@b.c",
+      "age": "20"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 422,
+     "expect": {
+      "errors": {
+       "email": "invalid"
+      }
+     },
+     "form": {
+      "name": "A",
+      "email": "a@@b.c",
+      "age": "20"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 422,
+     "expect": {
+      "errors": {
+       "email": "invalid"
+      }
+     },
+     "form": {
+      "name": "A",
+      "email": "a@b.",
+      "age": "20"
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/users",
+     "status": 200,
+     "expect": []
+    }
+   ]
+  },
+  {
+   "name": "duplicates",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 201,
+     "expect": {
+      "id": 1
+     },
+     "form": {
+      "name": "A",
+      "email": "Dup@x.com",
+      "age": "40"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 409,
+     "expect": {
+      "errors": {
+       "email": "taken"
+      }
+     },
+     "form": {
+      "name": "B",
+      "email": "dup@X.COM",
+      "age": "41"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 422,
+     "expect": {
+      "errors": {
+       "age": "invalid"
+      }
+     },
+     "form": {
+      "name": "B",
+      "email": "dup@x.com",
+      "age": "4a"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/register",
+     "status": 201,
+     "expect": {
+      "id": 2
+     },
+     "form": {
+      "name": "B",
+      "email": "other@x.com",
+      "age": "41"
+     }
+    }
+   ]
+  }
+ ]
+}

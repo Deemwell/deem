@@ -1,0 +1,7 @@
+words=["alpha","beta","gamma","delta","epsilon","zeta","eta","theta"]
+n=200000
+text=join(0..<n|:words[(_*_+3*_)%8],"  ")
+cnt=[:]
+@w:split(text,""){u=upper(w) cnt[u]=(cnt[u]??0)+1}
+ks=sortby(keys(cnt),\k.-cnt[k])
+print(len(text), ks[0], cnt[ks[0]], join(ks|:"{_}={cnt[_]}",","))

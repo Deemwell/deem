@@ -1,0 +1,14 @@
+// LLVM path (`deem build --llvm`): maps with str/int/bool keys (insertion order, m[k]??0, has, del, keys, sortby)
+text="b a c b a b d"
+cnt=[:] @w:split(text,""){u=upper(w) cnt[u]=(cnt[u]??0)+1}
+ks=sortby(keys(cnt),\k.-cnt[k])
+print(cnt, ks, join(ks|:"{_}={cnt[_]}",","), len(cnt))
+sq=[:] @i:1..<6{sq[i*7%5]=i*i} print(sq, sq[2], has(sq,4), has(sq,9), keys(sq), vals(sq))
+d=del(sq,2) print(d, sq, len(d))
+e=[1:"one",2:"two"] e3=has(e,3)?e[3]:"none" print(e[2], e3)
+nested=["x":[1,2]] nested["x"]=nested["x"]+[3] nested["x"][0]=9 print(nested)
+f=[true:1,false:0] print(f[true], f)
+freq=[:] @x:[3,1,3,3,2,1]{freq[x]=(freq[x]??0)+1} print(freq, sort(keys(freq)), max(vals(freq)))
+@k:freq{print(k, freq[k])}
+mm=["a":["p":1]] mm["a"]["q"]=2 print(mm)
+big=[:] @i:0..<5000{big[i*31%7919]=i} b8=big[7918]??0 print(len(big), big[31], b8)

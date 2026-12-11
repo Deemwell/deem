@@ -1,0 +1,5 @@
+p="deem_io_test.tmp"
+write(p,"line1\nline2\n") append(p,"line3\n")
+print(exists(p), read(p)|len, lines(p), lines(p)|len)
+write(p,"") print(read(p)=="")
+print(exists("definitely_missing_file.xyz"), read("definitely_missing_file.xyz")??"missing")

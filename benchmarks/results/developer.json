@@ -1,0 +1,1553 @@
+{
+ "suite": "40",
+ "model": "qwen2.5-coder-7b-instruct",
+ "base": "http://localhost:1234/v1",
+ "temperature": 0.0,
+ "attempts": 3,
+ "feedback": "human",
+ "grammar": false,
+ "summary": {
+  "aix": {
+   "success_rate": 0.375,
+   "first_try_success": 0.225,
+   "mean_attempts": 2.48,
+   "completion_tokens": 3196,
+   "prompt_tokens": 162826,
+   "gen_seconds": 293.5,
+   "total_tokens": 166022,
+   "tokens_per_second": 10.9,
+   "sure_tokens_p90": 0.797,
+   "sure_tokens_p99": 0.608,
+   "decision_bits": 490.4,
+   "bits_per_token": 0.153,
+   "choice_tokens_p_lt_0_5": 148,
+   "solved_dev": "8/20",
+   "solved_test": "7/20"
+  },
+  "python": {
+   "success_rate": 0.95,
+   "first_try_success": 0.875,
+   "mean_attempts": 1.2,
+   "completion_tokens": 3043,
+   "prompt_tokens": 7559,
+   "gen_seconds": 170.2,
+   "total_tokens": 10602,
+   "tokens_per_second": 17.9,
+   "sure_tokens_p90": 0.881,
+   "sure_tokens_p99": 0.789,
+   "decision_bits": 229.6,
+   "bits_per_token": 0.075,
+   "choice_tokens_p_lt_0_5": 36,
+   "solved_dev": "20/20",
+   "solved_test": "18/20"
+  }
+ },
+ "results": [
+  {
+   "task": "reverse_words",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1548,
+   "completion_tokens": 4,
+   "gen_seconds": 4.2,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "ws|rev\n"
+   ],
+   "final_code": "ws|rev\n",
+   "code_chars": 7,
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "reverse_words",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 104,
+   "completion_tokens": 39,
+   "gen_seconds": 3.37,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.readline().strip()\nwords = input_line.split()\nreversed_words = ' '.join(reversed(words))\nprint(reversed_words)\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.readline().strip()\nwords = input_line.split()\nreversed_words = ' '.join(reversed(words))\nprint(reversed_words)\n",
+   "code_chars": 146,
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "vowel_count",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5051,
+   "completion_tokens": 113,
+   "gen_seconds": 9.83,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:31: unknown variable `for`. hint: loops: `@x:xs{..}`, `@i:0..n{..}`, `@cond{..}`",
+    "error E0402 at 1:31: unknown variable `for`. hint: loops: `@x:xs{..}`, `@i:0..n{..}`, `@cond{..}`",
+    "error E0213 at 1:38: expected `{` to start the loop body, found `in`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {"
+   ],
+   "codes": [
+    "a,b=split(line,\" \") @w:ws{v=0 for c in w|c in \"aeiouAEIOU\"{v+=1} print(w,v)}\n",
+    "a,b=split(line,\" \") @w:ws{v=0 for c in w|c in \"aeiouAEIOU\"{v+=1} print(w,v)}\n",
+    "a,b=split(line,\" \") @w:ws{v=0 @c:w|c in \"aeiouAEIOU\"{v+=1} print(w,v)}\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "vowel_count",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 129,
+   "completion_tokens": 47,
+   "gen_seconds": 3.52,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\nfor word in sys.stdin.read().split():\n    vowels = sum(1 for char in word if char.lower() in 'aeiou')\n    print(f\"{word} {vowels}\")\n"
+   ],
+   "final_code": "import sys\n\nfor word in sys.stdin.read().split():\n    vowels = sum(1 for char in word if char.lower() in 'aeiou')\n    print(f\"{word} {vowels}\")\n",
+   "code_chars": 144,
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "palindrome",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4790,
+   "completion_tokens": 36,
+   "gen_seconds": 7.77,
+   "success": false,
+   "errors": [
+    "error E0401 at 1:24: unknown function `reverse`",
+    "error E0401 at 1:24: unknown function `reverse`",
+    "error E0401 at 1:24: unknown function `reverse`"
+   ],
+   "codes": [
+    "s=trim(lower(line)) s==reverse(s)\n",
+    "s=trim(lower(line)) s==reverse(s)\n",
+    "s=trim(lower(line)) s==reverse(s)\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "palindrome",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 96,
+   "completion_tokens": 30,
+   "gen_seconds": 3.08,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "word = input().lower()\nif word == word[::-1]:\n    print(\"yes\")\nelse:\n    print(\"no\")\n"
+   ],
+   "final_code": "word = input().lower()\nif word == word[::-1]:\n    print(\"yes\")\nelse:\n    print(\"no\")\n",
+   "code_chars": 85,
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "caesar",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5000,
+   "completion_tokens": 78,
+   "gen_seconds": 8.89,
+   "success": false,
+   "errors": [
+    "error E0302 at 128:49: operator `%` cannot combine str and ?14. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 128:49: operator `%` cannot combine str and ?14. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 128:49: operator `%` cannot combine str and ?14. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "k,*s=split(line) r=\"\" @c:s{r+=c?caesar(c,k):c} r\n",
+    "k,*s=split(line) r=\"\" @c:s{r+=c?caesar(c,k):c} r\n",
+    "k,*s=split(line) r=\"\" @c:s{r+=c?caesar(c,k):c} r\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "caesar",
+   "lang": "python",
+   "attempts": 3,
+   "prompt_tokens": 941,
+   "completion_tokens": 240,
+   "gen_seconds": 12.98,
+   "success": false,
+   "errors": [
+    "For input:\n3 hello world\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_qqb8gllw\\prog.py\", line 3, in <module>\n    k, text = input().split()\n    ^^^^^^^\nValueError: too many values to unpack (expected 2)",
+    "For input:\n3 hello world\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_qqb8gllw\\prog.py\", line 3, in <module>\n    k, text = input().split()\n    ^^^^^^^\nValueError: too many values to unpack (expected 2)",
+    "For input:\n3 hello world\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_qqb8gllw\\prog.py\", line 3, in <module>\n    k, text = input().split()\n    ^^^^^^^\nValueError: too many values to unpack (expected 2)"
+   ],
+   "codes": [
+    "import sys\n\nk, text = input().split()\nk = int(k)\nresult = []\n\nfor char in text:\n    if char.isalpha():\n        shift = (ord(char) - ord('a') + k) % 26\n        result.append(chr(ord('a') + shift))\n    else:\n        result.append(char)\n\nprint(''.join(result))\n",
+    "import sys\n\nk, text = input().split()\nk = int(k)\nresult = []\n\nfor char in text:\n    if char.isalpha():\n        shift = (ord(char) - ord('a') + k) % 26\n        result.append(chr(ord('a') + shift))\n    else:\n        result.append(char)\n\nprint(''.join(result))\n",
+    "import sys\n\nk, text = input().split()\nk = int(k)\nresult = []\n\nfor char in text:\n    if char.isalpha():\n        shift = (ord(char) - ord('a') + k) % 26\n        result.append(chr(ord('a') + shift))\n    else:\n        result.append(char)\n\nprint(''.join(result))\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4906,
+   "completion_tokens": 120,
+   "gen_seconds": 9.84,
+   "success": false,
+   "errors": [
+    "For input:\nHello World\nThe program printed:\nHello 1\nExpected:\nl",
+    "error E0302 at 1:66: filter condition must be bool, found str",
+    "error E0302 at 1:66: filter condition must be bool, found str"
+   ],
+   "codes": [
+    "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:1]]\n",
+    "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:1]]|?k[0]\n",
+    "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:1]]|?k[0]\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 113,
+   "completion_tokens": 66,
+   "gen_seconds": 3.94,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\nfrom collections import Counter\n\ninput_line = sys.stdin.read().lower()\nfiltered_chars = [char for char in input_line if char.isalpha()]\nchar_counts = Counter(filtered_chars)\nmost_common_char = char_counts.most_common(1)[0][0]\nprint(most_common_char)\n"
+   ],
+   "final_code": "import sys\nfrom collections import Counter\n\ninput_line = sys.stdin.read().lower()\nfiltered_chars = [char for char in input_line if char.isalpha()]\nchar_counts = Counter(filtered_chars)\nmost_common_char = char_counts.most_common(1)[0][0]\nprint(most_common_char)\n",
+   "code_chars": 261,
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "capitalize",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3185,
+   "completion_tokens": 55,
+   "gen_seconds": 5.97,
+   "success": true,
+   "errors": [
+    "error E0302 at 1:38: operator `+` cannot combine ?3 and str. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "s=0 @w:ws{w=upper(w[0])+lower(w[1:]) s+=w+\" \"} s[:-1]\n",
+    "s=\"\" @w:ws{s+=\" \"+upper(w[0])+lower(w[1:])} s[1:]\n"
+   ],
+   "final_code": "s=\"\" @w:ws{s+=\" \"+upper(w[0])+lower(w[1:])} s[1:]\n",
+   "code_chars": 50,
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "capitalize",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 104,
+   "completion_tokens": 51,
+   "gen_seconds": 3.61,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.readline().strip()\nwords = input_line.split()\ncapitalized_words = [word.capitalize() for word in words]\noutput_line = ' '.join(capitalized_words)\nprint(output_line)\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.readline().strip()\nwords = input_line.split()\ncapitalized_words = [word.capitalize() for word in words]\noutput_line = ' '.join(capitalized_words)\nprint(output_line)\n",
+   "code_chars": 200,
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "rle",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4957,
+   "completion_tokens": 64,
+   "gen_seconds": 8.46,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:27: operator `+` cannot combine ?1 and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0313 at 1:31: str has no field `format`. hint: AIX has no methods on built-in types; call functions instead, e.g. `len(xs)` or `xs|len`",
+    "error E0313 at 1:31: str has no field `format`. hint: AIX has no methods on built-in types; call functions instead, e.g. `len(xs)` or `xs|len`"
+   ],
+   "codes": [
+    "s=0 @[a,b]:chunks(line,1){s+=a} s\n",
+    "s=\"\" @[a,b]:chunks(line,1){s+=\"{}{}\".format(a,len(b))} s\n",
+    "s=\"\" @[a,b]:chunks(line,1){s+=\"{}{}\".format(a,len(b))} s\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "rle",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 126,
+   "completion_tokens": 55,
+   "gen_seconds": 3.83,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\nfrom itertools import groupby\n\ninput_string = sys.stdin.read().strip()\nencoded_string = ''.join(f'{key}{sum(1 for _ in group)}' for key, group in groupby(input_string))\nprint(encoded_string)\n"
+   ],
+   "final_code": "import sys\nfrom itertools import groupby\n\ninput_string = sys.stdin.read().strip()\nencoded_string = ''.join(f'{key}{sum(1 for _ in group)}' for key, group in groupby(input_string))\nprint(encoded_string)\n",
+   "code_chars": 202,
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "longest_word",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3194,
+   "completion_tokens": 39,
+   "gen_seconds": 5.68,
+   "success": true,
+   "errors": [
+    "error E0304 at 1:29: cannot assign str to `s` of type ?3. hint: a variable may change its type only where it was first assigned (not inside a nested block or loop); use another name, e.g. `s2`"
+   ],
+   "codes": [
+    "s=0 @w:ws{if(len(w)>len(s)){s=w}} s\n",
+    "s=\"\" @w:ws{if(len(w)>len(s)){s=w}} s\n"
+   ],
+   "final_code": "s=\"\" @w:ws{if(len(w)>len(s)){s=w}} s\n",
+   "code_chars": 37,
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "longest_word",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 103,
+   "completion_tokens": 33,
+   "gen_seconds": 3.18,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\nwords = sys.stdin.read().strip().split()\nlongest_word = max(words, key=len)\nprint(longest_word)\n"
+   ],
+   "final_code": "import sys\n\nwords = sys.stdin.read().strip().split()\nlongest_word = max(words, key=len)\nprint(longest_word)\n",
+   "code_chars": 108,
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "anagram",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4939,
+   "completion_tokens": 135,
+   "gen_seconds": 10.49,
+   "success": true,
+   "errors": [
+    "error E0304 at 1:46: `sort` expects [?6] here, found str. hint: signature: sort([T])->[T]",
+    "error E0314 at 1:81: the two branches of `?:` have different types: unit and str"
+   ],
+   "codes": [
+    "a,b=split(line) a=lower(a) b=lower(b) a=sort(a) b=sort(b) a==b?print(\"yes\"):\"no\"\n",
+    "a,b=split(line) a=lower(a) b=lower(b) a=chars(a) b=chars(b) a=sort(a) b=sort(b) a==b?print(\"yes\"):\"no\"\n",
+    "a,b=split(line) a=lower(a) b=lower(b) a=chars(a) b=chars(b) a=sort(a) b=sort(b) a==b?print(\"yes\"):print(\"no\")\n"
+   ],
+   "final_code": "a,b=split(line) a=lower(a) b=lower(b) a=chars(a) b=chars(b) a=sort(a) b=sort(b) a==b?print(\"yes\"):print(\"no\")\n",
+   "code_chars": 110,
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "anagram",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 106,
+   "completion_tokens": 82,
+   "gen_seconds": 4.49,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nwords = input_line.split()\nword1 = words[0].lower()\nword2 = words[1].lower()\nsorted_word1 = ''.join(sorted(word1))\nsorted_word2 = ''.join(sorted(word2))\n\nif sorted_word1 == sorted_word2:\n    print(\"yes\")\nelse:\n    print(\"no\")\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nwords = input_line.split()\nword1 = words[0].lower()\nword2 = words[1].lower()\nsorted_word1 = ''.join(sorted(word1))\nsorted_word2 = ''.join(sorted(word2))\n\nif sorted_word1 == sorted_word2:\n    print(\"yes\")\nelse:\n    print(\"no\")\n",
+   "code_chars": 276,
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "unique_chars",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4851,
+   "completion_tokens": 58,
+   "gen_seconds": 8.44,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:20: operator `+` cannot combine ?1 and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0402 at 1:26: unknown variable `not`. hint: did you mean `dot`?",
+    "error E0402 at 1:26: unknown variable `not`. hint: did you mean `dot`?"
+   ],
+   "codes": [
+    "s=0 @c:chars(line){s+=c if c not in s} s\n",
+    "s=\"\" @c:chars(line){if c not in s{s+=\"c\"}} s\n",
+    "s=\"\" @c:chars(line){if c not in s{s+=\"c\"}} s\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "unique_chars",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 98,
+   "completion_tokens": 44,
+   "gen_seconds": 3.49,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_string = sys.stdin.read().strip()\nresult = ''.join([char for idx, char in enumerate(input_string) if char not in input_string[:idx]])\nprint(result)\n"
+   ],
+   "final_code": "import sys\n\ninput_string = sys.stdin.read().strip()\nresult = ''.join([char for idx, char in enumerate(input_string) if char not in input_string[:idx]])\nprint(result)\n",
+   "code_chars": 166,
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5056,
+   "completion_tokens": 96,
+   "gen_seconds": 9.03,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:24: operator `+` cannot combine unit and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 1:24: operator `+` cannot combine unit and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 1:24: operator `+` cannot combine unit and str. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "n=int(input()) @i:1..n{print(i%3?\"\":\"Fizz\")+(i%5?\"\":\"Buzz\") or i}\n",
+    "n=int(input()) @i:1..n{print(i%3?\"\":\"Fizz\")+(i%5?\"\":\"Buzz\") or str(i)}\n",
+    "n=int(input()) @i:1..n{print(i%3?\"\":\"Fizz\")+(i%5?\"\":\"Buzz\") or \"{i}\"}\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 152,
+   "completion_tokens": 83,
+   "gen_seconds": 3.73,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n"
+   ],
+   "final_code": "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n",
+   "code_chars": 216,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4877,
+   "completion_tokens": 78,
+   "gen_seconds": 8.42,
+   "success": false,
+   "errors": [
+    "For input:\n48 18\nThe program printed:\n144\nExpected:\n6 144",
+    "For input:\n48 18\nThe program printed:\n144\nExpected:\n6 144",
+    "For input:\n48 18\nThe program printed:\n144\nExpected:\n6 144"
+   ],
+   "codes": [
+    "a,b=split(line,\" \") a=int(a) b=int(b) gcd(a,b) lcm(a,b)\n",
+    "a,b=split(line,\" \") a=int(a) b=int(b) gcd(a,b) lcm(a,b)\n",
+    "a,b=split(line,\" \") a=int(a) b=int(b) g=gcd(a,b) l=lcm(a,b) g l\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 106,
+   "completion_tokens": 44,
+   "gen_seconds": 3.02,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import math\n\na, b = map(int, input().split())\ngcd = math.gcd(a, b)\nlcm = abs(a*b) // gcd\nprint(gcd, lcm)\n"
+   ],
+   "final_code": "import math\n\na, b = map(int, input().split())\ngcd = math.gcd(a, b)\nlcm = abs(a*b) // gcd\nprint(gcd, lcm)\n",
+   "code_chars": 105,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "digit_sum",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1539,
+   "completion_tokens": 25,
+   "gen_seconds": 3.67,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(line) s=0 while n>0{s+=n%10 n=n//10} s\n"
+   ],
+   "final_code": "n=int(line) s=0 while n>0{s+=n%10 n=n//10} s\n",
+   "code_chars": 45,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "digit_sum",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 95,
+   "completion_tokens": 16,
+   "gen_seconds": 2.41,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "print(sum(int(digit) for digit in input()))\n"
+   ],
+   "final_code": "print(sum(int(digit) for digit in input()))\n",
+   "code_chars": 44,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "fib_n",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4947,
+   "completion_tokens": 102,
+   "gen_seconds": 8.63,
+   "success": true,
+   "errors": [
+    "For input:\n10\nruntime error[R0101]: index out of range\n   in aix__k0<[int],int>\n   in main",
+    "error E0304 at 1:32: `append` expects str here, found [?4]. hint: `append(path,text)` appends to a file; to add an element use `push(xs,v)` or `xs+=[v]`"
+   ],
+   "codes": [
+    "n=int(input()) f=[0,1] @i:2..n{f[i]=f[i-1]+f[i-2]} f[n]\n",
+    "n=int(input()) f=[0,1] @i:2..n{f.append(f[i-1]+f[i-2])} f[n]\n",
+    "n=int(input()) f=[0,1] @i:2..n{f.push(f[i-1]+f[i-2])} f[n]\n"
+   ],
+   "final_code": "n=int(input()) f=[0,1] @i:2..n{f.push(f[i-1]+f[i-2])} f[n]\n",
+   "code_chars": 59,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "fib_n",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 108,
+   "completion_tokens": 40,
+   "gen_seconds": 2.99,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n = int(input())\na, b = 0, 1\nfor _ in range(n):\n    a, b = b, a + b\nprint(a)\n"
+   ],
+   "final_code": "n = int(input())\na, b = 0, 1\nfor _ in range(n):\n    a, b = b, a + b\nprint(a)\n",
+   "code_chars": 77,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "binary",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1543,
+   "completion_tokens": 18,
+   "gen_seconds": 2.6,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(input()) b=base(n,2) b?b:\"0\"\n"
+   ],
+   "final_code": "n=int(input()) b=base(n,2) b?b:\"0\"\n",
+   "code_chars": 35,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "binary",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 99,
+   "completion_tokens": 13,
+   "gen_seconds": 2.55,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "print(bin(int(input()))[2:])\n"
+   ],
+   "final_code": "print(bin(int(input()))[2:])\n",
+   "code_chars": 29,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4996,
+   "completion_tokens": 166,
+   "gen_seconds": 9.75,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:38: unknown variable `i`. hint: `i` is a top-level variable that is reassigned, so functions cannot read it; pass it as an argument",
+    "For input:\n5\nThe program printed:\n\nExpected:\nnone",
+    "error E0205 at 1:111: struct field `a` needs a type. hint: write `a:float` (struct fields are always typed)"
+   ],
+   "codes": [
+    "n=int(input()) f(x)={s=0 @i:1..<x|?x%i==0{s+=i} s} a=[] @i:1..n|?f(i)==i{a.push(i)} a\n",
+    "n=int(input()) f(x,i)={s=0 @j:1..<i|?x%j==0{s+=j} s} a=[] @i:1..n|?f(i,i)==i{a.push(i)} a\n",
+    "n=int(input()) f(x)={s=0 @i:1..<x|?x%i==0{s+=i} s} a=[] @i:1..n|?f(i)==i{a.push(i)} a|?len(a)==0{\"none\"} else{a}\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "python",
+   "attempts": 2,
+   "prompt_tokens": 323,
+   "completion_tokens": 130,
+   "gen_seconds": 6.83,
+   "success": true,
+   "errors": [
+    "For input:\n5\nThe program printed:\n\nExpected:\nnone"
+   ],
+   "codes": [
+    "n = int(input())\nperfect_numbers = [i for i in range(2, n+1) if sum(j for j in range(1, i) if i % j == 0) == i]\nprint(' '.join(map(str, perfect_numbers)))\n",
+    "n = int(input())\nperfect_numbers = [i for i in range(2, n+1) if sum(j for j in range(1, i) if i % j == 0) == i]\nif perfect_numbers:\n    print(' '.join(map(str, perfect_numbers)))\nelse:\n    print('none')\n"
+   ],
+   "final_code": "n = int(input())\nperfect_numbers = [i for i in range(2, n+1) if sum(j for j in range(1, i) if i % j == 0) == i]\nif perfect_numbers:\n    print(' '.join(map(str, perfect_numbers)))\nelse:\n    print('none')\n",
+   "code_chars": 203,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1556,
+   "completion_tokens": 38,
+   "gen_seconds": 2.98,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(input()) steps=0 while n!=1{ if(n%2==0){ n/=2 } else{ n=3*n+1 } steps+=1 } steps\n"
+   ],
+   "final_code": "n=int(input()) steps=0 while n!=1{ if(n%2==0){ n/=2 } else{ n=3*n+1 } steps+=1 } steps\n",
+   "code_chars": 87,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 112,
+   "completion_tokens": 62,
+   "gen_seconds": 3.35,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n = int(input())\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    steps += 1\nprint(steps)\n"
+   ],
+   "final_code": "n = int(input())\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    steps += 1\nprint(steps)\n",
+   "code_chars": 139,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "is_prime",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4967,
+   "completion_tokens": 135,
+   "gen_seconds": 9.12,
+   "success": true,
+   "errors": [
+    "error E0213 at 1:67: expected `{` to start the loop body, found `if`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0402 at 1:88: unknown variable `break`. hint: use `@^` to break out of a loop"
+   ],
+   "codes": [
+    "n=int(input()) isprime=true if n<2 isprime=false i=2 while i*i<=n if n%i==0 isprime=false break if isprime print(\"yes\") else print(\"no\")\n",
+    "n=int(input()) isprime=true if n<2 isprime=false @i:2..sqrt(n){if n%i==0 isprime=false break} if isprime print(\"yes\") else print(\"no\")\n",
+    "n=int(input()) isprime=true if n<2 isprime=false @i:2..sqrt(n){if n%i==0 isprime=false @^} if isprime print(\"yes\") else print(\"no\")\n"
+   ],
+   "final_code": "n=int(input()) isprime=true if n<2 isprime=false @i:2..sqrt(n){if n%i==0 isprime=false @^} if isprime print(\"yes\") else print(\"no\")\n",
+   "code_chars": 132,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "is_prime",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 95,
+   "completion_tokens": 74,
+   "gen_seconds": 3.53,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\nn = int(sys.stdin.read().strip())\n\nif n <= 1:\n    print(\"no\")\nelse:\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            print(\"no\")\n            break\n    else:\n        print(\"yes\")\n"
+   ],
+   "final_code": "import sys\n\nn = int(sys.stdin.read().strip())\n\nif n <= 1:\n    print(\"no\")\nelse:\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            print(\"no\")\n            break\n    else:\n        print(\"yes\")\n",
+   "code_chars": 216,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "count_primes",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4931,
+   "completion_tokens": 87,
+   "gen_seconds": 8.35,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:79: expected `,` or `]` in array literal, found `max_prime`. expected one of: , ]",
+    "error E0201 at 1:79: expected `,` or `]` in array literal, found `max_prime`. expected one of: , ]",
+    "error E0201 at 1:79: expected `,` or `]` in array literal, found `max_prime`. expected one of: , ]"
+   ],
+   "codes": [
+    "n=int(input()) primes=primes(n) count=len(primes) max_prime=primes[-1] [count max_prime]\n",
+    "n=int(input()) primes=primes(n) count=len(primes) max_prime=primes[-1] [count max_prime]\n",
+    "n=int(input()) primes=primes(n) count=len(primes) max_prime=primes[-1] [count max_prime]\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "count_primes",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 109,
+   "completion_tokens": 113,
+   "gen_seconds": 4.25,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ndef is_prime(num):\n    if num <= 1:\n        return False\n    for i in range(2, int(num**0.5) + 1):\n        if num % i == 0:\n            return False\n    return True\n\nn = int(sys.stdin.read().strip())\ncount = 0\nlargest_prime = None\n\nfor i in range(2, n):\n    if is_prime(i):\n        count += 1\n        largest_prime = i\n\nprint(count, largest_prime)\n"
+   ],
+   "final_code": "import sys\n\ndef is_prime(num):\n    if num <= 1:\n        return False\n    for i in range(2, int(num**0.5) + 1):\n        if num % i == 0:\n            return False\n    return True\n\nn = int(sys.stdin.read().strip())\ncount = 0\nlargest_prime = None\n\nfor i in range(2, n):\n    if is_prime(i):\n        count += 1\n        largest_prime = i\n\nprint(count, largest_prime)\n",
+   "code_chars": 360,
+   "run_seconds": 13.9144,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5120,
+   "completion_tokens": 222,
+   "gen_seconds": 11.25,
+   "success": false,
+   "errors": [
+    "error E0209 at 1:59: unexpected `:` after expression. hint: type annotations are only allowed on a plain variable: `x:int=0`",
+    "error E0209 at 1:59: unexpected `:` after expression. hint: type annotations are only allowed on a plain variable: `x:int=0`",
+    "error E0209 at 1:59: unexpected `:` after expression. hint: type annotations are only allowed on a plain variable: `x:int=0`"
+   ],
+   "codes": [
+    "n=int(input()) max_steps=0 max_num=0 for i in range(1,n+1): steps=0 x=i while x!=1: if x%2==0: x=x//2 else: x=3*x+1 steps+=1 if steps>max_steps: max_steps=steps max_num=i print(max_num,max_steps)\n",
+    "n=int(input()) max_steps=0 max_num=0 for i in range(1,n+1): steps=0 x=i while x!=1: if x%2==0: x=x//2 else: x=3*x+1 steps+=1 if steps>max_steps: max_steps=steps max_num=i print(max_num,max_steps)\n",
+    "n=int(input()) max_steps=0 max_num=0 for i in range(1,n+1): steps=0 x=i while x!=1: if x%2==0: x=x//2 else: x=3*x+1 steps+=1 if steps>max_steps: max_steps=steps max_num=i print(max_num,max_steps)\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "python",
+   "attempts": 3,
+   "prompt_tokens": 860,
+   "completion_tokens": 348,
+   "gen_seconds": 13.2,
+   "success": false,
+   "errors": [
+    "For input:\n1\nThe program printed:\n0 0\nExpected:\n1 0",
+    "For input:\n1\nThe program printed:\n0 0\nExpected:\n1 0",
+    "For input:\n1\nThe program printed:\n0 0\nExpected:\n1 0"
+   ],
+   "codes": [
+    "n = int(input())\nmax_steps = 0\nmax_number = 0\nfor i in range(1, n + 1):\n    steps = 0\n    x = i\n    while x != 1:\n        if x % 2 == 0:\n            x = x // 2\n        else:\n            x = 3 * x + 1\n        steps += 1\n    if steps > max_steps:\n        max_steps = steps\n        max_number = i\nprint(max_number, max_steps)\n",
+    "n = int(input())\nmax_steps = 0\nmax_number = 0\nfor i in range(1, n + 1):\n    steps = 0\n    x = i\n    while x != 1:\n        if x % 2 == 0:\n            x = x // 2\n        else:\n            x = 3 * x + 1\n        steps += 1\n    if steps > max_steps:\n        max_steps = steps\n        max_number = i\nprint(max_number, max_steps)\n",
+    "n = int(input())\nmax_steps = 0\nmax_number = 0\nfor i in range(1, n + 1):\n    steps = 0\n    x = i\n    while x != 1:\n        if x % 2 == 0:\n            x = x // 2\n        else:\n            x = 3 * x + 1\n        steps += 1\n    if steps > max_steps:\n        max_steps = steps\n        max_number = i\nprint(max_number, max_steps)\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1548,
+   "completion_tokens": 24,
+   "gen_seconds": 2.79,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(input()) s=0 @i:0..<n{ s+=i*i % 7 } s\n"
+   ],
+   "final_code": "n=int(input()) s=0 @i:0..<n{ s+=i*i % 7 } s\n",
+   "code_chars": 44,
+   "run_seconds": 0.05,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 104,
+   "completion_tokens": 29,
+   "gen_seconds": 2.8,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n = int(input())\nresult = sum((i*i) % 7 for i in range(n))\nprint(result)\n"
+   ],
+   "final_code": "n = int(input())\nresult = sum((i*i) % 7 for i in range(n))\nprint(result)\n",
+   "code_chars": 73,
+   "run_seconds": 1.5502,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "two_sum",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1590,
+   "completion_tokens": 52,
+   "gen_seconds": 3.33,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "t,*a=nums r=[[i,j] @i:0..<len(a) @j:i+1..<len(a)]|?a[_[0]]+a[_[1]]==t r?r[0]:\"none\"\n"
+   ],
+   "final_code": "t,*a=nums r=[[i,j] @i:0..<len(a) @j:i+1..<len(a)]|?a[_[0]]+a[_[1]]==t r?r[0]:\"none\"\n",
+   "code_chars": 84,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "two_sum",
+   "lang": "python",
+   "attempts": 2,
+   "prompt_tokens": 392,
+   "completion_tokens": 139,
+   "gen_seconds": 7.37,
+   "success": true,
+   "errors": [
+    "For input:\n100 1 2 3\nThe program printed:\n\nExpected:\nnone"
+   ],
+   "codes": [
+    "target, *numbers = map(int, input().split())\nfor i in range(len(numbers)):\n    for j in range(i + 1, len(numbers)):\n        if numbers[i] + numbers[j] == target:\n            print(i, j)\n            exit()\n",
+    "target, *numbers = map(int, input().split())\nfound = False\nfor i in range(len(numbers)):\n    for j in range(i + 1, len(numbers)):\n        if numbers[i] + numbers[j] == target:\n            print(i, j)\n            found = True\n            break\n    if found:\n        break\nelse:\n    print(\"none\")\n"
+   ],
+   "final_code": "target, *numbers = map(int, input().split())\nfound = False\nfor i in range(len(numbers)):\n    for j in range(i + 1, len(numbers)):\n        if numbers[i] + numbers[j] == target:\n            print(i, j)\n            found = True\n            break\n    if found:\n        break\nelse:\n    print(\"none\")\n",
+   "code_chars": 295,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "dedupe",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4931,
+   "completion_tokens": 85,
+   "gen_seconds": 9.15,
+   "success": false,
+   "errors": [
+    "error E0314 at 1:28: both sides of `??` have different types: int and [?10:?11]",
+    "error E0314 at 1:28: both sides of `??` have different types: int and [?10:?11]",
+    "error E0314 at 1:28: both sides of `??` have different types: int and [?10:?11]"
+   ],
+   "codes": [
+    "nums|:int s=[:] @n:nums{if n??s{s[n]=1}} s|keys|join\n",
+    "nums|:int s=[:] @n:nums{if n??s{s[n]=1}} s|keys|join(\" \")\n",
+    "nums|:int s=[:] @n:nums{if n??s{s[n]=1}} s|keys|join(\" \")\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "dedupe",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 118,
+   "completion_tokens": 43,
+   "gen_seconds": 3.5,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "input_list = input().split()\nunique_list = []\nfor item in input_list:\n    if item not in unique_list:\n        unique_list.append(item)\nprint(' '.join(unique_list))\n"
+   ],
+   "final_code": "input_list = input().split()\nunique_list = []\nfor item in input_list:\n    if item not in unique_list:\n        unique_list.append(item)\nprint(' '.join(unique_list))\n",
+   "code_chars": 164,
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "second_largest",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5015,
+   "completion_tokens": 57,
+   "gen_seconds": 8.43,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:30: expected expression, found `>`. hint: `>` cannot start an expression; a pipeline `a|f` has the lowest precedence \u0432\u0402\u201d to use its result write `(a|f)>x`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:30: expected expression, found `>`. hint: `>` cannot start an expression; a pipeline `a|f` has the lowest precedence \u0432\u0402\u201d to use its result write `(a|f)>x`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:30: expected expression, found `>`. hint: `>` cannot start an expression; a pipeline `a|f` has the lowest precedence \u0432\u0402\u201d to use its result write `(a|f)>x`. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "nums|sortby(\\x.-x)|unique|len>1?[1]:none\n",
+    "nums|sortby(\\x.-x)|unique|len>1?[1]:none\n",
+    "nums|sortby(\\x.-x)|unique|len>1?[1]:none\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "second_largest",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 109,
+   "completion_tokens": 62,
+   "gen_seconds": 3.41,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nnumbers = list(map(int, input_line.split()))\ndistinct_numbers = sorted(set(numbers), reverse=True)\n\nif len(distinct_numbers) > 1:\n    print(distinct_numbers[1])\nelse:\n    print(\"none\")\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nnumbers = list(map(int, input_line.split()))\ndistinct_numbers = sorted(set(numbers), reverse=True)\n\nif len(distinct_numbers) > 1:\n    print(distinct_numbers[1])\nelse:\n    print(\"none\")\n",
+   "code_chars": 235,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "rotate",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1574,
+   "completion_tokens": 16,
+   "gen_seconds": 2.56,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "k,*a=split(line) a=rotate(a,int(k)) a\n"
+   ],
+   "final_code": "k,*a=split(line) a=rotate(a,int(k)) a\n",
+   "code_chars": 38,
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "rotate",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 130,
+   "completion_tokens": 45,
+   "gen_seconds": 3.09,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "k, *lst = map(int, input().split())\nk %= len(lst)\nrotated_lst = lst[-k:] + lst[:-k]\nprint(' '.join(map(str, rotated_lst)))\n"
+   ],
+   "final_code": "k, *lst = map(int, input().split())\nk %= len(lst)\nrotated_lst = lst[-k:] + lst[:-k]\nprint(' '.join(map(str, rotated_lst)))\n",
+   "code_chars": 123,
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "max_subarray",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1558,
+   "completion_tokens": 4,
+   "gen_seconds": 2.34,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "nums|maxsub\n"
+   ],
+   "final_code": "nums|maxsub\n",
+   "code_chars": 12,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "max_subarray",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 114,
+   "completion_tokens": 92,
+   "gen_seconds": 3.93,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ndef max_subarray_sum(nums):\n    max_current = max_global = nums[0]\n    for num in nums[1:]:\n        max_current = max(num, max_current + num)\n        if max_current > max_global:\n            max_global = max_current\n    return max_global\n\ninput_line = sys.stdin.read().strip()\nnums = list(map(int, input_line.split()))\nprint(max_subarray_sum(nums))\n"
+   ],
+   "final_code": "import sys\n\ndef max_subarray_sum(nums):\n    max_current = max_global = nums[0]\n    for num in nums[1:]:\n        max_current = max(num, max_current + num)\n        if max_current > max_global:\n            max_global = max_current\n    return max_global\n\ninput_line = sys.stdin.read().strip()\nnums = list(map(int, input_line.split()))\nprint(max_subarray_sum(nums))\n",
+   "code_chars": 361,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4840,
+   "completion_tokens": 41,
+   "gen_seconds": 7.72,
+   "success": false,
+   "errors": [
+    "For input:\n1 2 3 4\nThe program printed:\n\nExpected:\n1 3 6 10",
+    "For input:\n1 2 3 4\nThe program printed:\n1\n3\n6\n10\nExpected:\n1 3 6 10",
+    "For input:\n1 2 3 4\nThe program printed:\n1\n3\n6\n10\nExpected:\n1 3 6 10"
+   ],
+   "codes": [
+    "s=0 @n:nums{s+=n s}\n",
+    "s=0 @n:nums{s+=n print(s)}\n",
+    "s=0 @n:nums{s+=n print(s)}\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 106,
+   "completion_tokens": 53,
+   "gen_seconds": 3.25,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nnumbers = list(map(int, input_line.split()))\nrunning_sum = 0\nfor number in numbers:\n    running_sum += number\n    print(running_sum, end=' ')\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nnumbers = list(map(int, input_line.split()))\nrunning_sum = 0\nfor number in numbers:\n    running_sum += number\n    print(running_sum, end=' ')\n",
+   "code_chars": 192,
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5078,
+   "completion_tokens": 105,
+   "gen_seconds": 8.72,
+   "success": false,
+   "errors": [
+    "For input:\n1 4 9 | 2 3 10 12\nruntime error[R0201]: cannot parse \" \" as int\n   in main.lambda19\n   in main",
+    "For input:\n1 4 9 | 2 3 10 12\nruntime error[R0201]: cannot parse \" \" as int\n   in main.lambda19\n   in main",
+    "For input:\n1 4 9 | 2 3 10 12\nruntime error[R0201]: cannot parse \" \" as int\n   in main.lambda19\n   in main"
+   ],
+   "codes": [
+    "nums1,nums2=split(line,\" | \") nums1=nums1|:int nums2=nums2|:int merge(nums1,nums2)\n",
+    "nums1,nums2=split(line,\" | \") nums1=nums1|:int nums2=nums2|:int merge(nums1,nums2)\n",
+    "nums1,nums2=split(line,\" | \") nums1=nums1|:int nums2=nums2|:int merge(nums1,nums2)\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "python",
+   "attempts": 3,
+   "prompt_tokens": 1010,
+   "completion_tokens": 176,
+   "gen_seconds": 10.02,
+   "success": true,
+   "errors": [
+    "For input:\n1 4 9 | 2 3 10 12\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_7j5ctqrd\\prog.py\", line 5, in <module>\n    merged_list = sorted(map(int, list1.split()) + map(int, list2.split()))\n                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~\nTypeError: unsupported operand type(s) for +: 'map' and 'map'",
+    "For input:\n1 4 9 | 2 3 10 12\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\aixllm_7j5ctqrd\\prog.py\", line 5, in <module>\n    merged_list = sorted(map(int, list1.split()) + map(int, list2.split()))\n                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~\nTypeError: unsupported operand type(s) for +: 'map' and 'map'"
+   ],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nmerged_list = sorted(map(int, list1.split()) + map(int, list2.split()))\nprint(' '.join(map(str, merged_list)))\n",
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nmerged_list = sorted(map(int, list1.split()) + map(int, list2.split()))\nprint(' '.join(map(str, merged_list)))\n",
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nmerged_list = sorted(list(map(int, list1.split())) + list(map(int, list2.split())))\nprint(' '.join(map(str, merged_list)))\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nmerged_list = sorted(list(map(int, list1.split())) + list(map(int, list2.split())))\nprint(' '.join(map(str, merged_list)))\n",
+   "code_chars": 212,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "moving_avg",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5108,
+   "completion_tokens": 123,
+   "gen_seconds": 9.1,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:75: expected expression, found `=`. hint: use `==` to compare; `=` is only valid at the start of a statement. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:75: expected expression, found `=`. hint: use `==` to compare; `=` is only valid at the start of a statement. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:75: expected expression, found `=`. hint: use `==` to compare; `=` is only valid at the start of a statement. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "k,*nums=split(line) r=[avg(nums[i:i+k]) @i:0..<len(nums)-k+1]|:int/avg(xs)=sum(xs)/len(xs) r\n",
+    "k,*nums=split(line) r=[avg(nums[i:i+k]) @i:0..<len(nums)-k+1]|:int/avg(xs)=sum(xs)/len(xs) r\n",
+    "k,*nums=split(line) r=[avg(nums[i:i+k]) @i:0..<len(nums)-k+1]|:int/avg(xs)=sum(xs)/len(xs) r\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "moving_avg",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 132,
+   "completion_tokens": 113,
+   "gen_seconds": 4.25,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\nfrom typing import List\n\ndef window_averages(k: int, nums: List[int]) -> List[int]:\n    return [sum(nums[i:i+k]) // k for i in range(len(nums) - k + 1)]\n\ndef main():\n    input_line = sys.stdin.readline().strip()\n    k, *nums = map(int, input_line.split())\n    result = window_averages(k, nums)\n    print(' '.join(map(str, result)))\n\nif __name__ == \"__main__\":\n    main()\n"
+   ],
+   "final_code": "import sys\nfrom typing import List\n\ndef window_averages(k: int, nums: List[int]) -> List[int]:\n    return [sum(nums[i:i+k]) // k for i in range(len(nums) - k + 1)]\n\ndef main():\n    input_line = sys.stdin.readline().strip()\n    k, *nums = map(int, input_line.split())\n    result = window_averages(k, nums)\n    print(' '.join(map(str, result)))\n\nif __name__ == \"__main__\":\n    main()\n",
+   "code_chars": 382,
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "binary_search",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3215,
+   "completion_tokens": 42,
+   "gen_seconds": 5.29,
+   "success": true,
+   "errors": [
+    "error E0303 at 1:20: `bsearch` takes 2 argument(s), got 4. hint: signature: bsearch(a,x)"
+   ],
+   "codes": [
+    "t,*a=split(line) i=bsearch(a,0,len(a)-1,t) i??-1\n",
+    "t,*a=split(line) i=bsearch(a,t) i??-1\n"
+   ],
+   "final_code": "t,*a=split(line) i=bsearch(a,t) i??-1\n",
+   "code_chars": 38,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "binary_search",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 123,
+   "completion_tokens": 34,
+   "gen_seconds": 2.89,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "target, *numbers = map(int, input().split())\nindex = numbers.index(target) if target in numbers else -1\nprint(index)\n"
+   ],
+   "final_code": "target, *numbers = map(int, input().split())\nindex = numbers.index(target) if target in numbers else -1\nprint(index)\n",
+   "code_chars": 117,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "transpose",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5182,
+   "completion_tokens": 168,
+   "gen_seconds": 9.9,
+   "success": false,
+   "errors": [
+    "For input:\n1 2 3;4 5 6\nThe program printed:\n[\"1\", \"4\"];[\" \", \" \"];[\"2\", \"5\"];[\" \", \" \"];[\"3\", \"6\"]\nExpected:\n1 4;2 5;3 6",
+    "For input:\n1 2 3;4 5 6\nThe program printed:\n[ \" 1 \" ,   \" 4 \" ] ; [ \"   \" ,   \"   \" ] ; [ \" 2 \" ,   \" 5 \" ] ; [ \"   \" ,   \"   \" ] ; [ \" 3 \" ,   \" 6 \" ]\nExpected:\n1 4;2 5;3 6",
+    "For input:\n1 2 3;4 5 6\nThe program printed:\n[ \" 1 \" ,   \" 4 \" ] ; [ \"   \" ,   \"   \" ] ; [ \" 2 \" ,   \" 5 \" ] ; [ \"   \" ,   \"   \" ] ; [ \" 3 \" ,   \" 6 \" ]\nExpected:\n1 4;2 5;3 6"
+   ],
+   "codes": [
+    "m=grid(line,\";\") h=len(m) w=len(m[0]) t=fill(w,[]) @i:0..<h @j:0..<w{t[j].push(m[i][j])} join(t,\";\")\n",
+    "m=grid(line,\";\") h=len(m) w=len(m[0]) t=fill(w,[]) @i:0..<h @j:0..<w{t[j].push(m[i][j])} join(t,\";\")|join(_, \" \")\n",
+    "m=grid(line,\";\") h=len(m) w=len(m[0]) t=fill(w,[]) @i:0..<h @j:0..<w{t[j].push(m[i][j])} join(t,\";\")|join(_, \" \")|trim\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "transpose",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 137,
+   "completion_tokens": 116,
+   "gen_seconds": 4.32,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\n# Read input from standard input\ninput_matrix = sys.stdin.read().strip()\n\n# Split the input into rows\nrows = input_matrix.split(';')\n\n# Split each row into numbers and convert them to integers\nmatrix = [list(map(int, row.split())) for row in rows]\n\n# Transpose the matrix\ntransposed_matrix = [list(col) for col in zip(*matrix)]\n\n# Print the transposed matrix in the required format\nprint(';'.join(' '.join(map(str, row)) for row in transposed_matrix))\n"
+   ],
+   "final_code": "import sys\n\n# Read input from standard input\ninput_matrix = sys.stdin.read().strip()\n\n# Split the input into rows\nrows = input_matrix.split(';')\n\n# Split each row into numbers and convert them to integers\nmatrix = [list(map(int, row.split())) for row in rows]\n\n# Transpose the matrix\ntransposed_matrix = [list(col) for col in zip(*matrix)]\n\n# Print the transposed matrix in the required format\nprint(';'.join(' '.join(map(str, row)) for row in transposed_matrix))\n",
+   "code_chars": 464,
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "row_sums",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4893,
+   "completion_tokens": 83,
+   "gen_seconds": 8.27,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:11: unknown variable `c`",
+    "error E0402 at 1:11: unknown variable `c`",
+    "error E0302 at 1:11: operator `+` cannot combine ?3 and str. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "s=0 @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:3]]\n",
+    "s=0 @w:ws{c[w]=0} @w:ws{s+=w[0]*w[1]*w[2]} s\n",
+    "s=0 @w:ws{s+=sum(w)} s\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "row_sums",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 113,
+   "completion_tokens": 52,
+   "gen_seconds": 3.23,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nrows = input_line.split(';')\nrow_sums = [sum(map(int, row.split())) for row in rows]\nprint(' '.join(map(str, row_sums)))\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nrows = input_line.split(';')\nrow_sums = [sum(map(int, row.split())) for row in rows]\nprint(' '.join(map(str, row_sums)))\n",
+   "code_chars": 171,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "word_freq",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1588,
+   "completion_tokens": 36,
+   "gen_seconds": 3.09,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:3]]\n"
+   ],
+   "final_code": "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:3]]\n",
+   "code_chars": 64,
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "word_freq",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 144,
+   "completion_tokens": 64,
+   "gen_seconds": 3.42,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "from collections import Counter\nimport sys\n\ninput_line = sys.stdin.read().strip()\nwords = input_line.split()\nword_counts = Counter(words)\nmost_common_words = word_counts.most_common(3)\n\nfor word, count in most_common_words:\n    print(f\"{word} {count}\")\n"
+   ],
+   "final_code": "from collections import Counter\nimport sys\n\ninput_line = sys.stdin.read().strip()\nwords = input_line.split()\nword_counts = Counter(words)\nmost_common_words = word_counts.most_common(3)\n\nfor word, count in most_common_words:\n    print(f\"{word} {count}\")\n",
+   "code_chars": 253,
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5028,
+   "completion_tokens": 120,
+   "gen_seconds": 8.84,
+   "success": false,
+   "errors": [
+    "For input:\napple avocado banana cherry\nThe program printed:\na 2\nb 1\nc 1\nExpected:\na:2\nb:1\nc:1",
+    "For input:\napple avocado banana cherry\nThe program printed:\na: 2\nb: 1\nc: 1\nExpected:\na:2\nb:1\nc:1",
+    "For input:\napple avocado banana cherry\nThe program printed:\na:2 b:1 c:1\nExpected:\na:2\nb:1\nc:1"
+   ],
+   "codes": [
+    "c=[:] @w:ws{c[w[0]]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])]\n",
+    "c=[:] @w:ws{c[w[0]]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])]|:join(_,\": \")\n",
+    "c=[:] @w:ws{c[w[0]]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])]|:join(_,\":\")\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 134,
+   "completion_tokens": 54,
+   "gen_seconds": 3.23,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "from collections import Counter\n\nwords = input().split()\nfirst_letters = [word[0] for word in words]\nletter_counts = Counter(first_letters)\n\nfor letter, count in sorted(letter_counts.items()):\n    print(f\"{letter}:{count}\")\n"
+   ],
+   "final_code": "from collections import Counter\n\nwords = input().split()\nfirst_letters = [word[0] for word in words]\nletter_counts = Counter(first_letters)\n\nfor letter, count in sorted(letter_counts.items()):\n    print(f\"{letter}:{count}\")\n",
+   "code_chars": 224,
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "median",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4931,
+   "completion_tokens": 123,
+   "gen_seconds": 8.91,
+   "success": false,
+   "errors": [
+    "For input:\n3 1 2\nThe program printed:\n1 1 1\nExpected:\n2",
+    "For input:\n3 1 2\nThe program printed:\n1 1 1\nExpected:\n2",
+    "For input:\n3 1 2\nThe program printed:\n1 1 1\nExpected:\n2"
+   ],
+   "codes": [
+    "nums|sortby(\\x.-x)|:len(nums)%2==0?(nums[len(nums)//2-1]+nums[len(nums)//2])//2:nums[len(nums)//2]\n",
+    "nums|sortby(\\x.-x)|:len(nums)%2==0?(nums[len(nums)//2-1]+nums[len(nums)//2])//2:nums[len(nums)//2]\n",
+    "nums|sortby(\\x.-x)|:len(nums)%2==0?(nums[len(nums)//2-1]+nums[len(nums)//2])//2:nums[len(nums)//2]\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "median",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 109,
+   "completion_tokens": 31,
+   "gen_seconds": 2.8,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\nfrom statistics import median\n\nnumbers = list(map(int, sys.stdin.readline().split()))\nprint(int(median(numbers)))\n"
+   ],
+   "final_code": "import sys\nfrom statistics import median\n\nnumbers = list(map(int, sys.stdin.readline().split()))\nprint(int(median(numbers)))\n",
+   "code_chars": 125,
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "mode",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4873,
+   "completion_tokens": 94,
+   "gen_seconds": 8.14,
+   "success": false,
+   "errors": [
+    "For input:\n1 2 2 3 3\ntimeout: the program ran longer than 60 seconds",
+    "error E0312 at 1:40: cannot index into int",
+    "error E0312 at 1:40: cannot index into int"
+   ],
+   "codes": [
+    "a,b=ints(line) c=[:] @a{c[a]+=1} print(minby(keys(c),\\k.-c[k]))\n",
+    "a,b=ints(line) c=[:] @a{c[a]+=1} print(minby(keys(c),\\k.-c[k])[0])\n",
+    "a,b=ints(line) c=[:] @a{c[a]+=1} print(minby(keys(c),\\k.-c[k])[0])\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "mode",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 106,
+   "completion_tokens": 72,
+   "gen_seconds": 3.53,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "from collections import Counter\n\ninput_values = input().split()\nvalues = [int(val) for val in input_values]\ncounter = Counter(values)\nmost_common = counter.most_common()\nmax_count = most_common[0][1]\nresult = min(val for val, count in most_common if count == max_count)\nprint(result)\n"
+   ],
+   "final_code": "from collections import Counter\n\ninput_values = input().split()\nvalues = [int(val) for val in input_values]\ncounter = Counter(values)\nmost_common = counter.most_common()\nmax_count = most_common[0][1]\nresult = min(val for val, count in most_common if count == max_count)\nprint(result)\n",
+   "code_chars": 284,
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4916,
+   "completion_tokens": 45,
+   "gen_seconds": 7.72,
+   "success": false,
+   "errors": [
+    "error E0212 at 1:16: expected `.` after lambda parameters, found `)`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,",
+    "error E0212 at 1:16: expected `.` after lambda parameters, found `)`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,",
+    "error E0212 at 1:16: expected `.` after lambda parameters, found `)`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,"
+   ],
+   "codes": [
+    "ws|sortby(\\w.\\w)|sortby(\\w)\n",
+    "ws|sortby(\\w.\\w)|sortby(\\w)\n",
+    "ws|sortby(\\w.\\w)|sortby(\\w)\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 107,
+   "completion_tokens": 37,
+   "gen_seconds": 2.97,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\nwords = input().split()\nsorted_words = sorted(words, key=lambda x: (len(x), x))\nprint(' '.join(sorted_words))\n"
+   ],
+   "final_code": "import sys\n\nwords = input().split()\nsorted_words = sorted(words, key=lambda x: (len(x), x))\nprint(' '.join(sorted_words))\n",
+   "code_chars": 122,
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "histogram",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5104,
+   "completion_tokens": 136,
+   "gen_seconds": 9.24,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:21: unknown variable `c`",
+    "error E0302 at 1:13: operator `*` cannot combine [?11] and ?12",
+    "error E0302 at 1:13: operator `*` cannot combine [?11] and ?12"
+   ],
+   "codes": [
+    "nums|:int @i:0..<10{c[i]=0} @n:nums{c[n/10]+=1} [[i,c[i]] @i:0..<10|?c[i]>0]\n",
+    "nums|:int c=[0]*10 @n:nums{c[n/10]+=1} [[i,c[i]] @i:0..<10|?c[i]>0]\n",
+    "nums|:int c=[0]*10 @n:nums{c[n/10]+=1} [[i,c[i]] @i:0..<10|?c[i]>0]\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "histogram",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 167,
+   "completion_tokens": 92,
+   "gen_seconds": 3.89,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.readline().strip()\nnumbers = list(map(int, input_line.split()))\n\nbuckets = [0] * 10\n\nfor number in numbers:\n    bucket_index = number // 10\n    buckets[bucket_index] += 1\n\nfor i in range(10):\n    if buckets[i] > 0:\n        print(f\"{i*10}:{buckets[i]}\")\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.readline().strip()\nnumbers = list(map(int, input_line.split()))\n\nbuckets = [0] * 10\n\nfor number in numbers:\n    bucket_index = number // 10\n    buckets[bucket_index] += 1\n\nfor i in range(10):\n    if buckets[i] > 0:\n        print(f\"{i*10}:{buckets[i]}\")\n",
+   "code_chars": 288,
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "range_stats",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4916,
+   "completion_tokens": 63,
+   "gen_seconds": 7.9,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:54: expected `,` or `]` in array literal, found `max`. expected one of: , ]",
+    "error E0201 at 1:54: expected `,` or `]` in array literal, found `max`. expected one of: , ]",
+    "error E0201 at 1:54: expected `,` or `]` in array literal, found `max`. expected one of: , ]"
+   ],
+   "codes": [
+    "nums|{min=min(nums) max=max(nums) sum=sum(nums) [min max sum]}\n",
+    "nums|{min=min(nums) max=max(nums) sum=sum(nums) [min max sum]}\n",
+    "nums|{min=min(nums) max=max(nums) sum=sum(nums) [min max sum]}\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "range_stats",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 113,
+   "completion_tokens": 55,
+   "gen_seconds": 3.27,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.readline().strip()\nnumbers = list(map(int, input_line.split()))\nmin_num = min(numbers)\nmax_num = max(numbers)\nsum_num = sum(numbers)\nprint(min_num, max_num, sum_num)\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.readline().strip()\nnumbers = list(map(int, input_line.split()))\nmin_num = min(numbers)\nmax_num = max(numbers)\nsum_num = sum(numbers)\nprint(min_num, max_num, sum_num)\n",
+   "code_chars": 201,
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "dot_product",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4985,
+   "completion_tokens": 110,
+   "gen_seconds": 8.69,
+   "success": false,
+   "errors": [
+    "error E0417 at 1:71: built-in `sum` cannot be used as a value. hint: to call it write `sum(..)` with no space before `(`; to pass it as a value wrap it: `\\x.sum(x)`",
+    "error E0303 at 1:71: `sum` called with 0 argument(s). hint: signature: sum([N])->N",
+    "error E0308 at 1:60: expected a number (int or float), found str"
+   ],
+   "codes": [
+    "a,b=split(line,\" |\") a|map(int) b|map(int) a|zip(b)|map(\\x.x[0]*x[1]) sum\n",
+    "a,b=split(line,\" |\") a|map(int) b|map(int) a|zip(b)|map(\\x.x[0]*x[1]) sum()\n",
+    "a,b=split(line,\" |\") a|map(int) b|map(int) a|zip(b)|map(\\x.x[0]*x[1])|sum\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "dot_product",
+   "lang": "python",
+   "attempts": 1,
+   "prompt_tokens": 112,
+   "completion_tokens": 74,
+   "gen_seconds": 3.64,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nlist1 = list(map(int, list1.split()))\nlist2 = list(map(int, list2.split()))\ndot_product = sum(a * b for a, b in zip(list1, list2))\nprint(dot_product)\n"
+   ],
+   "final_code": "import sys\n\ninput_line = sys.stdin.read().strip()\nlist1, list2 = input_line.split(' | ')\nlist1 = list(map(int, list1.split()))\nlist2 = list(map(int, list2.split()))\ndot_product = sum(a * b for a, b in zip(list1, list2))\nprint(dot_product)\n",
+   "code_chars": 239,
+   "cat": "arr",
+   "split": "test"
+  }
+ ]
+}

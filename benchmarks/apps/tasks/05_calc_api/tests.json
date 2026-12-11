@@ -1,0 +1,424 @@
+{
+ "kind": "http",
+ "scenarios": [
+  {
+   "name": "arithmetic",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": 7
+     },
+     "json": {
+      "expr": "1+2*3"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": 9
+     },
+     "json": {
+      "expr": "(1+2)*3"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": 2.5
+     },
+     "json": {
+      "expr": "-4+10/4+4"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": -6
+     },
+     "json": {
+      "expr": " 2 * -3 "
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": -5
+     },
+     "json": {
+      "expr": "-(2+3)"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": 1
+     },
+     "json": {
+      "expr": "10-5-4"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": 2
+     },
+     "json": {
+      "expr": "16/4/2"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": 4.0
+     },
+     "json": {
+      "expr": "1.5+2.5"
+     }
+    }
+   ]
+  },
+  {
+   "name": "errors",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 400,
+     "expect": {
+      "error": "syntax"
+     },
+     "json": {
+      "expr": ""
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 400,
+     "expect": {
+      "error": "syntax"
+     },
+     "json": {
+      "expr": "2+"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 400,
+     "expect": {
+      "error": "syntax"
+     },
+     "json": {
+      "expr": "2 3"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 400,
+     "expect": {
+      "error": "syntax"
+     },
+     "json": {
+      "expr": "(1+2"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 400,
+     "expect": {
+      "error": "syntax"
+     },
+     "json": {
+      "expr": "1+2)"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 400,
+     "expect": {
+      "error": "syntax"
+     },
+     "json": {
+      "expr": "1 $ 2"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 400,
+     "expect": {
+      "error": "syntax"
+     },
+     "json": {
+      "nope": 1
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 400,
+     "expect": {
+      "error": "syntax"
+     },
+     "json": {
+      "expr": 5
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 422,
+     "expect": {
+      "error": "division by zero"
+     },
+     "json": {
+      "expr": "10/(5-5)"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 422,
+     "expect": {
+      "error": "unknown variable"
+     },
+     "json": {
+      "expr": "y+1"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 400,
+     "expect": {
+      "error": "syntax"
+     },
+     "json": {
+      "expr": "y/0 +"
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/history",
+     "status": 200,
+     "expect": []
+    }
+   ]
+  },
+  {
+   "name": "variables",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/vars/x",
+     "status": 200,
+     "expect": {
+      "name": "x",
+      "value": 5
+     },
+     "json": {
+      "value": 5
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": 10
+     },
+     "json": {
+      "expr": "2*x"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/vars/x",
+     "status": 200,
+     "expect": {
+      "value": 2.5
+     },
+     "json": {
+      "value": 2.5
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": 5.0
+     },
+     "json": {
+      "expr": "x+x"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/vars/my_var",
+     "status": 200,
+     "expect": {
+      "name": "my_var",
+      "value": -1
+     },
+     "json": {
+      "value": -1
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "expect": {
+      "result": -2.5
+     },
+     "json": {
+      "expr": "my_var*x"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/vars/z",
+     "status": 400,
+     "expect": {
+      "error": "bad value"
+     },
+     "json": {
+      "value": "1"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/vars/z",
+     "status": 400,
+     "expect": {
+      "error": "bad value"
+     },
+     "json": {
+      "value": true
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 422,
+     "expect": {
+      "error": "unknown variable"
+     },
+     "json": {
+      "expr": "z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "history_limit",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "json": {
+      "expr": "1"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "json": {
+      "expr": "1+1"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "json": {
+      "expr": "3"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 422,
+     "json": {
+      "expr": "1/0"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "json": {
+      "expr": "2*2"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "json": {
+      "expr": "5"
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/eval",
+     "status": 200,
+     "json": {
+      "expr": "6"
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/history",
+     "status": 200,
+     "expect": [
+      {
+       "expr": "1+1",
+       "result": 2
+      },
+      {
+       "expr": "3",
+       "result": 3
+      },
+      {
+       "expr": "2*2",
+       "result": 4
+      },
+      {
+       "expr": "5",
+       "result": 5
+      },
+      {
+       "expr": "6",
+       "result": 6
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

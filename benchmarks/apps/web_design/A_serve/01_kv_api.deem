@@ -1,0 +1,1 @@
+s=[:] h(m,p,q,b)={if(p==["kv"]&&m=="GET"){^[200,["keys":sort(keys(s)),"count":len(s)]]} if(len(p)==2&&p[0]=="kv"){k=p[1] if(m=="PUT"){if("value" in b){n=k in s s[k]=b["value"] ^[n?200:201,["key":k,"value":b["value"]]]} ^err(400,"bad request")} if(k in s){if(m=="GET"){^[200,["key":k,"value":s[k]]]} if(m=="DELETE"){del(s,k) ^[204,""]}}} 0} serve(h)

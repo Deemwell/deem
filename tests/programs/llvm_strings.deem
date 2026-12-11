@@ -1,0 +1,20 @@
+// LLVM path (`deem build --llvm`): strings, files, ASCII and Unicode text
+p="deem_llvm_test.tmp"
+n=50
+write(p,join(0..<n|:"{_},item{_},{_*7%100}","\n")+"\n")
+total=0 cnt=0
+@l:lines(p){f=split(l,",") v=int(f[2]) v>50?{total+=v cnt+=1}}
+print(cnt, total, len(read(p)), lines(p)[3])
+append(p,"tail") print(len(lines(p)), lines(p)[-1], exists(p))
+s="  Héllo, Wörld! abc  "
+print(upper(s), lower(s), trim(s), len(s), len(trim(s)))
+print(s[2], s[3], s[-3], s[2..<7], slice(s,2,7), "abcdef"[1..<4], "abcdef"[-2..<99])
+print(split("a b  c\td",""), split(s,""), split("a,b,,c",","), split("x--y--","--"))
+print(replace("aXbX","X","-"), starts("prefix","pre"), ends("x.deem",".deem"), find("héllo","l"), contains("abc","bc"))
+print(chars("héj"), rev("abc"), ord("A"), chr(98), "ab"+"cd", "b"<"a", "abc"=="abc", min("pear","fig"), max("pear","fig"))
+print(int(" -42 "), int("+7"), float("2.5"), str(3)+str(1.5)+str(true), str([1,2]), str(["a","b"]))
+ws=split("the quick brown fox jumps over the lazy dog","")
+print(sort(ws), ws|:len(_), join(ws|:upper(_),"_"), ws|?len(_)>3, [1,2,3]|join(","), [1.5,2.0]|join(";"))
+t="" @i:0..<5{t+="{i}:"} print(t, len(t))
+print(isdigit("123"), isalpha("ab1"), isupper("AB"), islower("ab"), isspace(" "))
+print(["x","y"], ["q\"uote"], [["a"],["b","c"]], "tab\there")

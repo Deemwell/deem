@@ -1,0 +1,6 @@
+// # Group and count
+// Frequency table and grouping with std/collections.
+#collections
+words=split("to be or not to be","")
+c=counts(words)
+print(top(c,2), group(words,\w.len(w)))

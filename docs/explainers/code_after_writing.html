@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что происходит с кодом</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: a program flows down the page through each compiler stage, every stage shows the same program */
+:root{
+  --bg:#f3f4f7; --panel:#ffffff; --ink:#151a26; --muted:#5c6475; --line:#dcdfe7;
+  --accent:#1f6feb; --accent-soft:#dbe7fd; --hot:#d9480f; --hot-soft:#fde3d6; --ok:#1a7f4b; --ok-soft:#d6f0e1;
+  --display:"Manrope",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f131b; --panel:#171c27; --ink:#e5e9f2; --muted:#98a1b3; --line:#2a3141;
+  --accent:#5b9dff; --accent-soft:#172640; --hot:#ff7a3d; --hot-soft:#3a2418; --ok:#4cc38a; --ok-soft:#133224; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f131b; --panel:#171c27; --ink:#e5e9f2; --muted:#98a1b3; --line:#2a3141;
+  --accent:#5b9dff; --accent-soft:#172640; --hot:#ff7a3d; --hot-soft:#3a2418; --ok:#4cc38a; --ok-soft:#133224; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+header{display:grid;gap:10px;padding:8px 0 24px;border-bottom:1px solid var(--line)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--muted);font-size:19px;max-width:62ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+nav.toc a{font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);padding:5px 11px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{padding:40px 0;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.step{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+button,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:9px;font-weight:600;font-size:15px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:16px;line-height:1.5}
+.err{color:var(--hot);font-family:var(--mono);font-size:14px;min-height:1.4em}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0}
+.callout.hot{border-color:var(--hot);background:var(--hot-soft)}
+/* stage tabs */
+.stages{display:flex;flex-wrap:wrap;gap:8px}
+.stages button{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:14px;padding:8px 12px}
+.stages button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.stages .n{font-family:var(--mono);opacity:.7;margin-right:6px}
+.out{font-family:var(--mono);font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;white-space:pre;min-height:120px}
+.toks{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:14px}
+.tk{border:1px solid var(--line);border-radius:7px;padding:3px 7px;background:var(--panel);display:grid;line-height:1.2}
+.tk small{font-family:var(--body);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tk.num{border-color:var(--accent)} .tk.name{border-color:var(--ok)} .tk.op{border-color:var(--hot)}
+.tree{overflow-x:auto}
+.tree svg text{font-family:var(--mono);font-size:13px;fill:var(--ink)}
+/* vm */
+.vm{display:grid;grid-template-columns:minmax(220px,1.3fr) minmax(150px,.8fr) minmax(150px,.8fr);gap:12px}
+@media (max-width:760px){.vm{grid-template-columns:1fr}}
+.vm .box{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-family:var(--mono);font-size:14px;min-height:150px}
+.vm .box h3{font-family:var(--body);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.ins{padding:1px 6px;border-radius:5px;white-space:pre}
+.ins.cur{background:var(--accent);color:#fff}
+.stackv{display:flex;flex-direction:column-reverse;gap:4px}
+.stackv span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--panel)}
+.console{background:#0d1117;color:#d1e7ff;border-radius:10px;padding:12px;font-family:var(--mono);font-size:14px;min-height:60px;white-space:pre-wrap}
+.stats{display:flex;flex-wrap:wrap;gap:28px}
+.stat{display:grid}
+.stat .n{font-family:var(--display);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+/* cpu */
+.cpu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:640px){.cpu{grid-template-columns:repeat(2,1fr)}}
+.cpu div{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;background:var(--panel);font-size:14px;transition:all .2s}
+.cpu div.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cpu div b{display:block;font-size:15px}
+/* latency */
+.lat{display:grid;gap:8px}
+.lat .r{display:grid;grid-template-columns:170px 1fr 110px;gap:12px;align-items:center;font-size:14px}
+@media (max-width:560px){.lat .r{grid-template-columns:110px 1fr 80px}}
+.lat .bar{height:16px;background:var(--line);border-radius:4px;overflow:hidden}
+.lat .bar i{display:block;height:100%;background:var(--accent)}
+.num{font-variant-numeric:tabular-nums;font-family:var(--mono);text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.tablewrap{overflow-x:auto}
+.foot{color:var(--muted);font-size:14px;padding-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="step">ОБЪЯСНЕНИЕ 2 ИЗ 2</div>
+  <h1>Что происходит с кодом после того, как его написали</h1>
+  <p class="lead">Процессор не понимает ни Python, ни Deem. Он умеет только очень простые действия с числами: сложить, сравнить, прочитать из памяти, перейти. Между текстом программы и этими действиями стоит цепочка преобразований. Ниже — живой мини-компилятор: напишите программу и посмотрите, во что она превращается на каждом этапе.</p>
+  <nav class="toc" aria-label="Разделы">
+    <a href="#lab">1. Живой компилятор</a><a href="#modes">2. Интерпретатор, JIT, компилятор</a><a href="#cpu">3. Процессор</a><a href="#memory">4. Память</a><a href="#joint">5. Стык с ИИ</a>
+  </nav>
+</header>
+
+<section id="lab">
+  <div class="step">ЖИВОЙ КОМПИЛЯТОР</div>
+  <h2>Одна программа, шесть этапов</h2>
+  <p>Язык крошечный: присваивания <span class="mono">x = 2 + 3</span>, арифметика <span class="mono">+ - * / %</span>, скобки и <span class="mono">print(…)</span>. Принцип у настоящих компиляторов тот же, только этапов и правил больше.</p>
+  <div class="card grid2" style="align-items:start">
+    <div style="display:grid;gap:8px">
+      <label for="src" class="small muted">Программа (меняйте как хотите)</label>
+      <textarea id="src" rows="6">a = 2 + 3 * 4
+b = a * 10 - 6
+print(a)
+print(b / 4)</textarea>
+      <div class="err" id="err" role="status"></div>
+      <div class="row small">
+        <label><input type="checkbox" id="opt" checked> оптимизатор (свёртка констант)</label>
+      </div>
+      <div class="row">
+        <button class="ghost" data-ex="0">Пример 1</button>
+        <button class="ghost" data-ex="1">Пример 2</button>
+        <button class="ghost" data-ex="2">С ошибкой</button>
+      </div>
+    </div>
+    <div style="display:grid;gap:10px">
+      <div class="stages" id="tabs" role="tablist"></div>
+      <div id="stageDesc" class="small"></div>
+      <div id="stageOut"></div>
+    </div>
+  </div>
+
+  <div class="card" style="display:grid;gap:12px">
+    <h3>Выполнение по шагам: виртуальная машина интерпретатора</h3>
+    <p class="small muted" style="margin:0">Так работает интерпретатор (CPython, интерпретатор Deem): он читает байткод по одной инструкции и для каждой выполняет кусок своего кода. Нажимайте «Шаг» и следите за стеком и переменными.</p>
+    <div class="row"><button id="vmStep">Шаг</button><button class="ghost" id="vmRun">До конца</button><button class="ghost" id="vmReset">Сначала</button></div>
+    <div class="vm">
+      <div class="box"><h3>Байткод</h3><div id="vmCode"></div></div>
+      <div class="box"><h3>Стек</h3><div class="stackv" id="vmStack"></div></div>
+      <div class="box"><h3>Переменные</h3><div id="vmVars"></div></div>
+    </div>
+    <div class="console" id="vmOut" aria-live="polite"></div>
+    <div class="stats">
+      <div class="stat"><span class="n" id="sBc">0</span><span class="small muted">инструкций байткода</span></div>
+      <div class="stat"><span class="n" id="sInterp">0</span><span class="small muted">≈ команд процессора в интерпретаторе</span></div>
+      <div class="stat"><span class="n" id="sNative">0</span><span class="small muted">≈ команд процессора в машинном коде</span></div>
+    </div>
+    <p class="small muted" style="margin:0">Оценка: в интерпретаторе каждая инструкция байткода стоит десятки команд процессора (прочитать, разобрать, перейти к обработчику, проверить типы), в машинном коде — одну-две. Отсюда разница в скорости в десятки раз на числовых циклах.</p>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="step">РЕЖИМЫ ИСПОЛНЕНИЯ</div>
+  <h2>Интерпретатор, JIT и компилятор: один и тот же код, разная цена</h2>
+  <div class="grid2">
+    <div class="card"><h3>Интерпретатор</h3><p class="small">Программа-посредник читает байткод и выполняет инструкцию за инструкцией. Запускается мгновенно, но каждая операция дорогая. Так работает Python.</p></div>
+    <div class="card"><h3>JIT (компиляция на лету)</h3><p class="small">Во время запуска горячие функции переводятся в машинный код и дальше выполняются напрямую. Так работают Java, JavaScript в браузере и <span class="mono">deem run --jit</span>.</p></div>
+    <div class="card"><h3>Компилятор заранее (AOT)</h3><p class="small">Весь перевод делается до запуска: получается готовый .exe. Сборка долгая (Rust — около 0,6 с на маленькую программу в нашем замере), зато код самый быстрый. Так работают C, Rust и <span class="mono">deem build</span>.</p></div>
+  </div>
+  <div class="card" style="display:grid;gap:12px">
+    <div class="row"><h3 style="margin:0">Реальный замер: метод Монте-Карло, 5 млн точек</h3><span style="flex:1"></span>
+      <label class="small"><input type="checkbox" id="logScale" checked> логарифмическая шкала</label></div>
+    <div class="lat" id="bench"></div>
+    <p class="small muted" style="margin:0">Benchmark B проекта Deem, ноутбук i7-9750H: одна и та же задача, время работы в секундах. Deem JIT быстрее Python в 109 раз, Rust ещё вдвое быстрее.</p>
+  </div>
+</section>
+
+<section id="cpu">
+  <div class="step">ПРОЦЕССОР</div>
+  <h2>Что процессор делает с каждой командой</h2>
+  <p>Машинный код — это числа в памяти. Процессор миллиарды раз в секунду повторяет один цикл: взять команду, понять её, выполнить, записать результат. Современный процессор делает это конвейером: пока одна команда выполняется, следующие уже читаются и разбираются, по 3–4 команды за такт.</p>
+  <div class="card" style="display:grid;gap:12px">
+    <div class="cpu" id="cpuSteps"></div>
+    <div class="out" id="cpuText" style="min-height:70px;white-space:pre-wrap"></div>
+    <div class="row"><button id="cpuNext">Следующий такт</button><span class="small muted" id="cpuInfo"></span></div>
+  </div>
+</section>
+
+<section id="memory">
+  <div class="step">ПАМЯТЬ</div>
+  <h2>Главный тормоз — не вычисления, а ожидание данных</h2>
+  <p>Сложить два числа процессор может примерно за треть наносекунды. А получить число из оперативной памяти — около 100 наносекунд: за это время можно было бы выполнить сотни команд. Поэтому быстрые программы держат данные плотно и рядом (массив чисел подряд), а медленные разбрасывают их по памяти (объекты Python со ссылками).</p>
+  <div class="card lat" id="latency"></div>
+  <div class="callout">Если растянуть 1 наносекунду до 1 секунды: регистр — мгновенно, кэш L1 — 1 секунда, оперативная память — почти 2 минуты, SSD — около суток, сеть до другого континента — 5 лет.</div>
+</section>
+
+<section id="joint">
+  <div class="step">СТЫК ДВУХ МИРОВ</div>
+  <h2>Где теряется эффективность между ИИ и компьютером</h2>
+  <div class="tablewrap card">
+  <table>
+    <thead><tr><th>Этап</th><th>Что происходит</th><th>Где потери</th></tr></thead>
+    <tbody>
+      <tr><td>ИИ пишет код</td><td>Модель выдаёт программу токен за токеном, каждый — полный прогон всех весов</td><td>Печатаются и предсказуемые части, которые машина могла бы вывести сама</td></tr>
+      <tr><td>Лексер и парсер</td><td>Текст снова режется на токены и собирается в дерево</td><td>Модель «знала» структуру программы, но передала её плоским текстом, и компилятор восстанавливает её заново</td></tr>
+      <tr><td>Проверка типов</td><td>Компилятор выводит, где число, где строка, где массив</td><td>Ошибки находятся только после того, как весь текст уже написан и оплачен</td></tr>
+      <tr><td>Оптимизатор</td><td>Свёртка констант, вынос из циклов, выбор структур данных</td><td>Работает по шаблонам: не знает замысла, поэтому сохраняет и неудачный алгоритм</td></tr>
+      <tr><td>Исполнение</td><td>Машинный код на процессоре, данные из памяти</td><td>Интерпретация и разбросанные данные стоят в десятки раз больше самих вычислений</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout hot">Мысль на будущее: сегодня ИИ и компилятор общаются через самый бедный канал — плоский текст. ИИ знает замысел, но печатает буквы; компилятор знает машину, но восстанавливает замысел по буквам. Решение «на стыке» — канал, по которому ИИ передаёт сразу структуру и решения (что считать, какой алгоритм, какие гарантии), а компилятор сам выбирает оптимальное исполнение.</div>
+</section>
+
+<div class="foot">Цифры скорости — Benchmark B проекта Deem (benchmarks/results/execution.md). Задержки памяти — типичные значения для современных настольных процессоров. Мини-компилятор работает прямо в странице и устроен как упрощённая версия настоящего.</div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const examples=["a = 2 + 3 * 4\nb = a * 10 - 6\nprint(a)\nprint(b / 4)","x = 7\ny = x * x + 2 * x + 1\nprint(y)\nprint((y - 1) % 5)","a = 2 + * 3\nprint(a)"];
+/* ---------- lexer ---------- */
+function lex(src){
+  const out=[];let i=0,line=1;
+  while(i<src.length){const c=src[i];
+    if(c==="\n"){out.push({t:"nl",v:"⏎",line});line++;i++;continue;}
+    if(/\s/.test(c)){i++;continue;}
+    if(/\d/.test(c)){let j=i;while(j<src.length&&/\d/.test(src[j]))j++;out.push({t:"num",v:src.slice(i,j),line});i=j;continue;}
+    if(/[A-Za-z_]/.test(c)){let j=i;while(j<src.length&&/\w/.test(src[j]))j++;out.push({t:"name",v:src.slice(i,j),line});i=j;continue;}
+    if("+-*/%=()".includes(c)){out.push({t:"op",v:c,line});i++;continue;}
+    throw {msg:`строка ${line}: непонятный символ «${c}»`,stage:"lex"};
+  }
+  return out;
+}
+/* ---------- parser ---------- */
+function parse(toks){
+  let p=0;const peek=()=>toks[p],next=()=>toks[p++];
+  const need=(v)=>{const t=next();if(!t||t.v!==v)throw {msg:`строка ${t?t.line:"конец"}: ожидалось «${v}», а стоит «${t?t.v:"конец текста"}»`,stage:"parse"};};
+  function primary(){const t=next();
+    if(!t)throw {msg:"неожиданный конец выражения",stage:"parse"};
+    if(t.t==="num")return {k:"num",v:+t.v};
+    if(t.t==="name")return {k:"var",v:t.v,line:t.line};
+    if(t.v==="("){const e=expr();need(")");return e;}
+    if(t.v==="-")return {k:"bin",op:"-",l:{k:"num",v:0},r:primary()};
+    throw {msg:`строка ${t.line}: здесь должно быть число, имя или «(», а стоит «${t.v}»`,stage:"parse"};}
+  function term(){let l=primary();while(peek()&&["*","/","%"].includes(peek().v)){const op=next().v;l={k:"bin",op,l,r:primary()};}return l;}
+  function expr(){let l=term();while(peek()&&["+","-"].includes(peek().v)){const op=next().v;l={k:"bin",op,l,r:term()};}return l;}
+  const prog=[];
+  while(p<toks.length){
+    if(peek().t==="nl"){p++;continue;}
+    const t=peek();
+    if(t.t==="name"&&t.v==="print"){next();need("(");const e=expr();need(")");prog.push({k:"print",e});}
+    else if(t.t==="name"&&toks[p+1]&&toks[p+1].v==="="){next();next();prog.push({k:"set",name:t.v,e:expr()});}
+    else throw {msg:`строка ${t.line}: инструкция должна быть «имя = выражение» или «print(…)»`,stage:"parse"};
+    if(peek()&&peek().t!=="nl")throw {msg:`строка ${peek().line}: лишнее «${peek().v}» в конце инструкции`,stage:"parse"};
+  }
+  return prog;
+}
+/* ---------- checker ---------- */
+function check(prog){const known=new Set();
+  const walk=e=>{if(e.k==="var"&&!known.has(e.v))throw {msg:`строка ${e.line}: переменная «${e.v}» ещё не определена`,stage:"check"};if(e.k==="bin"){walk(e.l);walk(e.r);}};
+  prog.forEach(s=>{walk(s.e);if(s.k==="set")known.add(s.name);});}
+/* ---------- optimizer: constant folding + propagation ---------- */
+const ops={"+":(a,b)=>a+b,"-":(a,b)=>a-b,"*":(a,b)=>a*b,"/":(a,b)=>b===0?NaN:Math.floor(a/b),"%":(a,b)=>b===0?NaN:((a%b)+b)%b};
+function fold(prog){const env={};let saved=0;
+  const f=e=>{if(e.k==="var"&&e.v in env){saved++;return {k:"num",v:env[e.v]};}
+    if(e.k==="bin"){const l=f(e.l),r=f(e.r);if(l.k==="num"&&r.k==="num"){const v=ops[e.op](l.v,r.v);if(!Number.isNaN(v)){saved++;return {k:"num",v};}}return {...e,l,r};}return e;};
+  const out=prog.map(s=>{const e=f(s.e);if(s.k==="set"&&e.k==="num")env[s.name]=e.v;return {...s,e};});
+  return {prog:out,saved};}
+/* ---------- codegen ---------- */
+function bytecode(prog){const code=[];
+  const g=e=>{if(e.k==="num")code.push(["PUSH",e.v]);else if(e.k==="var")code.push(["LOAD",e.v]);else{g(e.l);g(e.r);code.push([{"+":"ADD","-":"SUB","*":"MUL","/":"DIV","%":"MOD"}[e.op]]);}};
+  prog.forEach(s=>{g(s.e);code.push(s.k==="set"?["STORE",s.name]:["PRINT"]);});return code;}
+function machine(prog){const L=[];let r=0;const slot={};
+  const g=e=>{const reg="r"+(r++%6);
+    if(e.k==="num"){L.push(`mov   ${reg}, ${e.v}`);return reg;}
+    if(e.k==="var"){L.push(`mov   ${reg}, [${e.v}]`);return reg;}
+    const a=g(e.l),b=g(e.r);
+    const m={"+":"add","-":"sub","*":"imul"}[e.op];
+    if(m){L.push(`${m.padEnd(5)} ${a}, ${b}`);return a;}
+    L.push(`mov   rax, ${a}`,`cqo`,`idiv  ${b}`+(e.op==="%"?"        ; остаток в rdx":"        ; частное в rax"));
+    L.push(`mov   ${a}, ${e.op==="%"?"rdx":"rax"}`);return a;};
+  prog.forEach(s=>{const x=g(s.e);if(s.k==="set")L.push(`mov   [${s.name}], ${x}`);else L.push(`mov   rdi, ${x}`,`call  print_int`);});
+  return L;}
+/* ---------- tree drawing ---------- */
+function drawTree(prog){
+  const nodes=[];let xi=0;
+  function lay(e,d){const n={label:e.k==="num"?String(e.v):e.k==="var"?e.v:e.k==="bin"?e.op:e.k==="set"?e.name+" =":"print",d,kids:[]};
+    const kids=e.k==="bin"?[e.l,e.r]:(e.k==="set"||e.k==="print")?[e.e]:[];
+    n.kids=kids.map(k=>lay(k,d+1));
+    if(!n.kids.length)n.x=xi++;else n.x=(n.kids[0].x+n.kids[n.kids.length-1].x)/2;
+    nodes.push(n);return n;}
+  const roots=prog.map(s=>{const r=lay(s,1);xi+=0.6;return r;});
+  const W=Math.max(1,xi)*54+40,maxD=Math.max(1,...nodes.map(n=>n.d));const H=maxD*62+30;
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Дерево разбора">`;
+  const px=n=>n.x*54+30,py=n=>n.d*62-30;
+  nodes.forEach(n=>n.kids.forEach(k=>{s+=`<line x1="${px(n)}" y1="${py(n)+12}" x2="${px(k)}" y2="${py(k)-12}" stroke="var(--muted)"/>`;}));
+  nodes.forEach(n=>{const leaf=!n.kids.length;const w=Math.max(30,n.label.length*8+14);
+    s+=`<rect x="${px(n)-w/2}" y="${py(n)-13}" width="${w}" height="26" rx="7" fill="${n.d===1?"var(--accent)":leaf?"var(--panel)":"var(--hot-soft)"}" stroke="${n.d===1?"var(--accent)":"var(--line)"}"/>`;
+    s+=`<text x="${px(n)}" y="${py(n)+4}" text-anchor="middle" ${n.d===1?'style="fill:#fff;font-weight:700"':""}>${n.label}</text>`;});
+  return s+"</svg>";}
+/* ---------- stages ---------- */
+const stageInfo=[
+ ["Текст","Для компьютера программа — просто строка символов. Здесь ещё нет ни чисел, ни операций."],
+ ["Лексер","Строка режется на токены: числа, имена, знаки. Пробелы выбрасываются. Так же поступает и ИИ, только словарь у него другой."],
+ ["Парсер","Из плоского списка токенов строится дерево: что с чем складывается и в каком порядке. Здесь учитывается, что * сильнее +."],
+ ["Оптимизатор","Компилятор вычисляет всё, что можно вычислить заранее. Если значение известно до запуска, программа его просто подставит."],
+ ["Байткод","Дерево превращается в плоский список простых команд для виртуальной машины со стеком. Так выглядит то, что исполняет CPython."],
+ ["Машинный код","Команды процессора x86-64 с регистрами. Это то, во что превращают программу Rust, C и JIT Deem."]];
+let cur=1, state=null;
+const tabs=$("#tabs");
+stageInfo.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.innerHTML=`<span class="n">${i+1}</span>${s[0]}`;b.onclick=()=>{cur=i;renderStage();};tabs.appendChild(b);});
+function compile(){
+  const src=$("#src").value;const r={src};
+  try{r.toks=lex(src);r.ast=parse(r.toks);check(r.ast);
+    if($("#opt").checked){const f=fold(r.ast);r.opt=f.prog;r.saved=f.saved;}else{r.opt=r.ast;r.saved=0;}
+    r.bc=bytecode(r.opt);r.mc=machine(r.opt);r.err=null;}
+  catch(e){if(e&&e.msg)r.err=e;else throw e;}
+  return r;}
+function renderStage(){
+  [...tabs.children].forEach((b,i)=>{b.classList.toggle("on",i===cur);b.setAttribute("aria-selected",i===cur);});
+  $("#stageDesc").innerHTML=`<b>${stageInfo[cur][0]}.</b> ${stageInfo[cur][1]}`;
+  const o=$("#stageOut");const s=state;
+  if(s.err){const failAt={lex:1,parse:2,check:2}[s.err.stage];
+    if(cur>=failAt&&cur>0){o.innerHTML=`<div class="callout hot small">Компиляция остановилась на этапе «${stageInfo[failAt][0]}${s.err.stage==="check"?" (проверка имён)":""}»: ${s.err.msg}. Дальше программа не идёт: так компилятор ловит ошибку до запуска.</div>`;return;}}
+  if(cur===0){o.innerHTML=`<div class="out">${s.src.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</div><p class="small muted" style="margin:6px 0 0">${s.src.length} символов</p>`;}
+  if(cur===1){o.innerHTML=`<div class="toks">${s.toks.map(t=>`<span class="tk ${t.t}"><small>${{num:"число",name:"имя",op:"знак",nl:"конец строки"}[t.t]}</small>${t.v}</span>`).join("")}</div><p class="small muted" style="margin:6px 0 0">${s.toks.length} токенов</p>`;}
+  if(cur===2){o.innerHTML=`<div class="tree">${drawTree(s.ast)}</div>`;}
+  if(cur===3){o.innerHTML=$("#opt").checked?`<div class="tree">${drawTree(s.opt)}</div><p class="small" style="margin:6px 0 0">Вычислено заранее: <b>${s.saved}</b> операций и подстановок. ${s.saved?"Этих действий при запуске не будет.":"В этой программе нечего вычислять заранее."}</p>`:`<p class="small muted">Оптимизатор выключен (галочка слева): программа пойдёт дальше как есть.</p>`;}
+  if(cur===4){o.innerHTML=`<div class="out">${s.bc.map((c,i)=>`${String(i).padStart(2)}  ${c[0].padEnd(6)}${c[1]!==undefined?c[1]:""}`).join("\n")}</div>`;}
+  if(cur===5){o.innerHTML=`<div class="out">${s.mc.join("\n")}</div><p class="small muted" style="margin:6px 0 0">Упрощённый ассемблер x86-64. Каждая строка — одна команда процессора; по-настоящему это несколько байт чисел.</p>`;}
+}
+/* ---------- VM ---------- */
+let vm;
+function vmReset(){vm={pc:0,stack:[],vars:{},out:[],done:false};renderVm();}
+function vmStep(){if(!state||state.err||vm.done)return;const c=state.bc[vm.pc];if(!c){vm.done=true;renderVm();return;}
+  const [op,arg]=c;
+  if(op==="PUSH")vm.stack.push(arg);else if(op==="LOAD")vm.stack.push(vm.vars[arg]);
+  else if(op==="STORE")vm.vars[arg]=vm.stack.pop();else if(op==="PRINT")vm.out.push(String(vm.stack.pop()));
+  else{const b=vm.stack.pop(),a=vm.stack.pop();const v=ops[{ADD:"+",SUB:"-",MUL:"*",DIV:"/",MOD:"%"}[op]](a,b);if(Number.isNaN(v)){vm.out.push("ошибка: деление на ноль");vm.done=true;renderVm();return;}vm.stack.push(v);}
+  vm.pc++;if(vm.pc>=state.bc.length)vm.done=true;renderVm();}
+function renderVm(){
+  if(!state||state.err){$("#vmCode").innerHTML='<span class="muted">исправьте ошибку в программе</span>';$("#vmStack").innerHTML="";$("#vmVars").innerHTML="";$("#vmOut").textContent="";["#sBc","#sInterp","#sNative"].forEach(i=>$(i).textContent="—");return;}
+  $("#vmCode").innerHTML=state.bc.map((c,i)=>`<div class="ins${i===vm.pc&&!vm.done?" cur":""}">${String(i).padStart(2)}  ${c[0].padEnd(6)}${c[1]!==undefined?c[1]:""}</div>`).join("");
+  $("#vmStack").innerHTML=vm.stack.map(v=>`<span>${v}</span>`).join("")||'<span class="muted" style="border:none;background:none">пусто</span>';
+  $("#vmVars").innerHTML=Object.entries(vm.vars).map(([k,v])=>`<div>${k} = <b>${v}</b></div>`).join("")||'<span class="muted">пока нет</span>';
+  $("#vmOut").textContent=vm.out.length?vm.out.join("\n"):"› вывод программы появится здесь";
+  $("#sBc").textContent=state.bc.length;$("#sInterp").textContent=state.bc.length*40;$("#sNative").textContent=state.mc.length;
+  $("#vmStep").disabled=vm.done;$("#vmRun").disabled=vm.done;}
+$("#vmStep").onclick=vmStep;$("#vmRun").onclick=()=>{let k=0;while(!vm.done&&k++<10000)vmStep();};$("#vmReset").onclick=vmReset;
+function all(){state=compile();$("#err").textContent=state.err?"Ошибка: "+state.err.msg:"";renderStage();vmReset();}
+$("#src").addEventListener("input",all);$("#opt").addEventListener("change",all);
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("#src").value=examples[+b.dataset.ex];all();});
+all();
+
+/* ---------- benchmark bars ---------- */
+const bench=[["Python 3.12",4.889],["Deem интерпретатор",0.926],["Deem JIT",0.045],["Deem AOT",0.033],["Rust -O",0.022]];
+function renderBench(){const log=$("#logScale").checked;const mx=Math.max(...bench.map(b=>b[1]));
+  const sc=v=>log?(Math.log10(v/0.01)/Math.log10(mx/0.01)):v/mx;
+  $("#bench").innerHTML=bench.map(([n,v])=>`<div class="r"><span>${n}</span><span class="bar"><i style="width:${Math.max(1,sc(v)*100).toFixed(1)}%;background:${n.startsWith("Python")?"var(--hot)":n.startsWith("Rust")?"var(--ok)":"var(--accent)"}"></i></span><span class="num">${v} с</span></div>`).join("");}
+$("#logScale").onchange=renderBench;renderBench();
+
+/* ---------- CPU cycle ---------- */
+const cyc=[["Выборка","fetch","Процессор берёт из памяти (из кэша команд) следующую команду по адресу в счётчике команд:\nадрес 0x401020 → байты 48 01 D8"],
+ ["Декодирование","decode","Байты 48 01 D8 расшифровываются: это «add rax, rbx» — сложить два регистра."],
+ ["Выполнение","execute","Арифметический блок складывает числа из регистров rax = 14 и rbx = 6. На это уходит один такт, около 0,3 нс на частоте 3 ГГц."],
+ ["Запись","write-back","Результат 20 записывается в регистр rax, счётчик команд сдвигается на следующую команду. И снова выборка."]];
+let ci=-1,ticks=0;
+function renderCpu(){$("#cpuSteps").innerHTML=cyc.map((c,i)=>`<div class="${i===ci?"on":""}"><b>${c[0]}</b><span class="small">${c[1]}</span></div>`).join("");
+  $("#cpuText").textContent=ci<0?"Нажмите «Следующий такт».":cyc[ci][2];$("#cpuInfo").textContent=ticks?`тактов: ${ticks}; реальный процессор делает ~3 000 000 000 в секунду`:"";}
+$("#cpuNext").onclick=()=>{ci=(ci+1)%cyc.length;ticks++;renderCpu();};renderCpu();
+
+/* ---------- latency ---------- */
+const lat=[["Регистр",0.3],["Кэш L1",1],["Кэш L2",4],["Кэш L3",15],["Оперативная память",100],["SSD",80000],["Сеть, другой континент",150000000]];
+const mxl=Math.log10(lat[lat.length-1][1]/0.1);
+$("#latency").innerHTML=lat.map(([n,v])=>`<div class="r"><span>${n}</span><span class="bar"><i style="width:${(Math.log10(v/0.1)/mxl*100).toFixed(1)}%"></i></span><span class="num">${v<1000?v+" нс":v<1e6?(v/1000)+" мкс":(v/1e6)+" мс"}</span></div>`).join("")+`<p class="small muted" style="margin:4px 0 0">Шкала логарифмическая: каждый шаг вправо — примерно в 10 раз дольше.</p>`;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+// # Command-line arguments and timing
+// `args()` gives [str] after `--`; `time()` is wall-clock seconds.
+a=args() t=time()
+n=len(a)>0?int(a[0])??10:10
+s=0 @i:0..<n{s+=i}
+print(s, time()-t>=0.0)

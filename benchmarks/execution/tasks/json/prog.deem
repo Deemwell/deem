@@ -1,0 +1,6 @@
+n=30000
+s="["+join(0..<n|:"{\"id\":{_},\"name\":\"item{_}\",\"price\":{_%100}.5,\"tags\":[\"a\",\"b\"]}",",")+"]"
+data=json(s)
+total=data|:float(_.price)|sum
+cnt=len(data|?int(_.id)%3==0)
+print(len(data), total, cnt, str(data[123].name))

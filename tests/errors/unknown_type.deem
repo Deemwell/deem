@@ -1,0 +1,2 @@
+// expect: E0301
+f(x:i64)=x print(f(1))

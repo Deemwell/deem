@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" font-family="sans-serif" font-size="11">
+<text x="70" y="20" font-size="14">Speed-up vs Python (log scale, higher is better)</text>
+<line x1="70" x2="960" y1="317.4" y2="317.4" stroke="#ddd"/><text x="62" y="321.4" text-anchor="end">0.1x</text>
+<line x1="70" x2="960" y1="242.4" y2="242.4" stroke="#ddd"/><text x="62" y="246.4" text-anchor="end">1x</text>
+<line x1="70" x2="960" y1="167.4" y2="167.4" stroke="#ddd"/><text x="62" y="171.4" text-anchor="end">10x</text>
+<line x1="70" x2="960" y1="92.4" y2="92.4" stroke="#ddd"/><text x="62" y="96.4" text-anchor="end">100x</text>
+<rect x="74.9" y="242.4" width="8.9" height="0.0" fill="#7f7f7f"><title>fib Python 3.12: 1.00x</title></rect>
+<rect x="84.8" y="242.4" width="8.9" height="18.4" fill="#c6dbef"><title>fib AIX interp -O0: 0.57x</title></rect>
+<rect x="94.7" y="106.7" width="8.9" height="135.8" fill="#6baed6"><title>fib AIX interp -O2: 64.57x</title></rect>
+<rect x="104.6" y="109.6" width="8.9" height="132.8" fill="#9ecae1"><title>fib AIX JIT: 58.94x</title></rect>
+<rect x="114.5" y="97.0" width="8.9" height="145.4" fill="#2171b5"><title>fib AIX AOT: 86.82x</title></rect>
+<rect x="124.4" y="99.8" width="8.9" height="142.7" fill="#08306b"><title>fib AIX LLVM: 79.81x</title></rect>
+<rect x="134.3" y="117.1" width="8.9" height="125.3" fill="#e6550d"><title>fib Rust (rustc -O): 46.90x</title></rect>
+<text x="114.5" y="356" text-anchor="middle">fib</text>
+<rect x="163.9" y="242.4" width="8.9" height="0.0" fill="#7f7f7f"><title>sort Python 3.12: 1.00x</title></rect>
+<rect x="173.8" y="187.8" width="8.9" height="54.7" fill="#c6dbef"><title>sort AIX interp -O0: 5.36x</title></rect>
+<rect x="183.7" y="171.2" width="8.9" height="71.2" fill="#6baed6"><title>sort AIX interp -O2: 8.90x</title></rect>
+<rect x="193.6" y="147.0" width="8.9" height="95.4" fill="#9ecae1"><title>sort AIX JIT: 18.70x</title></rect>
+<rect x="203.5" y="142.8" width="8.9" height="99.7" fill="#2171b5"><title>sort AIX AOT: 21.32x</title></rect>
+<rect x="213.4" y="140.2" width="8.9" height="102.2" fill="#08306b"><title>sort AIX LLVM: 23.07x</title></rect>
+<rect x="223.3" y="129.6" width="8.9" height="112.8" fill="#e6550d"><title>sort Rust (rustc -O): 31.91x</title></rect>
+<text x="203.5" y="356" text-anchor="middle">sort</text>
+<rect x="252.9" y="242.4" width="8.9" height="0.0" fill="#7f7f7f"><title>matmul Python 3.12: 1.00x</title></rect>
+<rect x="262.8" y="235.2" width="8.9" height="7.2" fill="#c6dbef"><title>matmul AIX interp -O0: 1.25x</title></rect>
+<rect x="272.7" y="228.1" width="8.9" height="14.4" fill="#6baed6"><title>matmul AIX interp -O2: 1.55x</title></rect>
+<rect x="282.6" y="157.0" width="8.9" height="85.4" fill="#9ecae1"><title>matmul AIX JIT: 13.76x</title></rect>
+<rect x="312.3" y="131.3" width="8.9" height="111.1" fill="#e6550d"><title>matmul Rust (rustc -O): 30.29x</title></rect>
+<text x="292.5" y="356" text-anchor="middle">matmul</text>
+<rect x="341.9" y="242.4" width="8.9" height="0.0" fill="#7f7f7f"><title>primes Python 3.12: 1.00x</title></rect>
+<rect x="351.8" y="237.2" width="8.9" height="5.3" fill="#c6dbef"><title>primes AIX interp -O0: 1.18x</title></rect>
+<rect x="361.7" y="227.9" width="8.9" height="14.5" fill="#6baed6"><title>primes AIX interp -O2: 1.56x</title></rect>
+<rect x="371.6" y="124.8" width="8.9" height="117.6" fill="#9ecae1"><title>primes AIX JIT: 36.98x</title></rect>
+<rect x="381.5" y="157.4" width="8.9" height="85.0" fill="#2171b5"><title>primes AIX AOT: 13.61x</title></rect>
+<rect x="391.4" y="120.8" width="8.9" height="121.6" fill="#08306b"><title>primes AIX LLVM: 41.85x</title></rect>
+<rect x="401.3" y="98.9" width="8.9" height="143.6" fill="#e6550d"><title>primes Rust (rustc -O): 82.08x</title></rect>
+<text x="381.5" y="356" text-anchor="middle">primes</text>
+<rect x="430.9" y="242.4" width="8.9" height="0.0" fill="#7f7f7f"><title>json Python 3.12: 1.00x</title></rect>
+<rect x="440.8" y="217.1" width="8.9" height="25.3" fill="#c6dbef"><title>json AIX interp -O0: 2.17x</title></rect>
+<rect x="450.7" y="216.7" width="8.9" height="25.7" fill="#6baed6"><title>json AIX interp -O2: 2.20x</title></rect>
+<rect x="460.6" y="217.7" width="8.9" height="24.7" fill="#9ecae1"><title>json AIX JIT: 2.13x</title></rect>
+<text x="470.5" y="356" text-anchor="middle">json</text>
+<rect x="519.9" y="242.4" width="8.9" height="0.0" fill="#7f7f7f"><title>array Python 3.12: 1.00x</title></rect>
+<rect x="529.8" y="242.4" width="8.9" height="17.5" fill="#c6dbef"><title>array AIX interp -O0: 0.58x</title></rect>
+<rect x="539.7" y="238.2" width="8.9" height="4.2" fill="#6baed6"><title>array AIX interp -O2: 1.14x</title></rect>
+<rect x="549.6" y="163.3" width="8.9" height="79.1" fill="#9ecae1"><title>array AIX JIT: 11.35x</title></rect>
+<rect x="579.3" y="156.5" width="8.9" height="85.9" fill="#e6550d"><title>array Rust (rustc -O): 13.99x</title></rect>
+<text x="559.5" y="356" text-anchor="middle">array</text>
+<rect x="608.9" y="242.4" width="8.9" height="0.0" fill="#7f7f7f"><title>file Python 3.12: 1.00x</title></rect>
+<rect x="618.8" y="211.7" width="8.9" height="30.7" fill="#c6dbef"><title>file AIX interp -O0: 2.57x</title></rect>
+<rect x="628.7" y="207.5" width="8.9" height="35.0" fill="#6baed6"><title>file AIX interp -O2: 2.93x</title></rect>
+<rect x="638.6" y="205.9" width="8.9" height="36.5" fill="#9ecae1"><title>file AIX JIT: 3.07x</title></rect>
+<rect x="668.3" y="188.5" width="8.9" height="53.9" fill="#e6550d"><title>file Rust (rustc -O): 5.23x</title></rect>
+<text x="648.5" y="356" text-anchor="middle">file</text>
+<rect x="697.9" y="242.4" width="8.9" height="0.0" fill="#7f7f7f"><title>strings Python 3.12: 1.00x</title></rect>
+<rect x="707.8" y="230.8" width="8.9" height="11.6" fill="#c6dbef"><title>strings AIX interp -O0: 1.43x</title></rect>
+<rect x="717.7" y="228.0" width="8.9" height="14.4" fill="#6baed6"><title>strings AIX interp -O2: 1.55x</title></rect>
+<rect x="727.6" y="228.4" width="8.9" height="14.0" fill="#9ecae1"><title>strings AIX JIT: 1.54x</title></rect>
+<rect x="757.3" y="208.6" width="8.9" height="33.8" fill="#e6550d"><title>strings Rust (rustc -O): 2.82x</title></rect>
+<text x="737.5" y="356" text-anchor="middle">strings</text>
+<rect x="786.9" y="242.4" width="8.9" height="0.0" fill="#7f7f7f"><title>montecarlo Python 3.12: 1.00x</title></rect>
+<rect x="796.8" y="209.1" width="8.9" height="33.3" fill="#c6dbef"><title>montecarlo AIX interp -O0: 2.78x</title></rect>
+<rect x="806.7" y="189.1" width="8.9" height="53.3" fill="#6baed6"><title>montecarlo AIX interp -O2: 5.14x</title></rect>
+<rect x="816.6" y="85.4" width="8.9" height="157.1" fill="#9ecae1"><title>montecarlo AIX JIT: 124.20x</title></rect>
+<rect x="826.5" y="80.6" width="8.9" height="161.8" fill="#2171b5"><title>montecarlo AIX AOT: 143.85x</title></rect>
+<rect x="836.4" y="69.3" width="8.9" height="173.1" fill="#08306b"><title>montecarlo AIX LLVM: 203.33x</title></rect>
+<rect x="846.3" y="67.8" width="8.9" height="174.7" fill="#e6550d"><title>montecarlo Rust (rustc -O): 213.23x</title></rect>
+<text x="826.5" y="356" text-anchor="middle">montecarlo</text>
+<rect x="875.9" y="242.4" width="8.9" height="0.0" fill="#7f7f7f"><title>parallel Python 3.12: 1.00x</title></rect>
+<rect x="885.8" y="170.8" width="8.9" height="71.6" fill="#c6dbef"><title>parallel AIX interp -O0: 9.02x</title></rect>
+<rect x="895.7" y="160.6" width="8.9" height="81.8" fill="#6baed6"><title>parallel AIX interp -O2: 12.33x</title></rect>
+<rect x="905.6" y="89.5" width="8.9" height="152.9" fill="#9ecae1"><title>parallel AIX JIT: 109.22x</title></rect>
+<rect x="935.3" y="76.1" width="8.9" height="166.3" fill="#e6550d"><title>parallel Rust (rustc -O): 165.18x</title></rect>
+<rect x="945.2" y="214.2" width="8.9" height="28.2" fill="#7f7f7f"><title>parallel AIX interp -O2 --no-par: 2.38x</title></rect>
+<text x="915.5" y="356" text-anchor="middle">parallel</text>
+<rect x="70" y="400" width="12" height="12" fill="#7f7f7f"/><text x="86" y="410">Python 3.12</text>
+<rect x="200" y="400" width="12" height="12" fill="#c6dbef"/><text x="216" y="410">AIX interp -O0</text>
+<rect x="330" y="400" width="12" height="12" fill="#6baed6"/><text x="346" y="410">AIX interp -O2</text>
+<rect x="460" y="400" width="12" height="12" fill="#9ecae1"/><text x="476" y="410">AIX JIT</text>
+<rect x="590" y="400" width="12" height="12" fill="#2171b5"/><text x="606" y="410">AIX AOT</text>
+<rect x="720" y="400" width="12" height="12" fill="#08306b"/><text x="736" y="410">AIX LLVM</text>
+<rect x="850" y="400" width="12" height="12" fill="#e6550d"/><text x="866" y="410">Rust (rustc -O)</text>
+<rect x="980" y="400" width="12" height="12" fill="#7f7f7f"/><text x="996" y="410">AIX interp -O2 --no-par</text>
+</svg>

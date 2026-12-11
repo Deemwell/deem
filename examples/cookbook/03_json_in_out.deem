@@ -1,0 +1,6 @@
+// # JSON in, JSON out
+// Parse with `json`, access with `.field`, serialise structs/maps with `tojson`.
+R{count:int,total:float}
+d=json('{"items":[{"price":2.5},{"price":4.0}]}')
+prices=d.items|:float(_.price)
+print(tojson(R(len(prices),sum(prices))))

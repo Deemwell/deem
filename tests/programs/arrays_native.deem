@@ -1,0 +1,16 @@
+// array code that runs natively under --jit (int/float/bool arrays)
+sieve(n)={p=fill(n+1,true) p[0]=false p[1]=false i=2 @i*i<=n{p[i]?{j=i*i @j<=n{p[j]=false j+=i}} i+=1} c=0 @k:0..<n+1{p[k]?c+=1} c}
+prefix(xs)={o=[] s=0 @x:xs{s+=x o+=[s]} o}
+scale(xs,k)={ys=xs @i:0..<len(ys){ys[i]=ys[i]*k} ys}
+rev2(xs)={n=len(xs) o=fill(n,0) @i:0..<n{o[n-1-i]=xs[i]} o}
+bump(xs)={xs[0]=xs[0]+100 xs}
+pick(xs,flag)=flag?xs:[0]
+avg(xs)=sum(xs)/float(len(xs))
+print(sieve(100), sieve(10000))
+a=[3,1,2] b=prefix(a) print(a, b, sort(b), rev2(b), b[-1])
+f=[1.5,2.5] g=scale(f,2.0) print(f, g, avg(g), sum(g))
+c=bump(a) print(a, c)
+print(pick(a,true), pick(a,false), push(a,9), len(push(a,9)))
+m=fill(4,false) m[2]=true print(m)
+z=[] @i:0..<5{z=push(z,i*i)} print(z, len(z))
+print(a[5]??-1)

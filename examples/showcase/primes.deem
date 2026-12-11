@@ -1,0 +1,2 @@
+p=primes(nums[0])
+print(len(p),p[-3:],len(pairs(p)|?_[1]-_[0]==2))

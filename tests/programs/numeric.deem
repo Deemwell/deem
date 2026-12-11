@@ -1,0 +1,17 @@
+// numeric subset: fully native under --jit and `deem build`
+gcd(a,b)=b==0?a:gcd(b,a%b)
+isprime(n)={n<2?^false; i=2 @i*i<=n{n%i==0?^false; i+=1} true}
+collatz(n)={c=0 @n!=1{n=n%2==0?n/2:3*n+1 c+=1} c}
+pw(b,e)={r=1 @i:0..<e{r*=b} r}
+hyp(a:float,b:float)=sqrt(a*a+b*b)
+fact(n)=n<2?1:n*fact(n-1)
+mc(n)={seed(7) hit=0 @i:0..<n{x=rand() y=rand() x*x+y*y<=1.0?hit+=1} 4.0*float(hit)/float(n)}
+print(gcd(1071,462), isprime(97), isprime(91), collatz(27), pw(3,13), fact(20))
+print(7/2, -7/2, 7%3, -7%3, 7%-3, -7%-3, 2**10, 9223372036854775807-1)
+print(hyp(3.0,4.0), 7.5/2.0, -7.5%2.0, 1.0/3.0, 2.0**0.5, 1e20*10.0, 0.000001)
+print(abs(-5), abs(-2.5), min(3,9), max(3,9), min(2.5,1.5), floor(-2.5), ceil(-2.5), round(2.5), round(-3.5), int(-3.99))
+print(mc(20000), randint(1,6)+randint(1,6)>=2, true, false, 1<2&&2<3, !(1==1))
+s=0 @i:0..<1000{@j:0..<100{s+=(i*j)%7}} print(s)
+x=0.0 @i:1..<1001{x+=1.0/float(i*i)} print(x)
+k=10 @k>0{k-=3} print(k)
+print()

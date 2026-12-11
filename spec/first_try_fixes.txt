@@ -1,0 +1,2 @@
+Output: a flat array prints on ONE line (space-separated); one item per line needs [[x] @x:xs] (rows) or @x:xs{print(x)}; wrap strings too: [[k+":"+str(n)] @k:ks]. An empty array prints nothing: when the task wants a word like "none", test len(r)==0 first. The two branches of ?: must have the same type (all str or all array).
+Reading c[k] of a missing key is an error (only c[k]+=1 starts at 0): use c[k]??0. primes(n) is BELOW n: for "up to n" use primes(n+1). Union-find/array indices: size the array for the largest index used (0..n).

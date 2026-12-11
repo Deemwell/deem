@@ -1,0 +1,276 @@
+{
+ "suite": "fresh",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "final_haiku_pymax",
+ "pack": "spec/prompt_python_max.txt",
+ "summary": {
+  "solved": "20/20",
+  "solved_dev": "10/10",
+  "solved_test": "10/10",
+  "first_try": 20,
+  "completion_tokens_est": 1101,
+  "prompt_tokens_est": 18258
+ },
+ "results": [
+  {
+   "task": "rle_codec",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nimport re\na,t=input().split()\nprint(''.join(c+str(n) for c,n in rle(t)) if a==\"enc\" else unrle([[c,int(n)] for c,n in re.findall(r'([a-zA-Z])(\\d+)',t)]))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 65,
+   "prompt_tokens": 931
+  },
+  {
+   "task": "edit_distance",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\na,b=input().split()\nprint(edit(a,b))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 16,
+   "prompt_tokens": 893
+  },
+  {
+   "task": "lis_len",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(lis(list(map(int,input().split()))))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 16,
+   "prompt_tokens": 889
+  },
+  {
+   "task": "coin_ways",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\na,c=input().split(\"|\")\nprint(ways(int(a),list(map(int,c.split()))))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 905
+  },
+  {
+   "task": "task_order",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\ne=[x.split(\">\") for x in input().split(\",\")]\no=topo(e)\nprint(\" \".join(o) if o else \"cycle\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 37,
+   "prompt_tokens": 937
+  },
+  {
+   "task": "friend_groups",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nn,e=input().split(\"|\")\ng=comps(list(range(1,int(n)+1)),[list(map(int,p.split(\"-\"))) for p in e.split(\",\") if p.strip()])\nprint(len(g),max(map(len,g)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 52,
+   "prompt_tokens": 924
+  },
+  {
+   "task": "spiral",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nm=[list(map(int,r.split())) for r in input().split(\";\")]\nprint(*spiral(m))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 27,
+   "prompt_tokens": 921
+  },
+  {
+   "task": "rotate_matrix",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nk,m=input().split(\"|\")\ng=[list(map(int,r.split())) for r in m.split(\";\")]\nfor _ in range(int(k)):\n    g=rot90(g)\nprint(\";\".join(\" \".join(map(str,r)) for r in g))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 57,
+   "prompt_tokens": 909
+  },
+  {
+   "task": "rpn_eval",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nst=[]\nfor t in input().split():\n    if t in (\"+\",\"-\",\"*\",\"/\"):\n        b=st.pop();a=st.pop()\n        st.append(a+b if t==\"+\" else a-b if t==\"-\" else a*b if t==\"*\" else a//b)\n    else:\n        st.append(int(t))\nprint(st[0])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 80,
+   "prompt_tokens": 889
+  },
+  {
+   "task": "day_of_week",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nimport datetime\nd=datetime.date.fromisoformat(input().strip())\nprint([\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\",\"Sunday\"][d.weekday()])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 38,
+   "prompt_tokens": 891
+  },
+  {
+   "task": "islands",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\ng=grid(input(),\";\")\nr=regions(g,\"1\")\nprint(len(r),max(map(len,r),default=0))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 32,
+   "prompt_tokens": 918
+  },
+  {
+   "task": "ranges",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nxs=list(map(int,input().split(\",\")))\ng=groupby(xs,lambda x:x-xs.index(x)).values()\nprint(\",\".join(f\"{r[0]}-{r[-1]}\" if len(r)>1 else str(r[0]) for r in g))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 60,
+   "prompt_tokens": 933
+  },
+  {
+   "task": "tictactoe",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nb=input().split(\";\")\nls=b+[\"\".join(r[i] for r in b) for i in range(3)]+[\"\".join(b[i][i] for i in range(3)),\"\".join(b[i][2-i] for i in range(3))]\nw=[l[0] for l in ls if l[0]!=\".\" and l[0]==l[1]==l[2]]\nprint(w[0] if w else \"draw\" if \".\" not in \"\".join(b) else \"none\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 117,
+   "prompt_tokens": 921
+  },
+  {
+   "task": "bowling",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nr=list(map(int,input().split()))\ni=0;t=0\nfor f in range(10):\n    if r[i]==10:\n        t+=10+r[i+1]+r[i+2];i+=1\n    elif r[i]+r[i+1]==10:\n        t+=10+r[i+2];i+=2\n    else:\n        t+=r[i]+r[i+1];i+=2\nprint(t)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 98,
+   "prompt_tokens": 928
+  },
+  {
+   "task": "stock_profit",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\np=list(map(int,input().split()))\nprint(max([0]+[p[j]-min(p[:j]) for j in range(1,len(p))]))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 37,
+   "prompt_tokens": 896
+  },
+  {
+   "task": "meeting_rooms",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nms=[list(map(int,m.split(\"-\"))) for m in input().split(\",\")]\nprint(max(sum(a<=s<b for a,b in ms) for s,_ in ms))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 41,
+   "prompt_tokens": 910
+  },
+  {
+   "task": "determinant",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nm=[list(map(int,r.split())) for r in input().split(\";\")]\nprint(det(m))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 889
+  },
+  {
+   "task": "path_sum",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\ng=[list(map(int,r.split())) for r in input().split(\";\")]\nh,w=len(g),len(g[0])\nfor i in range(h):\n    for j in range(w):\n        g[i][j]+=max(([g[i-1][j]] if i else [])+([g[i][j-1]] if j else []),default=0)\nprint(g[-1][-1])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 88,
+   "prompt_tokens": 914
+  },
+  {
+   "task": "change_coins",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\na,c=input().split(\"|\")\na=int(a)\ncs=sorted(set(map(int,c.split())))\nbest={0:()}\nfor x in range(1,a+1):\n    cand=[tuple(sorted(best[x-k]+(k,),reverse=True)) for k in cs if k<=x and x-k in best]\n    if cand:\n        best[x]=min(cand,key=lambda t:(len(t),tuple(-v for v in t)))\nprint(\"impossible\" if a not in best else \" \".join(map(str,best[a])))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 115,
+   "prompt_tokens": 944
+  },
+  {
+   "task": "caesar_crack",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nt=input()\nc=freq([x for x in t if x.isalpha()])\nm=min(c,key=lambda x:(-c[x],x))\nk=(ord(m)-ord(\"e\"))%26\nprint(\"\".join(chr((ord(x)-97-k)%26+97) if x.islower() else x for x in t))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 75,
+   "prompt_tokens": 916
+  }
+ ]
+}

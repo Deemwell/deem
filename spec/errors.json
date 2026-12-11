@@ -1,0 +1,540 @@
+{
+ "E0101": {
+  "kind": "compile",
+  "templates": [
+   "unexpected character `{}`"
+  ]
+ },
+ "E0102": {
+  "kind": "compile",
+  "templates": [
+   "invalid float literal `{}`"
+  ]
+ },
+ "E0104": {
+  "kind": "compile",
+  "templates": [
+   "unterminated string literal"
+  ]
+ },
+ "E0105": {
+  "kind": "compile",
+  "templates": [
+   "unknown escape `\\{}`"
+  ]
+ },
+ "E0106": {
+  "kind": "compile",
+  "templates": [
+   "unterminated `{` in string interpolation"
+  ]
+ },
+ "E0107": {
+  "kind": "compile",
+  "templates": [
+   "empty interpolation `{}`"
+  ]
+ },
+ "E0201": {
+  "kind": "compile",
+  "templates": [
+   "expected {}, found {}",
+   "expected `,` or `)` in argument list, found {}",
+   "expected expression, found {}",
+   "expected `,` or `]` in array literal, found {}"
+  ]
+ },
+ "E0202": {
+  "kind": "compile",
+  "templates": [
+   "expected {}, found {}"
+  ]
+ },
+ "E0203": {
+  "kind": "compile",
+  "templates": [
+   "comparisons cannot be chained"
+  ]
+ },
+ "E0204": {
+  "kind": "compile",
+  "templates": [
+   "import path must be a plain string",
+   "expected module name after `#`, found {}"
+  ]
+ },
+ "E0205": {
+  "kind": "compile",
+  "templates": [
+   "struct field `{}` needs a type"
+  ]
+ },
+ "E0206": {
+  "kind": "compile",
+  "templates": [
+   "expected parameter name, found {}"
+  ]
+ },
+ "E0207": {
+  "kind": "compile",
+  "templates": [
+   "expected a type, found {}"
+  ]
+ },
+ "E0208": {
+  "kind": "compile",
+  "templates": [
+   "functions can only be defined at the top level"
+  ]
+ },
+ "E0209": {
+  "kind": "compile",
+  "templates": [
+   "unexpected `:` after expression"
+  ]
+ },
+ "E0210": {
+  "kind": "compile",
+  "templates": [
+   "cannot assign to this expression"
+  ]
+ },
+ "E0211": {
+  "kind": "compile",
+  "templates": [
+   "unclosed block: expected `}`"
+  ]
+ },
+ "E0212": {
+  "kind": "compile",
+  "templates": [
+   "expected `.` after lambda parameters, found {}"
+  ]
+ },
+ "E0213": {
+  "kind": "compile",
+  "templates": [
+   "expected `@i,x:xs` in the comprehension",
+   "expected `@x:xs` after the comprehension value, found {}",
+   "expected `{` to start the loop body, found {}"
+  ]
+ },
+ "E0214": {
+  "kind": "compile",
+  "templates": [
+   "`*rest` needs a single value on the right",
+   "{} targets but {} values"
+  ]
+ },
+ "E0301": {
+  "kind": "compile",
+  "templates": [
+   "unknown type `{}`"
+  ]
+ },
+ "E0302": {
+  "kind": "compile",
+  "templates": [
+   "condition must be bool, found {}",
+   "operator `{}` cannot combine {} and {}",
+   "range bounds must be int, found {}",
+   "filter condition must be bool, found {}",
+   "`{}` arguments have different types: {} and {}"
+  ]
+ },
+ "E0303": {
+  "kind": "compile",
+  "templates": [
+   "`{}` takes {} argument(s), got {}",
+   "`{}` has {} field(s), got {} argument(s)",
+   "`{}` called with {} argument(s)",
+   "internal: deem__getor is inserted by the compiler",
+   "internal: state cell id must be a literal"
+  ]
+ },
+ "E0304": {
+  "kind": "compile",
+  "templates": [
+   "argument {} of `{}` must be {}, found {}",
+   "lambda parameter `{}` is {}, but {} is expected here",
+   "element type mismatch: {} vs {}",
+   "cannot search for {} in a collection of {}",
+   "indexing yields {}, but {} is expected",
+   "field `{}` is {}, but {} is expected",
+   "field `{}` of `{}` must be {}, found {}",
+   "`{}` expects {} here, found {}",
+   "`{}` compares two sequences of one type, found {} and {}",
+   "cannot assign {} to `{}` of type {}",
+   "annotation mismatch",
+   "`{}` is declared as {} but the value is {}",
+   "cannot store {} into a slot of type {}"
+  ]
+ },
+ "E0305": {
+  "kind": "compile",
+  "templates": [
+   "recursive call to `{}`: argument {} has type {} but the parameter is {}"
+  ]
+ },
+ "E0306": {
+  "kind": "compile",
+  "templates": [
+   "`{}` returns {} here, but {} elsewhere",
+   "lambda returns {} here, but {} elsewhere",
+   "returning {} but the function returns {}"
+  ]
+ },
+ "E0307": {
+  "kind": "compile",
+  "templates": [
+   "expected a function taking {} argument(s) ({}), found {}",
+   "cannot call a value of type {} with arguments ({})"
+  ]
+ },
+ "E0308": {
+  "kind": "compile",
+  "templates": [
+   "expected a number (int or float), found {}",
+   "`+` is not defined for {}",
+   "values of type {} cannot be ordered",
+   "`len` is not defined for {}",
+   "expected an array or a string, found {}",
+   "cannot convert {} to {}",
+   "cannot search in {}"
+  ]
+ },
+ "E0309": {
+  "kind": "compile",
+  "templates": [
+   "map keys must be int, str or bool, found {}"
+  ]
+ },
+ "E0310": {
+  "kind": "compile",
+  "templates": [
+   "instantiation of `{}` recurses with ever-changing types (polymorphic recursion is not supported)"
+  ]
+ },
+ "E0311": {
+  "kind": "compile",
+  "templates": [
+   "cannot join the items of {}",
+   "cannot iterate over {}"
+  ]
+ },
+ "E0312": {
+  "kind": "compile",
+  "templates": [
+   "array index must be int or a range, found {}",
+   "string index must be int or a range, found {}",
+   "map key must be {}, found {}",
+   "json values are indexed by str or int, found {}",
+   "a record {} is indexed by a constant 0..{}",
+   "cannot index into {}"
+  ]
+ },
+ "E0313": {
+  "kind": "compile",
+  "templates": [
+   "struct `{}` has no field `{}`",
+   "{} has no field `{}`"
+  ]
+ },
+ "E0314": {
+  "kind": "compile",
+  "templates": [
+   "{} have different types: {} and {}",
+   "map keys have different types: {} and {}",
+   "map values have different types: {} and {}"
+  ]
+ },
+ "E0315": {
+  "kind": "compile",
+  "templates": [
+   "struct `{}` contains itself directly"
+  ]
+ },
+ "E0320": {
+  "kind": "compile",
+  "templates": [
+   "cannot infer the type of this expression"
+  ]
+ },
+ "E0401": {
+  "kind": "compile",
+  "templates": [
+   "unknown {} `{}`"
+  ]
+ },
+ "E0402": {
+  "kind": "compile",
+  "templates": [
+   "unknown {} `{}`"
+  ]
+ },
+ "E0403": {
+  "kind": "compile",
+  "templates": [
+   "`_` can only be used inside `|:` (map) or `|?` (filter)"
+  ]
+ },
+ "E0404": {
+  "kind": "compile",
+  "templates": [
+   "`{}` is not defined yet"
+  ]
+ },
+ "E0406": {
+  "kind": "compile",
+  "templates": [
+   "duplicate parameter `{}`"
+  ]
+ },
+ "E0407": {
+  "kind": "compile",
+  "templates": [
+   "function `{}` is defined twice",
+   "struct `{}` is defined twice"
+  ]
+ },
+ "E0412": {
+  "kind": "compile",
+  "templates": [
+   "cannot assign to `{}`: it is captured by value from the enclosing scope",
+   "cannot modify a captured variable inside a lambda"
+  ]
+ },
+ "E0413": {
+  "kind": "compile",
+  "templates": [
+   "`{}` is already declared; a type annotation is only allowed on the first assignment"
+  ]
+ },
+ "E0414": {
+  "kind": "compile",
+  "templates": [
+   "cannot modify a top-level constant from here"
+  ]
+ },
+ "E0415": {
+  "kind": "compile",
+  "templates": [
+   "`{}` outside of a loop"
+  ]
+ },
+ "E0416": {
+  "kind": "compile",
+  "templates": [
+   "`^value` is only allowed inside functions"
+  ]
+ },
+ "E0417": {
+  "kind": "compile",
+  "templates": [
+   "built-in `{}` cannot be used as a value",
+   "struct `{}` is not a value"
+  ]
+ },
+ "E0420": {
+  "kind": "compile",
+  "templates": [
+   "this statement has no effect: `{}` is a function that is not called"
+  ]
+ },
+ "E0421": {
+  "kind": "compile",
+  "templates": [
+   "both operands of `{}` are the same expression: the result {}"
+  ]
+ },
+ "E0423": {
+  "kind": "compile",
+  "templates": [
+   "this statement computes a value that is never used"
+  ]
+ },
+ "E0424": {
+  "kind": "compile",
+  "templates": [
+   "`split` with one argument splits that argument itself (by whitespace): the string to split is missing"
+  ]
+ },
+ "E0425": {
+  "kind": "compile",
+  "templates": [
+   "`{}` is assigned but its value is never used"
+  ]
+ },
+ "E0500": {
+  "kind": "compile",
+  "templates": [
+   "cannot read {}: {}"
+  ]
+ },
+ "E0501": {
+  "kind": "compile",
+  "templates": [
+   "module `{}` not found"
+  ]
+ },
+ "E0502": {
+  "kind": "compile",
+  "templates": [
+   "cannot read module `{}`: {}",
+   "cannot read concepts: {}"
+  ]
+ },
+ "E0600": {
+  "kind": "compile",
+  "templates": [
+   "hole `${}` must be filled: expected {}"
+  ]
+ },
+ "R0100": {
+  "kind": "runtime",
+  "templates": [
+   "reached unreachable code"
+  ]
+ },
+ "R0101": {
+  "kind": "runtime",
+  "templates": [
+   "index {} out of range for length {} (note: `a..b` includes b; for indices use `0..<len(xs)` or `@i,x:xs`)"
+  ]
+ },
+ "R0102": {
+  "kind": "runtime",
+  "templates": [
+   "key {} not found",
+   "key not found while assigning a nested element"
+  ]
+ },
+ "R0103": {
+  "kind": "runtime",
+  "templates": [
+   "integer division by zero",
+   "integer modulo by zero",
+   "float modulo by zero",
+   "float division by zero"
+  ]
+ },
+ "R0104": {
+  "kind": "runtime",
+  "templates": [
+   "negative exponent in integer power"
+  ]
+ },
+ "R0105": {
+  "kind": "runtime",
+  "templates": [
+   "cannot call a value of type {}"
+  ]
+ },
+ "R0106": {
+  "kind": "runtime",
+  "templates": [
+   "invalid map key"
+  ]
+ },
+ "R0107": {
+  "kind": "runtime",
+  "templates": [
+   "field access on {}",
+   "cannot index {} with {}",
+   "cannot assign into {}"
+  ]
+ },
+ "R0108": {
+  "kind": "runtime",
+  "templates": [
+   "strings are immutable; build a new string (e.g. with replace or slicing)"
+  ]
+ },
+ "R0110": {
+  "kind": "runtime",
+  "templates": [
+   "constant `{}` used before it was assigned"
+  ]
+ },
+ "R0111": {
+  "kind": "runtime",
+  "templates": [
+   "cannot iterate over {}"
+  ]
+ },
+ "R0112": {
+  "kind": "runtime",
+  "templates": [
+   "this integer does not fit in 64 bits (here only 64-bit ints are allowed)",
+   "integer overflow: the result does not fit in 64 bits",
+   "integer power: the exponent is too large",
+   "shift count too large"
+  ]
+ },
+ "R0199": {
+  "kind": "runtime",
+  "templates": [
+   "negative shift count",
+   "`&` of a negative integer beyond 64 bits is not supported",
+   "invalid operands int and int for {}",
+   "invalid operand {} for {}",
+   "invalid operands {} and {} for {}"
+  ]
+ },
+ "R0201": {
+  "kind": "runtime",
+  "templates": [
+   "cannot parse {} as int",
+   "cannot parse {} as float"
+  ]
+ },
+ "R0202": {
+  "kind": "runtime",
+  "templates": [
+   "{} of an empty array",
+   "pop from an empty array"
+  ]
+ },
+ "R0203": {
+  "kind": "runtime",
+  "templates": [
+   "log of a non-positive number"
+  ]
+ },
+ "R0204": {
+  "kind": "runtime",
+  "templates": [
+   "dot: length mismatch",
+   "dot: expected two numeric arrays",
+   "matmul expects [[float]]",
+   "matmul: shape mismatch ({}x? · {}x{})"
+  ]
+ },
+ "R0301": {
+  "kind": "runtime",
+  "templates": [
+   "read {}: {}",
+   "lines: {}"
+  ]
+ },
+ "R0302": {
+  "kind": "runtime",
+  "templates": [
+   "write: {}",
+   "append: {}"
+  ]
+ },
+ "R0401": {
+  "kind": "runtime",
+  "templates": [
+   "invalid JSON at offset {}: {}"
+  ]
+ },
+ "R0704": {
+  "kind": "runtime",
+  "templates": [
+   "access to {} is outside the allowed paths (--allow-path)",
+   "stopped: time limit of the search"
+  ]
+ }
+}

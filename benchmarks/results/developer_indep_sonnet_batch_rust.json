@@ -1,0 +1,276 @@
+{
+ "suite": "indep",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "sonnet",
+ "pack": "spec/prompt_concepts.txt",
+ "summary": {
+  "solved": "20/20",
+  "solved_dev": "10/10",
+  "solved_test": "10/10",
+  "first_try": 20,
+  "completion_tokens_est": 7420,
+  "prompt_tokens_est": 3607
+ },
+ "results": [
+  {
+   "task": "a_plus_b",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let v: Vec<i64> = s.split_whitespace().map(|x| x.parse().unwrap()).collect();\n    println!(\"{}\", v[0] + v[1]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 69,
+   "prompt_tokens": 89
+  },
+  {
+   "task": "aks_test",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let p: usize = s.trim().parse().unwrap();\n    let mut c: Vec<i128> = vec![1];\n    for k in 1..=p {\n        let prev = c[k - 1];\n        c.push(prev * ((p - k + 1) as i128) / (k as i128));\n    }\n    let mut out: Vec<String> = Vec::new();\n    for k in 0..=p {\n        let v = if k % 2 == 0 { c[k] } else { -c[k] };\n        out.push(v.to_string());\n    }\n    println!(\"{}\", out.join(\" \"));\n    let mut ok = true;\n    for k in 1..p {\n        if c[k] % (p as i128) != 0 {\n            ok = false;\n        }\n    }\n    println!(\"{}\", if ok { \"prime\" } else { \"composite\" });\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 226,
+   "prompt_tokens": 157
+  },
+  {
+   "task": "attractive_numbers",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn is_prime(n: u32) -> bool {\n    if n < 2 {\n        return false;\n    }\n    let mut i = 2;\n    while i * i <= n {\n        if n % i == 0 {\n            return false;\n        }\n        i += 1;\n    }\n    true\n}\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let n: u64 = s.trim().parse().unwrap();\n    let mut out: Vec<String> = Vec::new();\n    for m in 1..=n {\n        let mut x = m;\n        let mut cnt = 0u32;\n        let mut d = 2u64;\n        while d * d <= x {\n            while x % d == 0 {\n                x /= d;\n                cnt += 1;\n            }\n            d += 1;\n        }\n        if x > 1 {\n            cnt += 1;\n        }\n        if is_prime(cnt) {\n            out.push(m.to_string());\n        }\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 241,
+   "prompt_tokens": 279
+  },
+  {
+   "task": "bernstein_basis",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\ntype Q = (i128, i128);\nfn gcd(a: i128, b: i128) -> i128 {\n    let (mut a, mut b) = (a.abs(), b.abs());\n    while b != 0 {\n        let t = a % b;\n        a = b;\n        b = t;\n    }\n    a\n}\nfn norm(n: i128, d: i128) -> Q {\n    let g = gcd(n, d);\n    if g == 0 {\n        return (0, 1);\n    }\n    let (mut n, mut d) = (n / g, d / g);\n    if d < 0 {\n        n = -n;\n        d = -d;\n    }\n    (n, d)\n}\nfn add(a: Q, b: Q) -> Q {\n    norm(a.0 * b.1 + b.0 * a.1, a.1 * b.1)\n}\nfn binom(n: i128, k: i128) -> i128 {\n    let mut r: i128 = 1;\n    for i in 1..=k {\n        r = r * (n - k + i) / i;\n    }\n    r\n}\nfn fmt(q: Q) -> String {\n    if q.1 == 1 {\n        q.0.to_string()\n    } else {\n        format!(\"{}/{}\", q.0, q.1)\n    }\n}\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let a: Vec<i128> = s.split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let n = (a.len() as i128) - 1;\n    let mut out: Vec<String> = Vec::new();\n    for k in 0..=n {\n        let mut sum: Q = (0, 1);\n        for i in 0..=k {\n            let t = norm(binom(k, i) * a[i as usize], binom(n, i));\n            sum = add(sum, t);\n        }\n        out.push(fmt(sum));\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 473,
+   "prompt_tokens": 166
+  },
+  {
+   "task": "calendar_month",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let v: Vec<i64> = s.split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let year = v[0];\n    let month = v[1];\n    let t = [0i64, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];\n    let y = if month < 3 { year - 1 } else { year };\n    let dow = (y + y / 4 - y / 100 + y / 400 + t[(month - 1) as usize] + 1) % 7;\n    let off = ((dow + 6) % 7) as usize;\n    let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;\n    let dim = match month {\n        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,\n        4 | 6 | 9 | 11 => 30,\n        _ => {\n            if leap {\n                29\n            } else {\n                28\n            }\n        }\n    };\n    println!(\"Mo Tu We Th Fr Sa Su\");\n    let mut cells: Vec<String> = vec![\"  \".to_string(); off];\n    for d in 1..=dim {\n        cells.push(format!(\"{:2}\", d));\n    }\n    for ch in cells.chunks(7) {\n        let line = ch.join(\" \");\n        println!(\"{}\", line.trim_end());\n    }\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 375,
+   "prompt_tokens": 222
+  },
+  {
+   "task": "lexical_analyzer",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let cs: Vec<char> = s.trim_end_matches(|c| c == '\\n' || c == '\\r').chars().collect();\n    let n = cs.len();\n    let mut i = 0;\n    let mut toks: Vec<String> = Vec::new();\n    while i < n {\n        let c = cs[i];\n        if c.is_whitespace() {\n            i += 1;\n        } else if c.is_ascii_alphabetic() {\n            let st = i;\n            while i < n && (cs[i].is_ascii_alphanumeric() || cs[i] == '_') {\n                i += 1;\n            }\n            let w: String = cs[st..i].iter().collect();\n            if w == \"if\" || w == \"while\" || w == \"print\" {\n                toks.push(format!(\"Keyword:{}\", w));\n            } else {\n                toks.push(format!(\"Identifier:{}\", w));\n            }\n        } else if c.is_ascii_digit() {\n            let st = i;\n            while i < n && cs[i].is_ascii_digit() {\n                i += 1;\n            }\n            let w: String = cs[st..i].iter().collect();\n            toks.push(format!(\"Integer:{}\", w));\n        } else if c == '\"' {\n            let mut j = i + 1;\n            while j < n && cs[j] != '\"' {\n                j += 1;\n            }\n            if j >= n {\n                toks.push(\"Error:\\\"\".to_string());\n                break;\n            }\n            let w: String = cs[i..=j].iter().collect();\n            toks.push(format!(\"String:{}\", w));\n            i = j + 1;\n        } else {\n            let mut done = false;\n            if i + 1 < n {\n                let two: String = cs[i..i + 2].iter().collect();\n                if two == \"==\" || two == \"!=\" || two == \"<=\" || two == \">=\" {\n                    toks.push(format!(\"Op:{}\", two));\n                    i += 2;\n                    done = true;\n                }\n            }\n            if !done {\n                if \"<>=+-*/(){};\".contains(c) {\n                    toks.push(format!(\"Op:{}\", c));\n                    i += 1;\n                } else {\n                    toks.push(format!(\"Error:{}\", c));\n                    break;\n                }\n            }\n        }\n    }\n    println!(\"{}\", toks.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 537,
+   "prompt_tokens": 258
+  },
+  {
+   "task": "count_octal",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let n: u64 = s.trim().parse().unwrap();\n    let mut out: Vec<String> = Vec::new();\n    for i in 0..=n {\n        out.push(format!(\"{:o}\", i));\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 88,
+   "prompt_tokens": 115
+  },
+  {
+   "task": "damm_algorithm",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let rows = [\n        \"0317598642\",\n        \"7092154863\",\n        \"4206871359\",\n        \"1750983426\",\n        \"6123045978\",\n        \"3674209581\",\n        \"5869720134\",\n        \"8945362017\",\n        \"9438617205\",\n        \"2581436790\",\n    ];\n    let table: Vec<Vec<usize>> = rows\n        .iter()\n        .map(|r| r.bytes().map(|b| (b - b'0') as usize).collect())\n        .collect();\n    let mut interim = 0usize;\n    for b in s.trim().bytes() {\n        if b.is_ascii_digit() {\n            interim = table[interim][(b - b'0') as usize];\n        }\n    }\n    println!(\"{}\", if interim == 0 { \"valid\" } else { \"invalid\" });\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 222,
+   "prompt_tokens": 196
+  },
+  {
+   "task": "unique_chars",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::collections::HashMap;\nuse std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let line = s.trim_end_matches(|c| c == '\\n' || c == '\\r');\n    let mut seen: HashMap<char, usize> = HashMap::new();\n    for (i, c) in line.chars().enumerate() {\n        if let Some(&f) = seen.get(&c) {\n            println!(\"{} {} {}\", c, f, i);\n            return;\n        }\n        seen.insert(c, i);\n    }\n    println!(\"unique\");\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 140,
+   "prompt_tokens": 127
+  },
+  {
+   "task": "egyptian_division",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let v: Vec<u64> = s.split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let dividend = v[0];\n    let divisor = v[1];\n    let mut rows: Vec<(u64, u64)> = Vec::new();\n    let mut p = 1u64;\n    let mut d = divisor;\n    while d <= dividend {\n        rows.push((p, d));\n        p *= 2;\n        d *= 2;\n    }\n    let mut acc = 0u64;\n    let mut ans = 0u64;\n    for &(pw, dbl) in rows.iter().rev() {\n        if acc + dbl <= dividend {\n            acc += dbl;\n            ans += pw;\n        }\n    }\n    println!(\"{} {}\", ans, dividend - acc);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 203,
+   "prompt_tokens": 174
+  },
+  {
+   "task": "faulhaber_formula",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\ntype Q = (i128, i128);\nfn gcd(a: i128, b: i128) -> i128 {\n    let (mut a, mut b) = (a.abs(), b.abs());\n    while b != 0 {\n        let t = a % b;\n        a = b;\n        b = t;\n    }\n    a\n}\nfn norm(n: i128, d: i128) -> Q {\n    let g = gcd(n, d);\n    if g == 0 {\n        return (0, 1);\n    }\n    let (mut n, mut d) = (n / g, d / g);\n    if d < 0 {\n        n = -n;\n        d = -d;\n    }\n    (n, d)\n}\nfn add(a: Q, b: Q) -> Q {\n    norm(a.0 * b.1 + b.0 * a.1, a.1 * b.1)\n}\nfn binom(n: i128, k: i128) -> i128 {\n    let mut r: i128 = 1;\n    for i in 1..=k {\n        r = r * (n - k + i) / i;\n    }\n    r\n}\nfn fmt(q: Q) -> String {\n    if q.1 == 1 {\n        q.0.to_string()\n    } else {\n        format!(\"{}/{}\", q.0, q.1)\n    }\n}\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let p: i128 = s.trim().parse().unwrap();\n    let mut b: Vec<Q> = vec![(1, 1)];\n    for m in 1..=p {\n        let mut sum: Q = (0, 1);\n        for k in 0..m {\n            let t = norm(binom(m + 1, k) * b[k as usize].0, b[k as usize].1);\n            sum = add(sum, t);\n        }\n        b.push(norm(-sum.0, sum.1 * (m + 1)));\n    }\n    if p >= 1 {\n        b[1] = (1, 2);\n    }\n    let mut out: Vec<String> = Vec::new();\n    for j in 0..=p {\n        let t = norm(binom(p + 1, j) * b[j as usize].0, b[j as usize].1 * (p + 1));\n        out.push(fmt(t));\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 555,
+   "prompt_tokens": 165
+  },
+  {
+   "task": "line_intersection",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn f2(v: f64) -> String {\n    let s = format!(\"{:.2}\", v);\n    if s == \"-0.00\" {\n        \"0.00\".to_string()\n    } else {\n        s\n    }\n}\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let v: Vec<f64> = s.split_whitespace().map(|x| x.parse().unwrap()).collect();\n    let (x1, y1, x2, y2, x3, y3, x4, y4) = (v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]);\n    let det = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);\n    if det.abs() < 1e-12 {\n        println!(\"parallel\");\n        return;\n    }\n    let a = x1 * y2 - y1 * x2;\n    let b = x3 * y4 - y3 * x4;\n    let px = (a * (x3 - x4) - (x1 - x2) * b) / det;\n    let py = (a * (y3 - y4) - (y1 - y2) * b) / det;\n    println!(\"{} {}\", f2(px), f2(py));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 327,
+   "prompt_tokens": 175
+  },
+  {
+   "task": "forward_difference",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let parts: Vec<&str> = s.splitn(2, '|').collect();\n    let k: usize = parts[0].trim().parse().unwrap();\n    let mut v: Vec<i128> = if parts.len() > 1 {\n        parts[1].split_whitespace().map(|x| x.parse().unwrap()).collect()\n    } else {\n        Vec::new()\n    };\n    for _ in 0..k {\n        if v.len() <= 1 {\n            v = Vec::new();\n            break;\n        }\n        let nv: Vec<i128> = v.windows(2).map(|w| w[1] - w[0]).collect();\n        v = nv;\n    }\n    let out: Vec<String> = v.iter().map(|x| x.to_string()).collect();\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 210,
+   "prompt_tokens": 176
+  },
+  {
+   "task": "gstrans",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn enc(v: u32, out: &mut String) {\n    if v >= 128 {\n        out.push_str(\"|!\");\n        enc(v - 128, out);\n        return;\n    }\n    if v < 32 {\n        out.push('|');\n        out.push((v + 64) as u8 as char);\n    } else if v == 34 {\n        out.push_str(\"|\\\"\");\n    } else if v == 124 {\n        out.push_str(\"||\");\n    } else if v == 127 {\n        out.push_str(\"|?\");\n    } else {\n        out.push(v as u8 as char);\n    }\n}\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let line = s.trim_end_matches(|c| c == '\\n' || c == '\\r');\n    let parts: Vec<&str> = line.splitn(2, ' ').collect();\n    let cmd = parts[0];\n    let rest = if parts.len() > 1 { parts[1] } else { \"\" };\n    if cmd == \"enc\" {\n        let mut out = String::new();\n        for t in rest.split(',') {\n            let t = t.trim();\n            if t.is_empty() {\n                continue;\n            }\n            let v: u32 = t.parse().unwrap();\n            enc(v, &mut out);\n        }\n        println!(\"{}\", out);\n    } else {\n        let cs: Vec<char> = rest.chars().collect();\n        let n = cs.len();\n        let mut i = 0;\n        let mut add = 0u32;\n        let mut vals: Vec<String> = Vec::new();\n        while i < n {\n            let c = cs[i];\n            if c == '|' {\n                i += 1;\n                if i >= n {\n                    break;\n                }\n                let d = cs[i];\n                if d == '!' {\n                    add += 128;\n                    i += 1;\n                    continue;\n                }\n                let v: u32 = match d {\n                    '|' => 124,\n                    '\"' => 34,\n                    '?' => 127,\n                    _ => (d.to_ascii_uppercase() as u32).saturating_sub(64),\n                };\n                vals.push((v + add).to_string());\n                add = 0;\n                i += 1;\n            } else {\n                vals.push((c as u32 + add).to_string());\n                add = 0;\n                i += 1;\n            }\n        }\n        println!(\"{}\", vals.join(\",\"));\n    }\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 547,
+   "prompt_tokens": 241
+  },
+  {
+   "task": "inconsummate_numbers",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn ds(mut n: u64) -> u64 {\n    let mut s = 0;\n    while n > 0 {\n        s += n % 10;\n        n /= 10;\n    }\n    s\n}\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let k: usize = s.trim().parse().unwrap();\n    let mut out: Vec<String> = Vec::new();\n    let mut m = 1u64;\n    while out.len() < k {\n        let len = m.to_string().len() as u64;\n        let bound = 9 * (len + 4);\n        let mut cons = false;\n        for sm in 1..=bound {\n            if ds(m * sm) == sm {\n                cons = true;\n                break;\n            }\n        }\n        if !cons {\n            out.push(m.to_string());\n        }\n        m += 1;\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 218,
+   "prompt_tokens": 153
+  },
+  {
+   "task": "jacobsthal_numbers",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn mulmod(a: u128, b: u128, m: u128) -> u128 {\n    if a < (1u128 << 64) && b < (1u128 << 64) {\n        return a * b % m;\n    }\n    let mut r = 0u128;\n    let mut a = a % m;\n    let mut b = b;\n    while b > 0 {\n        if b & 1 == 1 {\n            r = (r + a) % m;\n        }\n        a = (a + a) % m;\n        b >>= 1;\n    }\n    r\n}\nfn powmod(mut b: u128, mut e: u128, m: u128) -> u128 {\n    let mut r = 1u128;\n    b %= m;\n    while e > 0 {\n        if e & 1 == 1 {\n            r = mulmod(r, b, m);\n        }\n        b = mulmod(b, b, m);\n        e >>= 1;\n    }\n    r\n}\nfn is_prime(n: u128) -> bool {\n    if n < 2 {\n        return false;\n    }\n    let bases: [u128; 12] = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];\n    for &p in bases.iter() {\n        if n == p {\n            return true;\n        }\n        if n % p == 0 {\n            return false;\n        }\n    }\n    let mut d = n - 1;\n    let mut s = 0;\n    while d % 2 == 0 {\n        d /= 2;\n        s += 1;\n    }\n    'outer: for &a in bases.iter() {\n        let mut x = powmod(a, d, n);\n        if x == 1 || x == n - 1 {\n            continue;\n        }\n        for _ in 0..s - 1 {\n            x = mulmod(x, x, n);\n            if x == n - 1 {\n                continue 'outer;\n            }\n        }\n        return false;\n    }\n    true\n}\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let parts: Vec<&str> = s.split_whitespace().collect();\n    let kind = parts[0];\n    let n: usize = parts[1].parse().unwrap();\n    let mut out: Vec<String> = Vec::new();\n    if kind == \"primes\" {\n        let (mut a, mut b) = (0u128, 1u128);\n        while out.len() < n {\n            if is_prime(a) {\n                out.push(a.to_string());\n            }\n            let nb = b + 2 * a;\n            a = b;\n            b = nb;\n        }\n    } else {\n        let (mut a, mut b) = if kind == \"lucas\" { (2u128, 1u128) } else { (0u128, 1u128) };\n        for _ in 0..n {\n            if kind == \"oblong\" {\n                out.push((a * b).to_string());\n            } else {\n                out.push(a.to_string());\n            }\n            let nb = b + 2 * a;\n            a = b;\n            b = nb;\n        }\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 753,
+   "prompt_tokens": 279
+  },
+  {
+   "task": "last_list_item",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::cmp::Reverse;\nuse std::collections::BinaryHeap;\nuse std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let mut h: BinaryHeap<Reverse<u128>> = BinaryHeap::new();\n    for t in s.split_whitespace() {\n        h.push(Reverse(t.parse().unwrap()));\n    }\n    while h.len() > 1 {\n        let Reverse(a) = h.pop().unwrap();\n        let Reverse(b) = h.pop().unwrap();\n        h.push(Reverse(a + b));\n    }\n    let Reverse(r) = h.pop().unwrap();\n    println!(\"{}\", r);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 145,
+   "prompt_tokens": 121
+  },
+  {
+   "task": "long_primes",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn powmod(mut b: u64, mut e: u64, m: u64) -> u64 {\n    let mut r = 1u64;\n    b %= m;\n    while e > 0 {\n        if e & 1 == 1 {\n            r = ((r as u128 * b as u128) % m as u128) as u64;\n        }\n        b = ((b as u128 * b as u128) % m as u128) as u64;\n        e >>= 1;\n    }\n    r\n}\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let n: usize = s.trim().parse().unwrap();\n    let mut sieve = vec![true; n + 1];\n    let mut out: Vec<String> = Vec::new();\n    for p in 2..=n {\n        if !sieve[p] {\n            continue;\n        }\n        let mut j = p * p;\n        while j <= n {\n            sieve[j] = false;\n            j += p;\n        }\n        if p == 2 || p == 5 {\n            continue;\n        }\n        let pm = (p - 1) as u64;\n        let mut x = pm;\n        let mut fs: Vec<u64> = Vec::new();\n        let mut d = 2u64;\n        while d * d <= x {\n            if x % d == 0 {\n                fs.push(d);\n                while x % d == 0 {\n                    x /= d;\n                }\n            }\n            d += 1;\n        }\n        if x > 1 {\n            fs.push(x);\n        }\n        let mut ok = true;\n        for q in fs {\n            if powmod(10, pm / q, p as u64) == 1 {\n                ok = false;\n                break;\n            }\n        }\n        if ok {\n            out.push(p.to_string());\n        }\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 433,
+   "prompt_tokens": 195
+  },
+  {
+   "task": "lucas_lehmer",
+   "lang": "rust",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::cmp::Ordering;\nuse std::io;\nfn trim(v: &mut Vec<u32>) {\n    while let Some(&l) = v.last() {\n        if l == 0 {\n            v.pop();\n        } else {\n            break;\n        }\n    }\n}\nfn mul(a: &Vec<u32>, b: &Vec<u32>) -> Vec<u32> {\n    if a.is_empty() || b.is_empty() {\n        return Vec::new();\n    }\n    let mut r = vec![0u32; a.len() + b.len()];\n    for i in 0..a.len() {\n        let mut carry = 0u64;\n        for j in 0..b.len() {\n            let cur = r[i + j] as u64 + (a[i] as u64) * (b[j] as u64) + carry;\n            r[i + j] = (cur & 0xFFFF_FFFF) as u32;\n            carry = cur >> 32;\n        }\n        let mut k = i + b.len();\n        while carry > 0 {\n            let cur = r[k] as u64 + carry;\n            r[k] = (cur & 0xFFFF_FFFF) as u32;\n            carry = cur >> 32;\n            k += 1;\n        }\n    }\n    trim(&mut r);\n    r\n}\nfn low_bits(x: &Vec<u32>, p: usize) -> Vec<u32> {\n    let nl = (p + 31) / 32;\n    let mut r: Vec<u32> = Vec::new();\n    for i in 0..nl {\n        if i < x.len() {\n            r.push(x[i]);\n        } else {\n            r.push(0);\n        }\n    }\n    let rem = p % 32;\n    if rem != 0 {\n        let last = r.len() - 1;\n        r[last] &= (1u32 << rem) - 1;\n    }\n    trim(&mut r);\n    r\n}\nfn shr(x: &Vec<u32>, p: usize) -> Vec<u32> {\n    let limbs = p / 32;\n    let bits = p % 32;\n    let mut r: Vec<u32> = Vec::new();\n    if limbs >= x.len() {\n        return r;\n    }\n    for i in limbs..x.len() {\n        let mut v = x[i] >> bits;\n        if bits > 0 && i + 1 < x.len() {\n            v |= x[i + 1] << (32 - bits);\n        }\n        r.push(v);\n    }\n    trim(&mut r);\n    r\n}\nfn add(a: &Vec<u32>, b: &Vec<u32>) -> Vec<u32> {\n    let n = a.len().max(b.len());\n    let mut r: Vec<u32> = Vec::new();\n    let mut carry = 0u64;\n    for i in 0..n {\n        let x = if i < a.len() { a[i] as u64 } else { 0 };\n        let y = if i < b.len() { b[i] as u64 } else { 0 };\n        let cur = x + y + carry;\n        r.push((cur & 0xFFFF_FFFF) as u32);\n        carry = cur >> 32;\n    }\n    if carry > 0 {\n        r.push(carry as u32);\n    }\n    trim(&mut r);\n    r\n}\nfn cmp(a: &Vec<u32>, b: &Vec<u32>) -> Ordering {\n    if a.len() != b.len() {\n        return a.len().cmp(&b.len());\n    }\n    for i in (0..a.len()).rev() {\n        if a[i] != b[i] {\n            return a[i].cmp(&b[i]);\n        }\n    }\n    Ordering::Equal\n}\nfn sub(a: &Vec<u32>, b: &Vec<u32>) -> Vec<u32> {\n    let mut r: Vec<u32> = Vec::new();\n    let mut borrow = 0i64;\n    for i in 0..a.len() {\n        let y = if i < b.len() { b[i] as i64 } else { 0 };\n        let mut cur = a[i] as i64 - y - borrow;\n        if cur < 0 {\n            cur += 1i64 << 32;\n            borrow = 1;\n        } else {\n            borrow = 0;\n        }\n        r.push(cur as u32);\n    }\n    trim(&mut r);\n    r\n}\nfn reduce(mut x: Vec<u32>, p: usize, m: &Vec<u32>) -> Vec<u32> {\n    loop {\n        let hi = shr(&x, p);\n        if hi.is_empty() {\n            break;\n        }\n        let lo = low_bits(&x, p);\n        x = add(&lo, &hi);\n    }\n    if cmp(&x, m) == Ordering::Equal {\n        return Vec::new();\n    }\n    x\n}\nfn is_prime(n: usize) -> bool {\n    if n < 2 {\n        return false;\n    }\n    let mut i = 2;\n    while i * i <= n {\n        if n % i == 0 {\n            return false;\n        }\n        i += 1;\n    }\n    true\n}\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let n: usize = s.trim().parse().unwrap();\n    let mut out: Vec<String> = Vec::new();\n    for p in 2..=n {\n        if !is_prime(p) {\n            continue;\n        }\n        if p == 2 {\n            out.push(p.to_string());\n            continue;\n        }\n        let ones = vec![0xFFFF_FFFFu32; (p + 31) / 32];\n        let m = low_bits(&ones, p);\n        let two = vec![2u32];\n        let mut sv: Vec<u32> = vec![4];\n        for _ in 0..(p - 2) {\n            let sq = mul(&sv, &sv);\n            sv = reduce(sq, p, &m);\n            if cmp(&sv, &two) != Ordering::Less {\n                sv = sub(&sv, &two);\n            } else if sv.is_empty() {\n                sv = sub(&m, &two);\n            } else {\n                sv = sub(&m, &vec![1u32]);\n            }\n        }\n        if sv.is_empty() {\n            out.push(p.to_string());\n        }\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 1426,
+   "prompt_tokens": 193
+  },
+  {
+   "task": "matrix_chain",
+   "lang": "rust",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let d: Vec<u64> = s.split_whitespace().map(|x| x.parse().unwrap()).collect();\n    if d.len() < 3 {\n        println!(\"0\");\n        return;\n    }\n    let n = d.len() - 1;\n    let mut dp = vec![vec![0u64; n]; n];\n    for len in 2..=n {\n        for i in 0..=(n - len) {\n            let j = i + len - 1;\n            let mut best = u64::MAX;\n            for k in i..j {\n                let c = dp[i][k] + dp[k + 1][j] + d[i] * d[k + 1] * d[j + 1];\n                if c < best {\n                    best = c;\n                }\n            }\n            dp[i][j] = best;\n        }\n    }\n    println!(\"{}\", dp[0][n - 1]);\n}\n"
+   ],
+   "errors": [],
+   "completion_tokens": 232,
+   "prompt_tokens": 126
+  }
+ ]
+}

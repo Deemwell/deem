@@ -1,0 +1,41 @@
+{
+ "kind": "cli",
+ "scenarios": [
+  {
+   "name": "basic",
+   "args": [
+    "sales.csv"
+   ],
+   "files": {
+    "sales.csv": "date,region,product,qty,price\n2024-01-01,north,apple,10,1.50\n2024-01-02,south,pear,5,2.00\n2024-01-03,north,pear,3,2.00\n2024-01-04,east,apple,x,1.00\n2024-01-05,south,apple,4,1.25\n"
+   },
+   "stdout": "Total revenue: 36.00\nRows: 4\nSkipped: 1\nBy region:\nnorth 21.00\nsouth 15.00\nTop product: apple (14 units)\n",
+   "out_files": {
+    "report.txt": "Total revenue: 36.00\nRows: 4\nSkipped: 1\nBy region:\nnorth 21.00\nsouth 15.00\nTop product: apple (14 units)\n"
+   }
+  },
+  {
+   "name": "empty",
+   "args": [
+    "e.csv"
+   ],
+   "files": {
+    "e.csv": "date,region,product,qty,price\n"
+   },
+   "stdout": "Total revenue: 0.00\nRows: 0\nBy region:\nTop product: none\n",
+   "out_files": {
+    "report.txt": "Total revenue: 0.00\nRows: 0\nBy region:\nTop product: none\n"
+   }
+  },
+  {
+   "name": "ties_and_bad_rows",
+   "args": [
+    "d.csv"
+   ],
+   "files": {
+    "d.csv": "date,region,product,qty,price\n1,b,zed,2,5\n2,a,yak,2,5\n3,a,yak,1\n\n4,c,zed,1,abc\n5,c,yak,3.5,1\n6,d,mule,2,2.50\n"
+   },
+   "stdout": "Total revenue: 25.00\nRows: 3\nSkipped: 4\nBy region:\na 10.00\nb 10.00\nd 5.00\nTop product: mule (2 units)\n"
+  }
+ ]
+}

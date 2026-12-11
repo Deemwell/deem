@@ -1,0 +1,317 @@
+{
+ "model": "qwen2.5-coder-7b-instruct",
+ "base": "http://localhost:1234/v1",
+ "temperature": 0.0,
+ "attempts": 3,
+ "feedback": "human",
+ "grammar": true,
+ "summary": {
+  "aix": {
+   "success_rate": 0.125,
+   "first_try_success": 0.125,
+   "mean_attempts": 2.75,
+   "completion_tokens": 2974,
+   "prompt_tokens": 58600,
+   "gen_seconds": 247.0
+  }
+ },
+ "results": [
+  {
+   "task": "fizzbuzz",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 3905,
+   "completion_tokens": 139,
+   "gen_seconds": 11.53,
+   "success": false,
+   "errors": [
+    "error E0314 at 1:55: the two branches of `?:` have different types: str and int",
+    "error E0314 at 1:55: the two branches of `?:` have different types: str and int",
+    "error E0314 at 1:55: the two branches of `?:` have different types: str and int"
+   ],
+   "codes": [
+    "@i:1..30{print(i%3==0?i%5==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i)}\n",
+    "@i:1..30{print(i%3==0?i%5==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i|:str(_))}\n",
+    "@i:1..30{print(i%3==0?i%5==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i|:str(_))}\n"
+   ]
+  },
+  {
+   "task": "reverse_words",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 3855,
+   "completion_tokens": 78,
+   "gen_seconds": 8.84,
+   "success": false,
+   "errors": [
+    "error E0403 at 1:40: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2",
+    "error E0403 at 1:40: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2",
+    "error E0403 at 1:40: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2"
+   ],
+   "codes": [
+    "reverse_words(s)=split(s,\" \")|rev|join(_, \" \") print(reverse_words(\"the quick brown fox jumps\"))\n",
+    "reverse_words(s)=split(s,\" \")|rev|join(_, \" \") print(reverse_words(\"the quick brown fox jumps\"))\n",
+    "reverse_words(s)=split(s,\" \")|rev|join(_, \" \") print(reverse_words(\"the quick brown fox jumps\"))\n"
+   ]
+  },
+  {
+   "task": "word_freq",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4068,
+   "completion_tokens": 201,
+   "gen_seconds": 15.07,
+   "success": false,
+   "errors": [
+    "error E0301 at 1:111: unknown type `c`. hint: built-in types: int float bool str unit any range [T] [K:V] (A)->R, or a struct name",
+    "error E0301 at 1:111: unknown type `c`. hint: built-in types: int float bool str unit any range [T] [K:V] (A)->R, or a struct name",
+    "error E0301 at 1:111: unknown type `c`. hint: built-in types: int float bool str unit any range [T] [K:V] (A)->R, or a struct name"
+   ],
+   "codes": [
+    "c=[:] @w:split(\"the cat and the hat and the bat sat on the mat\",\"\"){c[w]=(c[w]??0)+1} print(sortby(keys(c),\\k:c.get(k)|:int(_)|sortby(_,-1))|?i<3|:k(c[k]))\n",
+    "c=[:] @w:split(\"the cat and the hat and the bat sat on the mat\",\"\"){c[w]=(c[w]??0)+1} print(sortby(keys(c),\\k:c.get(k)|:int(_)|sortby(_,-1))|?i<3|:k(c[k]))\n",
+    "c=[:] @w:split(\"the cat and the hat and the bat sat on the mat\",\"\"){c[w]=(c[w]??0)+1} print(sortby(keys(c),\\k:c.get(k)|:int(_)|sortby(_,-1))|?i<3|:k(c[k]))\n"
+   ]
+  },
+  {
+   "task": "two_sum",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4158,
+   "completion_tokens": 234,
+   "gen_seconds": 25.48,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:31: condition must be bool, found unit. hint: compare explicitly, e.g. `n>0?..` or `len(xs)>0?..`",
+    "error E0314 at 1:31: both sides of `??` have different types: unit and [?13]",
+    "error E0314 at 1:31: both sides of `??` have different types: unit and [?13]"
+   ],
+   "codes": [
+    "two_sum(nums, target)=@i,nums:{@j,i:nums{nums[i]+nums[j]==target?^i j}}?print(_)\n\n// Test cases\n{two_sum([2,7,11,15], 9)|print(_)}\n{two_sum([3,2,4], 6)|print(_)}\n",
+    "two_sum(nums, target)=@i,nums:{@j,i:nums{nums[i]+nums[j]==target?^i j}}??[-1, -1]|print(_)\n\n// Test cases\n{two_sum([2,7,11,15], 9)|print(_)}\n{two_sum([3,2,4], 6)|print(_)}\n",
+    "two_sum(nums, target)=@i,nums:{@j,i:nums{nums[i]+nums[j]==target?^i j}}??[-1, -1]|print(_)\n\n// Test cases\n{two_sum([2,7,11,15], 9)|print(_)}\n{two_sum([3,2,4], 6)|print(_)}\n"
+   ]
+  },
+  {
+   "task": "binary_search",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1215,
+   "completion_tokens": 93,
+   "gen_seconds": 4.93,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "bs(a,t)={lo=0 hi=len(a)-1 @lo<=hi{m=(lo+hi)/2 a[m]==t?^m; a[m]<t?lo=m+1:hi=m-1} -1}\nprint(bs([1,3,5,7,9,11,13],9),bs([1,3,5,7,9,11,13],4))\n"
+   ],
+   "final_code": "bs(a,t)={lo=0 hi=len(a)-1 @lo<=hi{m=(lo+hi)/2 a[m]==t?^m; a[m]<t?lo=m+1:hi=m-1} -1}\nprint(bs([1,3,5,7,9,11,13],9),bs([1,3,5,7,9,11,13],4))\n",
+   "code_chars": 139
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 3960,
+   "completion_tokens": 162,
+   "gen_seconds": 11.01,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:10: condition must be bool, found ?1. hint: compare explicitly, e.g. `n>0?..` or `len(xs)>0?..`",
+    "error E0302 at 1:10: condition must be bool, found ?1. hint: compare explicitly, e.g. `n>0?..` or `len(xs)>0?..`",
+    "error E0302 at 1:10: condition must be bool, found ?1. hint: compare explicitly, e.g. `n>0?..` or `len(xs)>0?..`"
+   ],
+   "codes": [
+    "gcd(a,b)=b?gcd(b,a%b):a\nlcm(a,b)=a*b/gcd(a,b)\nprint(gcd(48,18),\" \",lcm(4,6),\" \",lcm(21,6))\n",
+    "gcd(a,b)=b?gcd(b,a%b):a\nlcm(a,b)=a*b/gcd(a,b)\nprint(gcd(48,18),\" \",lcm(4,6),\" \",lcm(21,6))\n",
+    "gcd(a,b)=b?gcd(b,a%b):a\nlcm(a,b)=a*b/gcd(a,b)\nprint(gcd(48,18),\" \",lcm(4,6),\" \",lcm(21,6))\n"
+   ]
+  },
+  {
+   "task": "transpose",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 3936,
+   "completion_tokens": 180,
+   "gen_seconds": 24.82,
+   "success": false,
+   "errors": [
+    "error E0304 at 1:52: `j` is declared as range but the value is int",
+    "runtime error[R0107]: cannot assign into array\n   in main",
+    "error E0304 at 1:52: `j` is declared as range but the value is int"
+   ],
+   "codes": [
+    "m=[[1,2,3],[4,5,6]] t=[:] @i:0..2{t[i]=[]} @i:0..2{j:range  =len(m[0]) {t[i][j]=m[j][i]}} print(t)\n",
+    "m=[[1,2,3],[4,5,6]] t=[:] @i:0..2{t[i]=[]} @i:0..2{j=0..len(m[0])-1 {t[i][j]=m[j][i]}} print(t)\n",
+    "m=[[1,2,3],[4,5,6]] t=[:] @i:0..2{t[i]=[]} @i:0..2{j:range  =len(m[0]) {t[i][j]=m[j][i]}} print(t)\n"
+   ]
+  },
+  {
+   "task": "count_vowels",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4089,
+   "completion_tokens": 247,
+   "gen_seconds": 14.14,
+   "success": false,
+   "errors": [
+    "The program ran but printed:\nHello   2\nWorld   1\nAIX   2\nlanguage   4\nrhythm   0\nExpected:\nHello World 3\nAIX language 6\nrhythm 0",
+    "The program ran but printed:\nHello   2\nWorld   1\nAIX   2\nlanguage   4\nrhythm   0\nExpected:\nHello World 3\nAIX language 6\nrhythm 0",
+    "The program ran but printed:\nHello   2\nWorld   1\nAIX   2\nlanguage   4\nrhythm   0\nExpected:\nHello World 3\nAIX language 6\nrhythm 0"
+   ],
+   "codes": [
+    "@s:split(\"Hello World AIX language rhythm\",\"\") {v=0 @c:s {v+=c==\"a\"||c==\"e\"||c==\"i\"||c==\"o\"||c==\"u\"||c==\"A\"||c==\"E\"||c==\"I\"||c==\"O\"||c==\"U\"?1:0} print(s,\" \",v)}\n",
+    "@s:split(\"Hello World AIX language rhythm\",\"\") {v=0 @c:s {v+=c==\"a\"||c==\"e\"||c==\"i\"||c==\"o\"||c==\"u\"||c==\"A\"||c==\"E\"||c==\"I\"||c==\"O\"||c==\"U\"?1:0} print(s,\" \",v)}\n",
+    "@s:split(\"Hello World AIX language rhythm\",\"\") {v=0 @c:s {v+=c==\"a\"||c==\"e\"||c==\"i\"||c==\"o\"||c==\"u\"||c==\"A\"||c==\"E\"||c==\"I\"||c==\"O\"||c==\"U\"?1:0} print(s,\" \",v)}\n"
+   ]
+  },
+  {
+   "task": "dedupe",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 3926,
+   "completion_tokens": 186,
+   "gen_seconds": 11.84,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:10: unknown variable `xs`",
+    "The program ran but printed:\n[5]\nExpected:\n[3, 1, 2, 5]",
+    "The program ran but printed:\n[5]\nExpected:\n[3, 1, 2, 5]"
+   ],
+   "codes": [
+    "c=[:] @x:xs{c[x]=(c[x]??0)+1} print(sortby([3,1,3,2,1,5,2],\\x.x)|:int(_)|filter(\\x.c[x]==1))\n",
+    "c=[:] @x:[3,1,3,2,1,5,2]{c[x]=(c[x]??0)+1} print(sortby([3,1,3,2,1,5,2],\\x.x)|:int(_)|filter(\\x.c[x]==1))\n",
+    "c=[:] @x:[3,1,3,2,1,5,2]{c[x]=(c[x]??0)+1} print(sortby([3,1,3,2,1,5,2],\\x.x)|:int(_)|filter(\\x.c[x]==1))\n"
+   ]
+  },
+  {
+   "task": "caesar",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 3912,
+   "completion_tokens": 172,
+   "gen_seconds": 11.22,
+   "success": false,
+   "errors": [
+    "error E0401 at 1:20: unknown function `isalpha`",
+    "error E0401 at 1:20: unknown function `isalpha`",
+    "error E0401 at 1:20: unknown function `char`. hint: did you mean `chars`?"
+   ],
+   "codes": [
+    "caesar(s,shift)=s|?isalpha(_)?char((ord(_)-97+shift+26)%26+97):_ |join\nprint(caesar(\"hello world\",3),caesar(\"hello world\",-3))\n",
+    "caesar(s,shift)=s|?isalpha(_)?char((ord(_)-97+shift+26)%26+97):_ |join\nprint(caesar(\"hello world\",3),caesar(\"hello world\",-3))\n",
+    "caesar(s,shift)=s|?char(_)>='a'&&char(_)<='z'?char((ord(_)-97+shift+26)%26+97):_ |join\nprint(caesar(\"hello world\",3),caesar(\"hello world\",-3))\n"
+   ]
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4128,
+   "completion_tokens": 328,
+   "gen_seconds": 18.15,
+   "success": false,
+   "errors": [
+    "The program ran but printed:\n\nExpected:\n[1, 2, 3, 4, 9, 10, 12]",
+    "The program ran but printed:\n\nExpected:\n[1, 2, 3, 4, 9, 10, 12]",
+    "The program ran but printed:\n\nExpected:\n[1, 2, 3, 4, 9, 10, 12]"
+   ],
+   "codes": [
+    "a=[1,4,9] b=[2,3,10,12] i=0 j=0 result=[] @i<len(a) && j<len(b){ a[i]<b[j]?{result.push(a[i]); i=i+1} : {result.push(b[j]); j=j+1} } @i<len(a){result.push(a[i]); i=i+1} @j<len(b){result.push(b[j]); j=j+1} print(result|:int(_)|join(\", \"))\n",
+    "a=[1,4,9] b=[2,3,10,12] i=0 j=0 result=[] @i<len(a) && j<len(b){ a[i]<b[j]?{result.push(a[i]); i=i+1} : {result.push(b[j]); j=j+1} } @i<len(a){result.push(a[i]); i=i+1} @j<len(b){result.push(b[j]); j=j+1} print(result|:int(_)|join(\", \"))\n",
+    "a=[1,4,9] b=[2,3,10,12] i=0 j=0 result=[] @i<len(a) && j<len(b){ a[i]<b[j]?{result.push(a[i]); i=i+1} : {result.push(b[j]); j=j+1} } @i<len(a){result.push(a[i]); i=i+1} @j<len(b){result.push(b[j]); j=j+1} print(result|:int(_)|join(\", \"))\n"
+   ]
+  },
+  {
+   "task": "moving_average",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4056,
+   "completion_tokens": 171,
+   "gen_seconds": 16.41,
+   "success": false,
+   "errors": [
+    "error E0403 at 1:67: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2",
+    "error E0403 at 1:67: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2",
+    "error E0403 at 1:67: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2"
+   ],
+   "codes": [
+    "[1.0,2.0,3.0,4.0,5.0,6.0]|:x. x|:y. y|:z. float(x+y+z)/3 |@1..len(_)-2{^_}\n",
+    "[1.0,2.0,3.0,4.0,5.0,6.0]|:x. x|:y. y|:z. float(x+y+z)/3 |@1..len(_)-2{^_}\n",
+    "[1.0,2.0,3.0,4.0,5.0,6.0]|:x. x|:y. y|:z. float(x+y+z)/3 |@1..len(_)-2{^_}\n"
+   ]
+  },
+  {
+   "task": "perf_primes",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4236,
+   "completion_tokens": 396,
+   "gen_seconds": 34.8,
+   "success": false,
+   "errors": [
+    "error E0210 at 6:33: cannot assign to this expression. hint: assignment targets are variables `x`, elements `a[i]` or fields `p.f`; use `==` to compare",
+    "error E0210 at 6:33: cannot assign to this expression. hint: assignment targets are variables `x`, elements `a[i]` or fields `p.f`; use `==` to compare",
+    "error E0210 at 6:33: cannot assign to this expression. hint: assignment targets are variables `x`, elements `a[i]` or fields `p.f`; use `==` to compare"
+   ],
+   "codes": [
+    "sieve(n)={\n    primes=[true..n]\n    primes[0]=false\n    primes[1]=false\n    @i:2..sqrt(n){\n        if(primes[i]) @j:i*i..n{i*j=false}\n    }\n    primes\n}\n\ncount_primes(n)={\n    ps=sieve(n)\n    count=0\n    max_prime=-1\n    @i:2..n{\n        if(ps[i]) {\n            count+=1\n            max_prime=i\n        }\n    }\n    count max_prime\n}\n\nprint(count_primes(2000000))\n",
+    "sieve(n)={\n    primes=[true..n]\n    primes[0]=false\n    primes[1]=false\n    @i:2..sqrt(n){\n        if(primes[i]) @j:i*i..n{i*j=false}\n    }\n    primes\n}\n\ncount_primes(n)={\n    ps=sieve(n)\n    count=0\n    max_prime=-1\n    @i:2..n{\n        if(ps[i]) {\n            count+=1\n            if(i>max_prime) max_prime=i\n        }\n    }\n    count max_prime\n}\n\nprint(count_primes(2000000))\n",
+    "sieve(n)={\n    primes=[true..n]\n    primes[0]=false\n    primes[1]=false\n    @i:2..sqrt(n){\n        if(primes[i]) @j:i*i..n{i*j=false}\n    }\n    primes\n}\n\ncount_primes(n)={\n    ps=sieve(n)\n    count=0\n    max_prime=-1\n    @i:2..n{\n        if(ps[i]) {\n            count+=1\n            if(i>max_prime) max_prime=i\n        }\n    }\n    count max_prime\n}\n\nprint(count_primes(2000000))\n"
+   ]
+  },
+  {
+   "task": "perf_fib",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1209,
+   "completion_tokens": 27,
+   "gen_seconds": 2.88,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(32))\n"
+   ],
+   "final_code": "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(32))\n",
+   "code_chars": 46,
+   "run_seconds": 0.013
+  },
+  {
+   "task": "perf_collatz",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4167,
+   "completion_tokens": 288,
+   "gen_seconds": 25.05,
+   "success": false,
+   "errors": [
+    "error E0401 at 1:38: unknown function `if`. hint: conditions are expressions: `cond?then:else`",
+    "error E0401 at 1:38: unknown function `if`. hint: conditions are expressions: `cond?then:else`",
+    "error E0401 at 1:38: unknown function `if`. hint: conditions are expressions: `cond?then:else`"
+   ],
+   "codes": [
+    "c=[:] @n:1..300000{steps=0 x=n @x!=1{if(x%2==0) x=x/2 else x=3*x+1 steps+=1} c[n]=steps} max_steps=-1 max_n=0 @n:1..300000{if(c[n]>max_steps) max_steps=c[n] max_n=n} print(max_n, max_steps)\n",
+    "c=[:] @n:1..300000{steps=0 x=n @x!=1{if(x%2==0) x=x/2 else x=3*x+1 steps+=1} c[n]=steps} max_steps=-1 max_n=0 @n:1..300000{if(c[n]>max_steps) max_steps=c[n] max_n=n} print(max_n, max_steps)\n",
+    "c=[:] @n:1..300000{steps=0 x=n @x!=1{if(x%2==0) x=x/2 else x=3*x+1 steps+=1} c[n]=steps} max_steps=-1 max_n=0 @n:1..300000{if(c[n]>max_steps) max_steps=c[n] max_n=n} print(max_n, max_steps)\n"
+   ]
+  },
+  {
+   "task": "perf_sumsq",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 3780,
+   "completion_tokens": 72,
+   "gen_seconds": 10.79,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:21: unknown variable `i`",
+    "error E0402 at 1:21: unknown variable `i`",
+    "error E0402 at 1:21: unknown variable `i`"
+   ],
+   "codes": [
+    "print((0..10000000|:i*i%7|sum)/7)\n",
+    "print((0..10000000|:i*i%7|sum)/7)\n",
+    "print((0..10000000|:i*i%7|sum)/7)\n"
+   ]
+  }
+ ]
+}

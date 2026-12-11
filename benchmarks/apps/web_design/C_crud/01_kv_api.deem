@@ -1,0 +1,6 @@
+s=[:]
+on "GET /kv"{["keys":sort(keys(s)),"count":len(s)]}
+on "PUT /kv/:k"{chk("value" in b,400) n=k in s s[k]=b["value"] st(n?200:201,["key":k,"value":b["value"]])}
+on "GET /kv/:k"{chk(k in s,404) ["key":k,"value":s[k]]}
+on "DELETE /kv/:k"{chk(k in s,404) del(s,k) st(204,"")}
+serve()

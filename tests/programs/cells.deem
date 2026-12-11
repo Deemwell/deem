@@ -1,0 +1,12 @@
+// `x in xs`; `xs.pop()` as a value is the removed element; functions change top-level variables
+print("[" in "([{", 3 in [1,2], "a" in ["a":1], !(2 in [2]))
+st=[] f(x)={st.push(x)} f(1) f(2) print(st st.pop() st)
+s=replace("2*(3+4)-10/5"," ","") p=0 n=len(s)
+e()={v=t() while p<n&&s[p] in "+-"{o=s[p] p+=1 r=t() v=o=="+"?v+r:v-r} v}
+t()={v=f2() while p<n&&s[p] in "*/"{o=s[p] p+=1 r=f2() v=o=="*"?v*r:v/r} v}
+f2()={if(s[p]=="("){p+=1 v=e() p+=1 ^v} j=p while p<n&&isdigit(s[p]){p+=1} int(s[j:p])}
+print(e() p)
+seen=fill(5,false) g=[[1,2],[3],[3],[4],[]] d(u)={seen[u]=true @v:g[u]{!seen[v]?d(v)}} d(0) print(seen)
+calls=0 m=[:] fib(k)={calls+=1 k<2?k:(m[k]??0)>0?m[k]:{v=fib(k-1)+fib(k-2) m[k]=v v}} print(fib(40) calls)
+sz(u)=1+sum(@v:g[u]{sz(v)}) print(sz(0))
+tot=10 add(x)={tot=tot+x} add(1) add(2) own(x)={tot=0 @i:1..x{tot+=i} tot} print(tot own(4) tot)

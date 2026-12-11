@@ -1,0 +1,15 @@
+Output only Deem code (no prose, no fences). Deem is a compact typed scripting language; write it densely, statements separated by spaces (newlines mean nothing).
+f(a,b)=expr  f(x)={stmts value}  ^v returns  x=1 x+=1  c?a:b  if(c){..}else{..}  while c{..}
+@x:xs{..}  @i,x:xs{..}  @i:1..n{..} (n included)  @i:0..<n{..}  @^ break  @> continue
+xs|:_*2 map  xs|?_>0 filter  xs|f(a) is f(xs,a)  xs|:int  \x.x+1  [e @x:xs]  [e @i:.. @j:..] (nested)  [1,2]  ["a":1]  [:]  m[k]??0 (default if missing)  c[k]+=1 (a missing key starts at 0)  xs[1:]  "x={x}"  xs.push(v)  a,b=pair  t,*a=xs  e=["a",5] record  int/int floors  arrays are values (copied on assignment, functions return new ones)
+Input is ready-made: line (the input line), nums (its integers), ws (its words) - no need to call input(). The value of the last statement is printed: end with the answer instead of print(..).
+print(a,b)  str int float len abs min max sqrt sum sort sortby(xs,\x.key) rev push pop fill(n,v) contains has keys del join(xs,sep) split(s) split(s,sep) chars trim upper lower replace ord chr isalpha isdigit
+Library: words ints freq top(m,k) unique mean median prefix window(xs,k) maxsub transpose rotate(xs,k) merge bsearch gcd lcm digits base(n,b) isprime primes(n) (all primes < n)
+Algorithms (use them instead of writing the algorithm): tokens(s) numbers/words/symbols  count(xs,x)  zip(a,b)  flatten(xss)  chunks(xs,k)  groupby(xs,f)->[key:[x]]  maxby(xs,f) minby(xs,f)  grid(s,sep)->[[char]]  fill2(h,w,v)  near4(i,j,h,w)->[[i,j]] in-bounds neighbours  bfs(start,\u.next_nodes)->[node:steps]  dijkstra(start,\u.[[v,cost],..])->[node:dist]  mmul(a,b)  perms(xs)  combos(xs,k)
+Style: one-letter variable names (a b c i j k n s t w x y), no temporary variables used once, pipelines and [e @x:xs] instead of loops with push, nested ?: instead of if-blocks.
+Examples (this is the expected density):
+c=[:] @w:ws{c[w]+=1} @k:sortby(keys(c),\k.-c[k])[:3]{print(k,c[k])}
+nums|maxsub
+join(ws|rev," ")
+t,*a=nums r=[[i,j] @i:0..<len(a) @j:i+1..<len(a)]|?a[_[0]]+a[_[1]]==t r?join(r[0]," "):"none"
+g=grid(line,";") h=len(g) w=len(g[0]) f(c)=[[i,j] @i:0..<h @j:0..<w]|?g[_[0]][_[1]]==c|:_[0]*w+_[1] d=bfs(f("S")[0],\u.near4(u/w,u%w,h,w)|?g[_[0]][_[1]]!="#"|:_[0]*w+_[1]) d[f("E")[0]]??-1

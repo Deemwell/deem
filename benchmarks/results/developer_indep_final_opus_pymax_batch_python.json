@@ -1,0 +1,276 @@
+{
+ "suite": "indep",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "final_opus_pymax",
+ "pack": "spec/prompt_python_max.txt",
+ "summary": {
+  "solved": "20/20",
+  "solved_dev": "10/10",
+  "solved_test": "10/10",
+  "first_try": 20,
+  "completion_tokens_est": 1558,
+  "prompt_tokens_est": 19247
+ },
+ "results": [
+  {
+   "task": "a_plus_b",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\na,b=map(int,input().split())\nprint(a+b)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 18,
+   "prompt_tokens": 871
+  },
+  {
+   "task": "aks_test",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\np=int(input())\nc=[binom(p,k)*(-1)**k for k in range(p+1)]\nprint(*c)\nprint(\"prime\" if all(x%p==0 for x in c[1:-1]) else \"composite\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 57,
+   "prompt_tokens": 939
+  },
+  {
+   "task": "attractive_numbers",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nn=int(input())\nprint(*[i for i in range(1,n+1) if isprime(sum(e for _,e in factors(i)))])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 36,
+   "prompt_tokens": 1061
+  },
+  {
+   "task": "bernstein_basis",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nfrom fractions import Fraction as F\na=list(map(int,input().split()))\nn=len(a)-1\nprint(*[sum((F(binom(k,i),binom(n,i))*a[i] for i in range(k+1)),F(0)) for k in range(n+1)])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 65,
+   "prompt_tokens": 948
+  },
+  {
+   "task": "calendar_month",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nimport calendar\ny,m=map(int,input().split())\nprint(\"Mo Tu We Th Fr Sa Su\")\nfor w in calendar.monthcalendar(y,m): print(\" \".join(f\"{d:2}\" if d else \"  \" for d in w).rstrip())\n"
+   ],
+   "errors": [],
+   "completion_tokens": 59,
+   "prompt_tokens": 1004
+  },
+  {
+   "task": "lexical_analyzer",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nimport re\ns=input()\ni=0\nr=[]\nwhile i<len(s):\n    if s[i]==\" \":\n        i+=1\n        continue\n    m=re.match(r'[A-Za-z][A-Za-z0-9_]*|\\d+|==|!=|<=|>=|[<>=+\\-*/(){};]|\"[^\"]*\"',s[i:])\n    if not m:\n        r.append(\"Error:\"+s[i])\n        break\n    t=m.group()\n    i+=len(t)\n    r.append(((\"Keyword\" if t in(\"if\",\"while\",\"print\") else \"Identifier\") if t[0].isalpha() else \"Integer\" if t[0].isdigit() else \"String\" if t[0]=='\"' else \"Op\")+\":\"+t)\nprint(*r)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 174,
+   "prompt_tokens": 1040
+  },
+  {
+   "task": "count_octal",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(*[format(i,\"o\") for i in range(int(input())+1)])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 23,
+   "prompt_tokens": 897
+  },
+  {
+   "task": "damm_algorithm",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nt=\"0317598642 7092154863 4206871359 1750983426 6123045978 3674209581 5869720134 8945362017 9438617205 2581436790\".split()\ni=0\nfor d in input().strip(): i=int(t[i][int(d)])\nprint(\"valid\" if i==0 else \"invalid\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 90,
+   "prompt_tokens": 978
+  },
+  {
+   "task": "unique_chars",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\ns=input()\nfor j,c in enumerate(s):\n    if c in s[:j]:\n        print(c,s.index(c),j)\n        break\nelse: print(\"unique\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 41,
+   "prompt_tokens": 909
+  },
+  {
+   "task": "egyptian_division",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nn,d=map(int,input().split())\nr=[]\np=1\nwhile p*d<=n:\n    r.append(p)\n    p*=2\na=q=0\nfor p in reversed(r):\n    if a+p*d<=n:\n        a+=p*d\n        q+=p\nprint(q,n-a)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 71,
+   "prompt_tokens": 956
+  },
+  {
+   "task": "faulhaber_formula",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nfrom fractions import Fraction as F\np=int(input())\nB=[F(1)]\nfor m in range(1,p+1): B.append(-sum(binom(m+1,k)*B[k] for k in range(m))/(m+1))\nif p>=1: B[1]=F(1,2)\nprint(*[F(binom(p+1,j))*B[j]/(p+1) for j in range(p+1)])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 98,
+   "prompt_tokens": 947
+  },
+  {
+   "task": "line_intersection",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nx1,y1,x2,y2,x3,y3,x4,y4=map(float,input().split())\nd=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4)\nif d==0: print(\"parallel\")\nelse:\n    a,b=x1*y2-y1*x2,x3*y4-y3*x4\n    x=(a*(x3-x4)-(x1-x2)*b)/d\n    y=(a*(y3-y4)-(y1-y2)*b)/d\n    print(f\"{x+0.0:.2f} {y+0.0:.2f}\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 142,
+   "prompt_tokens": 957
+  },
+  {
+   "task": "forward_difference",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nk,s=input().split(\"|\")\na=list(map(int,s.split()))\nfor _ in range(int(k)): a=[y-x for x,y in pairs(a)]\nprint(*a)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 41,
+   "prompt_tokens": 958
+  },
+  {
+   "task": "gstrans",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nc,t=input().split(\" \",1)\ndef e(v): return \"|!\"+e(v-128) if v>=128 else \"|\"+chr(v+64) if v<32 else '|\"' if v==34 else \"||\" if v==124 else \"|?\" if v==127 else chr(v)\nif c==\"enc\": print(\"\".join(e(int(x)) for x in t.split(\",\")))\nelse:\n    r=[]\n    h=i=0\n    while i<len(t):\n        if t[i]==\"|\":\n            n=t[i+1]\n            i+=2\n            if n==\"!\":\n                h+=128\n                continue\n            v=127 if n==\"?\" else ord(n) if n in '\"|' else ord(n)&31\n        else:\n            v=ord(t[i])\n            i+=1\n        r.append(v+h)\n        h=0\n    print(\",\".join(map(str,r)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 197,
+   "prompt_tokens": 1023
+  },
+  {
+   "task": "inconsummate_numbers",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nk=int(input())\nr=[]\nm=1\nwhile len(r)<k:\n    if not any(sum(map(int,str(m*s)))==s for s in range(1,200)): r.append(m)\n    m+=1\nprint(*r)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 56,
+   "prompt_tokens": 935
+  },
+  {
+   "task": "jacobsthal_numbers",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nfrom itertools import islice\nk,n=input().split()\ndef g(a,b):\n    while 1:\n        yield a\n        a,b=b,b+2*a\ns={\"jacobsthal\":g(0,1),\"lucas\":g(2,1),\"oblong\":(x*y for x,y in zip(g(0,1),islice(g(0,1),1,None))),\"primes\":(x for x in g(0,1) if isprime(x))}[k]\nprint(*islice(s,int(n)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 121,
+   "prompt_tokens": 1061
+  },
+  {
+   "task": "last_list_item",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nimport heapq\nh=list(map(int,input().split()))\nheapq.heapify(h)\nwhile len(h)>1: heapq.heappush(h,heapq.heappop(h)+heapq.heappop(h))\nprint(h[0])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 55,
+   "prompt_tokens": 903
+  },
+  {
+   "task": "long_primes",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nn=int(input())\nprint(*[p for p in primes(n+1) if p>5 and all(modpow(10,(p-1)//q,p)!=1 for q,_ in factors(p-1))])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 50,
+   "prompt_tokens": 977
+  },
+  {
+   "task": "lucas_lehmer",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nfrom functools import reduce\nn=int(input())\nprint(*[p for p in primes(n+1) if p==2 or reduce(lambda s,_:(s*s-2)%(2**p-1),range(p-2),4)==0])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 57,
+   "prompt_tokens": 975
+  },
+  {
+   "task": "matrix_chain",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nd=list(map(int,input().split()))\nn=len(d)-1\nc=[[0]*n for _ in range(n)]\nfor l in range(1,n):\n    for i in range(n-l):\n        j=i+l\n        c[i][j]=min(c[i][k]+c[k+1][j]+d[i]*d[k+1]*d[j+1] for k in range(i,j))\nprint(c[0][n-1] if n>0 else 0)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 107,
+   "prompt_tokens": 908
+  }
+ ]
+}

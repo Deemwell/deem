@@ -1,0 +1,5953 @@
+{
+ "summary": {
+  "aix": {
+   "mutants": 246,
+   "bugs": 242,
+   "equivalent": 4,
+   "before_run": 93.0,
+   "runtime": 2.5,
+   "silent_wrong": 4.5
+  },
+  "python": {
+   "mutants": 347,
+   "bugs": 340,
+   "equivalent": 7,
+   "before_run": 0.0,
+   "runtime": 82.4,
+   "silent_wrong": 17.6
+  },
+  "rust": {
+   "mutants": 385,
+   "bugs": 385,
+   "equivalent": 0,
+   "before_run": 96.1,
+   "runtime": 0.3,
+   "silent_wrong": 3.6
+  }
+ },
+ "by_kind": {
+  "aix:typo": {
+   "before": 89,
+   "same": 1,
+   "runtime": 1
+  },
+  "aix:swapvar": {
+   "before": 81,
+   "silent": 6,
+   "same": 1,
+   "runtime": 3
+  },
+  "aix:strlit": {
+   "before": 49,
+   "same": 2,
+   "silent": 2
+  },
+  "aix:droparg": {
+   "before": 6,
+   "runtime": 2,
+   "silent": 3
+  },
+  "python:strlit": {
+   "runtime": 64,
+   "silent": 2,
+   "same": 1
+  },
+  "python:typo": {
+   "runtime": 125,
+   "silent": 8
+  },
+  "python:swapvar": {
+   "runtime": 81,
+   "silent": 43,
+   "same": 6
+  },
+  "python:droparg": {
+   "runtime": 10,
+   "silent": 7
+  },
+  "rust:typo": {
+   "before": 158
+  },
+  "rust:swapvar": {
+   "before": 143,
+   "silent": 14,
+   "runtime": 1
+  },
+  "rust:strlit": {
+   "before": 65
+  },
+  "rust:droparg": {
+   "before": 4
+  }
+ },
+ "rows": [
+  {
+   "lang": "aix",
+   "task": "vowel_count",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "vowel_count",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "vowel_count",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "vowel_count",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "caesar",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "caesar",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "caesar",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "caesar",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "caesar",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "caesar",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "caesar",
+   "kind": "droparg",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "caesar",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "aix",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "most_common_letter",
+   "kind": "strlit",
+   "verdict": "same"
+  },
+  {
+   "lang": "aix",
+   "task": "capitalize",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "capitalize",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "capitalize",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "capitalize",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "rle",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "rle",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "rle",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "rle",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "longest_word",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "longest_word",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "gcd_lcm",
+   "kind": "droparg",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "gcd_lcm",
+   "kind": "droparg",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "digit_sum",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "fib_n",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary",
+   "kind": "droparg",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "same"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "same"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "perfect_numbers",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "is_prime",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "count_primes",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "count_primes",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "count_primes",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "count_primes",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "count_primes",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "count_primes",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "sum_sq_mod",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "sum_sq_mod",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "sum_sq_mod",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "sum_sq_mod",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "sum_sq_mod",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "sum_sq_mod",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "two_sum",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "second_largest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "second_largest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "second_largest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "second_largest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "second_largest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "second_largest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "prefix_sums",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "prefix_sums",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "prefix_sums",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "merge_sorted",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "merge_sorted",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "merge_sorted",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "merge_sorted",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "merge_sorted",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "merge_sorted",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "merge_sorted",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "merge_sorted",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "merge_sorted",
+   "kind": "droparg",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "moving_avg",
+   "kind": "droparg",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary_search",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "binary_search",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "transpose",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "transpose",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "transpose",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "transpose",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "transpose",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "transpose",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "transpose",
+   "kind": "droparg",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "transpose",
+   "kind": "droparg",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "row_sums",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "row_sums",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "row_sums",
+   "kind": "droparg",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "word_freq",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "word_freq",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "group_first_letter",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "group_first_letter",
+   "kind": "strlit",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "median",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "mode",
+   "kind": "strlit",
+   "verdict": "same"
+  },
+  {
+   "lang": "aix",
+   "task": "sort_by_len",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "sort_by_len",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "strlit",
+   "verdict": "silent"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "histogram",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "aix",
+   "task": "dot_product",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "reverse_words",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "vowel_count",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "vowel_count",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "vowel_count",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "vowel_count",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "vowel_count",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "vowel_count",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "vowel_count",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "palindrome",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "palindrome",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "palindrome",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "palindrome",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "palindrome",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "caesar",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "same"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "most_common_letter",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "capitalize",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "capitalize",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "capitalize",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "capitalize",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "capitalize",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "capitalize",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rle",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rle",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rle",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rle",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rle",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rle",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rle",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rle",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rle",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rle",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "longest_word",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "longest_word",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "longest_word",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "longest_word",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "longest_word",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "longest_word",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "longest_word",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "longest_word",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "longest_word",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "unique_chars",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "unique_chars",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "unique_chars",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "unique_chars",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "unique_chars",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "unique_chars",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "unique_chars",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "unique_chars",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fizzbuzz",
+   "kind": "droparg",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "gcd_lcm",
+   "kind": "droparg",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "gcd_lcm",
+   "kind": "droparg",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "digit_sum",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "digit_sum",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fib_n",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fib_n",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fib_n",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fib_n",
+   "kind": "typo",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "fib_n",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "fib_n",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "fib_n",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "fib_n",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "fib_n",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "fib_n",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "same"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "strlit",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "perfect_numbers",
+   "kind": "droparg",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "swapvar",
+   "verdict": "same"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "swapvar",
+   "verdict": "same"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "strlit",
+   "verdict": "same"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "is_prime",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "count_primes",
+   "kind": "droparg",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "droparg",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "collatz_longest",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "sum_sq_mod",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "sum_sq_mod",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "sum_sq_mod",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "sum_sq_mod",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "sum_sq_mod",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "sum_sq_mod",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "sum_sq_mod",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "two_sum",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dedupe",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dedupe",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dedupe",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dedupe",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dedupe",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dedupe",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dedupe",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dedupe",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "second_largest",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "second_largest",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "second_largest",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "second_largest",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "second_largest",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "second_largest",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "same"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "same"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "rotate",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "typo",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "typo",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "max_subarray",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "prefix_sums",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "prefix_sums",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "prefix_sums",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "prefix_sums",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "prefix_sums",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "prefix_sums",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "prefix_sums",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "prefix_sums",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "prefix_sums",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "merge_sorted",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "merge_sorted",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "merge_sorted",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "merge_sorted",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "merge_sorted",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "merge_sorted",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "moving_avg",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "moving_avg",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "binary_search",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "transpose",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "transpose",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "transpose",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "transpose",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "transpose",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "transpose",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "row_sums",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "row_sums",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "row_sums",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "row_sums",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "word_freq",
+   "kind": "droparg",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "group_first_letter",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "median",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "mode",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "sort_by_len",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "sort_by_len",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "sort_by_len",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "sort_by_len",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "strlit",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "histogram",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "range_stats",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "range_stats",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "range_stats",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "python",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "python",
+   "task": "dot_product",
+   "kind": "droparg",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "rust",
+   "task": "reverse_words",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "reverse_words",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "reverse_words",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "reverse_words",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "reverse_words",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "reverse_words",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "vowel_count",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "vowel_count",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "vowel_count",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "vowel_count",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "vowel_count",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "vowel_count",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "vowel_count",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "vowel_count",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "palindrome",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "palindrome",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "palindrome",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "palindrome",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "palindrome",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "palindrome",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "palindrome",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "palindrome",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "caesar",
+   "kind": "droparg",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "most_common_letter",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "capitalize",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "capitalize",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "capitalize",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "capitalize",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "capitalize",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "capitalize",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "capitalize",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "capitalize",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rle",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rle",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rle",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rle",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rle",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rle",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rle",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rle",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rle",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rle",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "longest_word",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "longest_word",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "longest_word",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "longest_word",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "longest_word",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "longest_word",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "longest_word",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "longest_word",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "anagram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "anagram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "anagram",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "anagram",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "unique_chars",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "unique_chars",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "unique_chars",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "unique_chars",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "unique_chars",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "unique_chars",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "unique_chars",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "unique_chars",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fizzbuzz",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "droparg",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "droparg",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "gcd_lcm",
+   "kind": "droparg",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "digit_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "digit_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "digit_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "digit_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "digit_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "digit_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "digit_sum",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "digit_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "digit_sum",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fib_n",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fib_n",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fib_n",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fib_n",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fib_n",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "fib_n",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "fib_n",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "fib_n",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "perfect_numbers",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_steps",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "is_prime",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "count_primes",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "collatz_longest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sum_sq_mod",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sum_sq_mod",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sum_sq_mod",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sum_sq_mod",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sum_sq_mod",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sum_sq_mod",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sum_sq_mod",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sum_sq_mod",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sum_sq_mod",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "two_sum",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "two_sum",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "two_sum",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dedupe",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dedupe",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dedupe",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dedupe",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dedupe",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dedupe",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dedupe",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dedupe",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "second_largest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "second_largest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "second_largest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "second_largest",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "second_largest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "second_largest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "second_largest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "second_largest",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "second_largest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "second_largest",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rotate",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rotate",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "rotate",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "max_subarray",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "prefix_sums",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "prefix_sums",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "prefix_sums",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "prefix_sums",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "prefix_sums",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "prefix_sums",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "prefix_sums",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "prefix_sums",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "merge_sorted",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "merge_sorted",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "merge_sorted",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "merge_sorted",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "merge_sorted",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "merge_sorted",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "merge_sorted",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "merge_sorted",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "moving_avg",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "moving_avg",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "moving_avg",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "moving_avg",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary_search",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary_search",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "binary_search",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "binary_search",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "transpose",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "transpose",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "transpose",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "transpose",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "transpose",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "transpose",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "transpose",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "transpose",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "transpose",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "row_sums",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "row_sums",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "row_sums",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "row_sums",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "row_sums",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "row_sums",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "row_sums",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "row_sums",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "word_freq",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "group_first_letter",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "group_first_letter",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "group_first_letter",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "group_first_letter",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "median",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "mode",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "mode",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "mode",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "mode",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sort_by_len",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sort_by_len",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sort_by_len",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sort_by_len",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sort_by_len",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sort_by_len",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sort_by_len",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "sort_by_len",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "swapvar",
+   "verdict": "runtime"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "histogram",
+   "kind": "strlit",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "range_stats",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "range_stats",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "range_stats",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "range_stats",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "range_stats",
+   "kind": "swapvar",
+   "verdict": "silent"
+  },
+  {
+   "lang": "rust",
+   "task": "range_stats",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "range_stats",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "range_stats",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dot_product",
+   "kind": "typo",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "before"
+  },
+  {
+   "lang": "rust",
+   "task": "dot_product",
+   "kind": "swapvar",
+   "verdict": "before"
+  }
+ ]
+}

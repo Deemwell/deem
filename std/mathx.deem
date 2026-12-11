@@ -1,0 +1,7 @@
+// std/mathx — extra math helpers in Deem
+//> isprime(97) && !isprime(91)
+isprime(n)={n<2?^false; n<4?^true; n%2==0?^false; i=3 @i*i<=n{n%i==0?^false; i+=2} true}
+gcd(a,b)=b==0?a:gcd(b,a%b)
+//> lcm(4,6)==12
+lcm(a,b)=a/gcd(a,b)*b
+clampf(x:float,lo:float,hi:float)=x<lo?lo:x>hi?hi:x

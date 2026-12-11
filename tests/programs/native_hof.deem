@@ -1,0 +1,17 @@
+// map / filter pipelines in `main` and in functions, scalar top-level constants set by native `main`,
+// and bounds checks that stay when the proof does not hold
+n=40
+sq(k)=(0..<k)|:_*_
+evens(xs)=xs|?_%2==0
+tri=(0..<n)|:{i=_ (0..<i+1)|:i*_}
+dbl=tri|:{r=_ r|:_+1}
+fl=(1..8)|:float(_)/2.0
+big=(0..<n)|?_%3==0
+print(sq(6), evens(sq(9)), len(tri), tri[5], dbl[3])
+print(fl, sum(fl), big)
+print((5..<5)|:_, (3..<0)|?_>0)
+ok1()={p=fill(10,0) j=0 @j<10{p[j]=j j+=1} sum(p)}
+step(k)={p=fill(30,true) j=0 @j<30{p[j]=false j+=k} sum(p|:int(_))}
+ok2()={p=fill(7,0) @i:0..<7{p[i]+=i p[6-i]+=1} p}
+neg()={p=fill(5,1) i=0 @i<5{p[i-1]=2 i+=1} sum(p)}
+print(ok1(), step(4), ok2(), neg())

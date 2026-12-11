@@ -1,0 +1,281 @@
+{
+ "model": "gpt-4o",
+ "base": "https://api.openai.com/v1",
+ "temperature": 0.0,
+ "attempts": 3,
+ "feedback": "human",
+ "grammar": false,
+ "summary": {
+  "aix": {
+   "success_rate": 0.938,
+   "first_try_success": 0.688,
+   "mean_attempts": 1.44,
+   "completion_tokens": 1349,
+   "prompt_tokens": 38183,
+   "gen_seconds": 31.1
+  }
+ },
+ "results": [
+  {
+   "task": "fizzbuzz",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1605,
+   "completion_tokens": 35,
+   "gen_seconds": 1.51,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "@i:1..30{print(i%15==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i)}\n"
+   ],
+   "final_code": "@i:1..30{print(i%15==0?\"FizzBuzz\":i%3==0?\"Fizz\":i%5==0?\"Buzz\":i)}\n",
+   "code_chars": 66
+  },
+  {
+   "task": "reverse_words",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1592,
+   "completion_tokens": 25,
+   "gen_seconds": 2.01,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "reverse_words(s)=s.split(\" \")|rev|join(_,\" \") print(reverse_words(\"the quick brown fox jumps\"))\n"
+   ],
+   "final_code": "reverse_words(s)=s.split(\" \")|rev|join(_,\" \") print(reverse_words(\"the quick brown fox jumps\"))\n",
+   "code_chars": 96
+  },
+  {
+   "task": "word_freq",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1616,
+   "completion_tokens": 69,
+   "gen_seconds": 1.68,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "s=\"the cat and the hat and the bat sat on the mat\"\nc=[:] \n@w:split(s,\" \"){c[w]=(c[w]??0)+1} \nsorted=sortby(keys(c),\\k.-c[k])\n@i:0..2{print(sorted[i],c[sorted[i]])}\n"
+   ],
+   "final_code": "s=\"the cat and the hat and the bat sat on the mat\"\nc=[:] \n@w:split(s,\" \"){c[w]=(c[w]??0)+1} \nsorted=sortby(keys(c),\\k.-c[k])\n@i:0..2{print(sorted[i],c[sorted[i]])}\n",
+   "code_chars": 164
+  },
+  {
+   "task": "two_sum",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1645,
+   "completion_tokens": 64,
+   "gen_seconds": 1.76,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "two_sum(nums,target)={m=[:] @i,x:nums{j=m[target-x]??-1;j>=0?^[j,i];m[x]=i} []}\nprint(two_sum([2,7,11,15],9))\nprint(two_sum([3,2,4],6))\n"
+   ],
+   "final_code": "two_sum(nums,target)={m=[:] @i,x:nums{j=m[target-x]??-1;j>=0?^[j,i];m[x]=i} []}\nprint(two_sum([2,7,11,15],9))\nprint(two_sum([3,2,4],6))\n",
+   "code_chars": 136
+  },
+  {
+   "task": "binary_search",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1611,
+   "completion_tokens": 78,
+   "gen_seconds": 1.25,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "bs(a,t)={lo=0 hi=len(a)-1 @lo<=hi{m=(lo+hi)/2 a[m]==t?^m; a[m]<t?lo=m+1:hi=m-1} -1}\na=[1,3,5,7,9,11,13]\nprint(bs(a,9),bs(a,4))\n"
+   ],
+   "final_code": "bs(a,t)={lo=0 hi=len(a)-1 @lo<=hi{m=(lo+hi)/2 a[m]==t?^m; a[m]<t?lo=m+1:hi=m-1} -1}\na=[1,3,5,7,9,11,13]\nprint(bs(a,9),bs(a,4))\n",
+   "code_chars": 127
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1596,
+   "completion_tokens": 49,
+   "gen_seconds": 1.06,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "gcd(a,b)=b==0?a:gcd(b,a%b)\nlcm(a,b)=a*b/gcd(a,b)\nprint(gcd(48,18),lcm(4,6),lcm(21,6))\n"
+   ],
+   "final_code": "gcd(a,b)=b==0?a:gcd(b,a%b)\nlcm(a,b)=a*b/gcd(a,b)\nprint(gcd(48,18),lcm(4,6),lcm(21,6))\n",
+   "code_chars": 86
+  },
+  {
+   "task": "transpose",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3324,
+   "completion_tokens": 88,
+   "gen_seconds": 2.26,
+   "success": true,
+   "errors": [
+    "runtime error[R0101]: index 2 out of range for length 2 (note: `a..b` includes b; for indices use `0..<len(xs)` or `@i,x:xs`)\n   in main"
+   ],
+   "codes": [
+    "m=[[1,2,3],[4,5,6]] t=@i:0..len(m[0]){[m[j][i] @j:0..len(m)]} print(t)\n",
+    "m=[[1,2,3],[4,5,6]] t=@i:0..<len(m[0]){[m[j][i] @j:0..<len(m)]} print(t)\n"
+   ],
+   "final_code": "m=[[1,2,3],[4,5,6]] t=@i:0..<len(m[0]){[m[j][i] @j:0..<len(m)]} print(t)\n",
+   "code_chars": 73
+  },
+  {
+   "task": "count_vowels",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1607,
+   "completion_tokens": 43,
+   "gen_seconds": 1.11,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "vowel_count(s)=s.lower()|chars|?contains(\"aeiou\",_)|len\n@x:[\"Hello World\",\"AIX language\",\"rhythm\"]{print(x,vowel_count(x))}\n"
+   ],
+   "final_code": "vowel_count(s)=s.lower()|chars|?contains(\"aeiou\",_)|len\n@x:[\"Hello World\",\"AIX language\",\"rhythm\"]{print(x,vowel_count(x))}\n",
+   "code_chars": 124
+  },
+  {
+   "task": "dedupe",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1608,
+   "completion_tokens": 38,
+   "gen_seconds": 1.36,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "r=[] @x:[3,1,3,2,1,5,2]{!contains(r,x)?r.push(x)} print(\"[{join(r,\", \")}]\")\n"
+   ],
+   "final_code": "r=[] @x:[3,1,3,2,1,5,2]{!contains(r,x)?r.push(x)} print(\"[{join(r,\", \")}]\")\n",
+   "code_chars": 76
+  },
+  {
+   "task": "caesar",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5212,
+   "completion_tokens": 179,
+   "gen_seconds": 3.86,
+   "success": true,
+   "errors": [
+    "error E0201 at 1:16: expected expression, found `->`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "The program ran but printed:\n[\"k\", \"h\", \"o\", \"o\", \"r\", \" \", \"z\", \"r\", \"u\", \"o\", \"g\"] [\"h\", \"e\", \"l\", \"l\", \"o\", \" \", \"w\", \"o\", \"r\", \"l\", \"d\"]\nExpected:\nkhoor zruog hello world"
+   ],
+   "codes": [
+    "shift(s,n)=s|:c->isalpha(c)&&islower(c)?chr((ord(c)-ord('a')+n)%26+ord('a')):c\nencoded=shift(\"hello world\",3)\ndecoded=shift(encoded,-3)\nprint(encoded,decoded)\n",
+    "shift(s,n)=s|map(\\c.isalpha(c)&&islower(c)?chr((ord(c)-ord('a')+n)%26+ord('a')):c)\nencoded=shift(\"hello world\",3)\ndecoded=shift(encoded,-3)\nprint(encoded,decoded)\n",
+    "shift(s,n)=s|map(\\c.isalpha(c)&&islower(c)?chr((ord(c)-ord('a')+n)%26+ord('a')):c)|join(\"\")\nencoded=shift(\"hello world\",3)\ndecoded=shift(encoded,-3)\nprint(encoded,decoded)\n"
+   ],
+   "final_code": "shift(s,n)=s|map(\\c.isalpha(c)&&islower(c)?chr((ord(c)-ord('a')+n)%26+ord('a')):c)|join(\"\")\nencoded=shift(\"hello world\",3)\ndecoded=shift(encoded,-3)\nprint(encoded,decoded)\n",
+   "code_chars": 172
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3354,
+   "completion_tokens": 159,
+   "gen_seconds": 2.92,
+   "success": true,
+   "errors": [
+    "error E0303 at 1:114: `join` called with 4 argument(s). hint: signature: join([T],str)->str"
+   ],
+   "codes": [
+    "merge(a,b)={i=j=0 r=[] @i<len(a)&&j<len(b){a[i]<b[j]?r.push(a[i++]):r.push(b[j++])} r+=a[i..] r+=b[j..] r} print(merge([1,4,9],[2,3,10,12])|join(_,\", \", \"[\", \"]\"))\n",
+    "merge(a,b)={i=j=0 r=[] @i<len(a)&&j<len(b){a[i]<b[j]?r.push(a[i++]):r.push(b[j++])} r+=a[i..] r+=b[j..] r} print(\"[\"+join(merge([1,4,9],[2,3,10,12]),\", \")+\"]\")\n"
+   ],
+   "final_code": "merge(a,b)={i=j=0 r=[] @i<len(a)&&j<len(b){a[i]<b[j]?r.push(a[i++]):r.push(b[j++])} r+=a[i..] r+=b[j..] r} print(\"[\"+join(merge([1,4,9],[2,3,10,12]),\", \")+\"]\")\n",
+   "code_chars": 160
+  },
+  {
+   "task": "moving_average",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3366,
+   "completion_tokens": 105,
+   "gen_seconds": 2.19,
+   "success": true,
+   "errors": [
+    "error E0302 at 1:55: operator `/` cannot combine float and int. hint: convert the int side with float(x) (or the float side with int(x))"
+   ],
+   "codes": [
+    "a=[1.0,2.0,3.0,4.0,5.0,6.0] w=3 result=@i:0..len(a)-w{sum(a[i..<i+w])/w} print(result)\n",
+    "a=[1.0,2.0,3.0,4.0,5.0,6.0] w=3 result=@i:0..len(a)-w{sum(a[i..<i+w])/float(w)} print(result)\n"
+   ],
+   "final_code": "a=[1.0,2.0,3.0,4.0,5.0,6.0] w=3 result=@i:0..len(a)-w{sum(a[i..<i+w])/float(w)} print(result)\n",
+   "code_chars": 94
+  },
+  {
+   "task": "perf_primes",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5215,
+   "completion_tokens": 294,
+   "gen_seconds": 4.88,
+   "success": false,
+   "errors": [
+    "The program ran but printed:\n148933 true\nExpected:\n148933 1999993",
+    "error E0314 at 10:34: the two branches of `?:` have different types: int and [?23]",
+    "error E0314 at 11:16: the two branches of `?:` have different types: int and [?24]"
+   ],
+   "codes": [
+    "sieve(n)={\n  is_prime=fill(n+1,true)\n  is_prime[0]=is_prime[1]=false\n  @i:2..sqrt(n){\n    is_prime[i]?@j:i*i..n step i{is_prime[j]=false}\n  }\n  is_prime\n}\nn=2000000\nprimes=sieve(n)|?_\nprint(len(primes),primes[-1])\n",
+    "sieve(n)={\n  is_prime=fill(n+1,true)\n  is_prime[0]=is_prime[1]=false\n  @i:2..sqrt(n){\n    is_prime[i]?@j:i*i..n step i{is_prime[j]=false}\n  }\n  is_prime\n}\nn=2000000\nprimes=@i:0..n{is_prime=sieve(n) is_prime[i]?i:[]}\nprint(len(primes),primes[-1])\n",
+    "sieve(n)={\n  is_prime=fill(n+1,true)\n  is_prime[0]=is_prime[1]=false\n  @i:2..sqrt(n){\n    is_prime[i]?@j:i*i..n step i{is_prime[j]=false}\n  }\n  is_prime\n}\nn=2000000\nis_prime=sieve(n)\nprimes=@i:0..n{is_prime[i]?i:[]}\nprint(len(primes),primes[-1])\n"
+   ]
+  },
+  {
+   "task": "perf_fib",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1606,
+   "completion_tokens": 24,
+   "gen_seconds": 0.83,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(32))\n"
+   ],
+   "final_code": "fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(32))\n",
+   "code_chars": 46,
+   "run_seconds": 0.0131
+  },
+  {
+   "task": "perf_collatz",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1635,
+   "completion_tokens": 81,
+   "gen_seconds": 1.39,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "collatz_steps(n)={steps=0 @n>1{n=n%2==0?n/2:3*n+1 steps++} steps}\nmax_steps=0\nmax_n=0\n@i:1..299999{\n  steps=collatz_steps(i)\n  steps>max_steps?{max_steps=steps max_n=i}\n}\nprint(max_n,max_steps)\n"
+   ],
+   "final_code": "collatz_steps(n)={steps=0 @n>1{n=n%2==0?n/2:3*n+1 steps++} steps}\nmax_steps=0\nmax_n=0\n@i:1..299999{\n  steps=collatz_steps(i)\n  steps>max_steps?{max_steps=steps max_n=i}\n}\nprint(max_n,max_steps)\n",
+   "code_chars": 194,
+   "run_seconds": 0.1187
+  },
+  {
+   "task": "perf_sumsq",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1591,
+   "completion_tokens": 18,
+   "gen_seconds": 1.05,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "print(@i:0..9999999{(i*i)%7}|sum)\n"
+   ],
+   "final_code": "print(@i:0..9999999{(i*i)%7}|sum)\n",
+   "code_chars": 34,
+   "run_seconds": 0.2124
+  }
+ ]
+}

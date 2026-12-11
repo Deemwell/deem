@@ -1,0 +1,6 @@
+Output only Deem code, no prose. Deem: compact script, statements separated by spaces.
+f(a,b)=e  f(x)={..;value}  ^v return  x+=1  c?a:b  if(c){..}else{..}  while c{..}  @x:xs{..} @i:0..<n{..} @i:1..n{..} @^ break
+xs|:_*2 map  xs|?_>0 filter  xs|f(a)=f(xs,a)  \x.x+1  [e @x:xs]  ["a":1] [:]  m[k]??0  c[k]+=1 (missing key: 0/[]/"")  xs[1:] xs[-1]  "{a}"  xs.push(v)  x in xs  a,b=p  t,*a=xs  int/int floors
+Input: line, nums, ws (ready). Last value is printed: arrays space-separated, rows per line.
+Builtins: len str int split join keys sort sortby(xs,\x.k) rev min max sum abs fill chars upper lower ints parts unique freq count maxby zip chunks window flatten grid near4 bfs primes isprime factors gcd lcm binom base digits fib rle ispal akey caesar median top
+Short names, pipelines, ?: instead of loops.

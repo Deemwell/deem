@@ -1,0 +1,228 @@
+{
+ "results": [
+  {
+   "task": "prefix_sums",
+   "scheme": "FOLD",
+   "template": "SCAN",
+   "candidates": 96,
+   "pass_example": 1,
+   "sec": 1.3,
+   "first": "scan(nums,0,\\a,b.a+b)",
+   "verdict": "solved",
+   "good_among_passing": "1/1"
+  },
+  {
+   "task": "range_stats",
+   "scheme": "FOLD",
+   "template": "APPLY",
+   "candidates": 680,
+   "pass_example": 2,
+   "sec": 7.0,
+   "first": "[min(nums),max(nums),sum(nums)]",
+   "verdict": "solved",
+   "good_among_passing": "1/2"
+  },
+  {
+   "task": "gcd_lcm",
+   "scheme": "NUM",
+   "template": "APPLY",
+   "candidates": 680,
+   "pass_example": 1,
+   "sec": 6.5,
+   "first": "[gcd(nums[0],nums[1]),lcm(nums[0],nums[1])]",
+   "verdict": "solved",
+   "good_among_passing": "1/1"
+  },
+  {
+   "task": "median",
+   "scheme": "SORTSEL",
+   "template": "APPLY",
+   "candidates": 680,
+   "pass_example": 15,
+   "sec": 6.7,
+   "first": "max(nums[1..])",
+   "verdict": "overfit",
+   "good_among_passing": "4/15"
+  },
+  {
+   "task": "mode",
+   "scheme": "COUNT",
+   "template": "APPLY",
+   "candidates": 680,
+   "pass_example": 25,
+   "sec": 6.1,
+   "first": "min(nums[1..])",
+   "verdict": "overfit",
+   "good_among_passing": "6/25"
+  },
+  {
+   "task": "max_subarray",
+   "scheme": "DP",
+   "template": "APPLY",
+   "candidates": 680,
+   "pass_example": 5,
+   "sec": 6.1,
+   "first": "len(unique(nums[1..]))",
+   "verdict": "overfit",
+   "good_among_passing": "2/5"
+  },
+  {
+   "task": "fib_n",
+   "scheme": "SIM",
+   "template": "APPLY",
+   "candidates": 680,
+   "pass_example": 1,
+   "sec": 6.1,
+   "first": "fib(nums[0])",
+   "verdict": "solved",
+   "good_among_passing": "1/1"
+  },
+  {
+   "task": "digit_sum",
+   "scheme": "NUM",
+   "template": "APPLY",
+   "candidates": 680,
+   "pass_example": 4,
+   "sec": 6.2,
+   "first": "sum(digits(nums[0]))",
+   "verdict": "solved",
+   "good_among_passing": "4/4"
+  },
+  {
+   "task": "binary",
+   "scheme": "NUM",
+   "template": "APPLY",
+   "candidates": 680,
+   "pass_example": 1,
+   "sec": 5.8,
+   "first": "base(nums[0],2)",
+   "verdict": "solved",
+   "good_among_passing": "1/1"
+  },
+  {
+   "task": "is_prime",
+   "scheme": "NUM",
+   "template": "YN",
+   "candidates": 21,
+   "pass_example": 2,
+   "sec": 0.2,
+   "first": "yn(isprime(nums[0]))",
+   "verdict": "solved",
+   "good_among_passing": "1/2"
+  },
+  {
+   "task": "palindrome",
+   "scheme": "NUM",
+   "template": "YN",
+   "candidates": 21,
+   "pass_example": 2,
+   "sec": 0.2,
+   "first": "yn(ispal(lower(line)))",
+   "verdict": "solved",
+   "good_among_passing": "2/2"
+  },
+  {
+   "task": "anagram",
+   "scheme": "NUM",
+   "template": "YN",
+   "candidates": 21,
+   "pass_example": 3,
+   "sec": 0.2,
+   "first": "yn(akey(lower(ws[0]))==akey(lower(ws[1])))",
+   "verdict": "solved",
+   "good_among_passing": "1/3"
+  },
+  {
+   "task": "reverse_words",
+   "scheme": "MAP",
+   "template": "MAPWORDS",
+   "candidates": 48,
+   "pass_example": 2,
+   "sec": 0.5,
+   "first": "join(rev(ws)|:_,\" \")",
+   "verdict": "solved",
+   "good_among_passing": "2/2"
+  },
+  {
+   "task": "capitalize",
+   "scheme": "MAP",
+   "template": "MAPWORDS",
+   "candidates": 48,
+   "pass_example": 4,
+   "sec": 0.6,
+   "first": "join(ws|:upper(_[0])+_[1..],\" \")",
+   "verdict": "solved",
+   "good_among_passing": "4/4"
+  },
+  {
+   "task": "collatz_steps",
+   "scheme": "SIM",
+   "template": "ITER",
+   "candidates": 192,
+   "pass_example": 2,
+   "sec": 28.3,
+   "first": "steps(nums[0],\\x.x>1,\\x.x%2==0?x/2:3*x+1)",
+   "verdict": "solved",
+   "good_among_passing": "2/2"
+  },
+  {
+   "task": "rotate",
+   "scheme": "MAP",
+   "template": "HEAD",
+   "candidates": 41,
+   "pass_example": 1,
+   "sec": 0.5,
+   "first": "t=nums[0] L=nums[1..] rotate(L,t)",
+   "verdict": "solved",
+   "good_among_passing": "1/1"
+  },
+  {
+   "task": "moving_avg",
+   "scheme": "FOLD",
+   "template": "HEAD",
+   "candidates": 41,
+   "pass_example": 1,
+   "sec": 0.4,
+   "first": "t=nums[0] L=nums[1..] window(L,t)|:sum(_)/t",
+   "verdict": "solved",
+   "good_among_passing": "1/1"
+  },
+  {
+   "task": "binary_search",
+   "scheme": "SEARCH",
+   "template": "HEAD",
+   "candidates": 41,
+   "pass_example": 1,
+   "sec": 0.4,
+   "first": "t=nums[0] L=nums[1..] bsearch(L,t)",
+   "verdict": "solved",
+   "good_among_passing": "1/1"
+  },
+  {
+   "task": "histogram",
+   "scheme": "COUNT",
+   "template": "COUNT",
+   "candidates": 12,
+   "pass_example": 1,
+   "sec": 0.2,
+   "first": "m=freq(nums|:_/10*10)\n[str(k)+\":\"+str(m[k]) @k:sort(keys(m))]",
+   "verdict": "solved",
+   "good_among_passing": "1/1"
+  },
+  {
+   "task": "group_first_letter",
+   "scheme": "COUNT",
+   "template": "COUNT",
+   "candidates": 12,
+   "pass_example": 1,
+   "sec": 0.1,
+   "first": "m=freq(ws|:_[0])\n[str(k)+\":\"+str(m[k]) @k:sort(keys(m))]",
+   "verdict": "solved",
+   "good_among_passing": "1/1"
+  }
+ ],
+ "summary": {
+  "solved": 17,
+  "overfit": 3
+ }
+}

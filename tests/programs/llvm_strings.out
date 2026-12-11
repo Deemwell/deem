@@ -1,0 +1,12 @@
+21 1575 624 3,item3,21
+51 tail true
+  HÉLLO, WÖRLD! ABC     héllo, wörld! abc   Héllo, Wörld! abc 21 17
+H é c Héllo Héllo bcd ef
+["a", "b", "c", "d"] ["Héllo,", "Wörld!", "abc"] ["a", "b", "", "c"] ["x", "y", ""]
+a-b- true true 2 true
+["h", "é", "j"] cba 65 b abcd false true fig pear
+-42 7 2.5 31.5true [1, 2] ["a", "b"]
+["brown", "dog", "fox", "jumps", "lazy", "over", "quick", "the", "the"] [3, 5, 5, 3, 5, 4, 3, 4, 3] THE_QUICK_BROWN_FOX_JUMPS_OVER_THE_LAZY_DOG ["quick", "brown", "jumps", "over", "lazy"] 1,2,3 1.5;2.0
+0:1:2:3:4: 10
+true false true true true
+["x", "y"] ["q\"uote"] [["a"], ["b", "c"]] tab	here

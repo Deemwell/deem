@@ -1,0 +1,2 @@
+// expect: E0311
+x=5 @i:x{print(i)}

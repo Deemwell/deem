@@ -1,0 +1,7 @@
+// # Recursion
+// Functions may recurse; mark nothing — purity and recursion are inferred.
+fact(n)=n<2?1:n*fact(n-1)
+hanoi(n)=n==0?0:2*hanoi(n-1)+1
+//> fact(5)==120
+//> hanoi(10)==1023
+print(fact(15), hanoi(20))

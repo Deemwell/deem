@@ -1,0 +1,254 @@
+{
+ "suite": "long",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "sonnet",
+ "pack": "spec/prompt_concepts.txt",
+ "summary": {
+  "solved": "18/18",
+  "solved_dev": "9/9",
+  "solved_test": "9/9",
+  "first_try": 17,
+  "completion_tokens_est": 2916,
+  "prompt_tokens_est": 2723
+ },
+ "results": [
+  {
+   "task": "expr_eval",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\ns = sys.stdin.readline().replace(\" \", \"\").strip()\npos = 0\ndef expr():\n    global pos\n    v = term()\n    while pos < len(s) and s[pos] in \"+-\":\n        op = s[pos]\n        pos += 1\n        r = term()\n        v = v + r if op == \"+\" else v - r\n    return v\ndef term():\n    global pos\n    v = factor()\n    while pos < len(s) and s[pos] in \"*/\":\n        op = s[pos]\n        pos += 1\n        r = factor()\n        v = v * r if op == \"*\" else v // r\n    return v\ndef factor():\n    global pos\n    if s[pos] == \"(\":\n        pos += 1\n        v = expr()\n        pos += 1\n        return v\n    if s[pos] == \"-\":\n        pos += 1\n        return -factor()\n    st = pos\n    while pos < len(s) and s[pos].isdigit():\n        pos += 1\n    return int(s[st:pos])\nprint(expr())\n"
+   ],
+   "errors": [],
+   "completion_tokens": 237,
+   "prompt_tokens": 109
+  },
+  {
+   "task": "roman",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "line = input().split()\nvals = [(1000,\"M\"),(900,\"CM\"),(500,\"D\"),(400,\"CD\"),(100,\"C\"),(90,\"XC\"),(50,\"L\"),(40,\"XL\"),(10,\"X\"),(9,\"IX\"),(5,\"V\"),(4,\"IV\"),(1,\"I\")]\nif line[0] == \"to\":\n    n = int(line[1])\n    out = \"\"\n    for v, r in vals:\n        while n >= v:\n            out += r\n            n -= v\n    print(out)\nelse:\n    m = {\"I\":1,\"V\":5,\"X\":10,\"L\":50,\"C\":100,\"D\":500,\"M\":1000}\n    r = line[1]\n    t = 0\n    for i, c in enumerate(r):\n        if i + 1 < len(r) and m[c] < m[r[i+1]]:\n            t -= m[c]\n        else:\n            t += m[c]\n    print(t)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 220,
+   "prompt_tokens": 118
+  },
+  {
+   "task": "life",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "line = input().strip()\ng, k = line.split(\" | \")\ngrid = [[int(c) for c in row] for row in g.split(\";\")]\nk = int(k)\nh = len(grid)\nw = len(grid[0])\nfor _ in range(k):\n    new = [[0]*w for _ in range(h)]\n    for i in range(h):\n        for j in range(w):\n            n = 0\n            for di in (-1, 0, 1):\n                for dj in (-1, 0, 1):\n                    if di == 0 and dj == 0:\n                        continue\n                    a, b = i + di, j + dj\n                    if 0 <= a < h and 0 <= b < w:\n                        n += grid[a][b]\n            if grid[i][j]:\n                new[i][j] = 1 if n in (2, 3) else 0\n            else:\n                new[i][j] = 1 if n == 3 else 0\n    grid = new\nprint(\";\".join(\"\".join(map(str, r)) for r in grid))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 239,
+   "prompt_tokens": 131
+  },
+  {
+   "task": "maze",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from collections import deque\nrows = input().strip().split(\";\")\nh = len(rows)\nstart = end = None\nfor i, r in enumerate(rows):\n    for j, c in enumerate(r):\n        if c == \"S\":\n            start = (i, j)\n        elif c == \"E\":\n            end = (i, j)\nif start is None or end is None:\n    print(-1)\nelse:\n    dist = {start: 0}\n    q = deque([start])\n    ans = -1\n    while q:\n        x, y = q.popleft()\n        if (x, y) == end:\n            ans = dist[(x, y)]\n            break\n        for dx, dy in ((1,0),(-1,0),(0,1),(0,-1)):\n            a, b = x + dx, y + dy\n            if 0 <= a < h and 0 <= b < len(rows[a]) and rows[a][b] != \"#\" and (a, b) not in dist:\n                dist[(a, b)] = dist[(x, y)] + 1\n                q.append((a, b))\n    print(ans)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 248,
+   "prompt_tokens": 127
+  },
+  {
+   "task": "shortest_path",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import heapq\nline = input().strip()\ne, q = line.split(\" | \")\nadj = {}\nif e.strip():\n    for part in e.split(\",\"):\n        ab, w = part.strip().split(\":\")\n        a, b = ab.split(\"-\")\n        w = int(w)\n        adj.setdefault(a, []).append((b, w))\n        adj.setdefault(b, []).append((a, w))\ns, t = q.split()\ndist = {s: 0}\npq = [(0, s)]\nans = -1\nwhile pq:\n    d, u = heapq.heappop(pq)\n    if d > dist.get(u, float(\"inf\")):\n        continue\n    if u == t:\n        ans = d\n        break\n    for v, w in adj.get(u, []):\n        nd = d + w\n        if nd < dist.get(v, float(\"inf\")):\n            dist[v] = nd\n            heapq.heappush(pq, (nd, v))\nprint(ans)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 213,
+   "prompt_tokens": 138
+  },
+  {
+   "task": "bank",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "line = input().strip()\nacc = {}\nfor cmd in line.split(\",\"):\n    p = cmd.split()\n    if not p:\n        continue\n    if p[0] == \"dep\":\n        acc[p[1]] = acc.get(p[1], 0) + int(p[2])\n    elif p[0] == \"wd\":\n        acc.setdefault(p[1], 0)\n        if acc[p[1]] >= int(p[2]):\n            acc[p[1]] -= int(p[2])\n    elif p[0] == \"tr\":\n        acc.setdefault(p[1], 0)\n        acc.setdefault(p[2], 0)\n        amt = int(p[3])\n        if acc[p[1]] >= amt:\n            acc[p[1]] -= amt\n            acc[p[2]] += amt\nprint(\" \".join(\"%s=%d\" % (k, acc[k]) for k in sorted(acc)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 195,
+   "prompt_tokens": 158
+  },
+  {
+   "task": "merge_intervals",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "line = input().strip()\niv = []\nfor p in line.split(\",\"):\n    a, b = p.split(\"-\")\n    iv.append((int(a), int(b)))\niv.sort()\nres = []\nfor a, b in iv:\n    if res and a <= res[-1][1]:\n        if b > res[-1][1]:\n            res[-1][1] = b\n    else:\n        res.append([a, b])\nprint(\",\".join(\"%d-%d\" % (a, b) for a, b in res))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 113,
+   "prompt_tokens": 153
+  },
+  {
+   "task": "wrap",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "line = input().strip()\nw, text = line.split(\" \", 1)\nw = int(w)\nlines = []\ncur = \"\"\nfor word in text.split():\n    if not cur:\n        cur = word\n    elif len(cur) + 1 + len(word) <= w:\n        cur += \" \" + word\n    else:\n        lines.append(cur)\n        cur = word\nif cur:\n    lines.append(cur)\nprint(\"|\".join(lines))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 94,
+   "prompt_tokens": 136
+  },
+  {
+   "task": "matmul",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "line = input().strip()\na, b = line.split(\" | \")\nA = [list(map(int, r.split())) for r in a.split(\";\")]\nB = [list(map(int, r.split())) for r in b.split(\";\")]\nres = []\nfor r in A:\n    row = []\n    for j in range(len(B[0])):\n        row.append(sum(r[k] * B[k][j] for k in range(len(B))))\n    res.append(row)\nprint(\";\".join(\" \".join(map(str, r)) for r in res))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 113,
+   "prompt_tokens": 121
+  },
+  {
+   "task": "lru",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 2,
+   "codes": [
+    "from collections import OrderedDict\nline = input().strip()\ncap, cmds = line.split(\" \", 1)\ncap = int(cap)\nc = OrderedDict()\nout = []\nfor cmd in cmds.split(\",\"):\n    p = cmd.split()\n    if p[0] == \"put\":\n        k, v = p[1], p[2]\n        if k in c:\n            c.move_to_end(k)\n        c[k] = v\n        if len(c) > cap:\n            c.popitem(last=False)\n    elif p[0] == \"get\":\n        k = p[1]\n        if k in c:\n            c.move_to_end(k)\n            out.append(c[k])\n        else:\n            out.append(\"-1\")\nprint(\" \".join(out))\n",
+    "from collections import OrderedDict\nline = input().strip()\nparts = line.split(\" \", 1)\ncap = int(parts[0])\ncmds = parts[1] if len(parts) > 1 else \"\"\nc = OrderedDict()\nout = []\nfor cmd in cmds.split(\",\"):\n    p = cmd.split()\n    if not p:\n        continue\n    if p[0] == \"put\":\n        k, v = p[1], p[2]\n        if k in c:\n            c.move_to_end(k)\n        c[k] = v\n        if len(c) > cap:\n            c.popitem(last=False)\n    elif p[0] == \"get\":\n        k = p[1]\n        if k in c:\n            c.move_to_end(k)\n            out.append(c[k])\n        else:\n            out.append(\"-1\")\nif out:\n    print(\" \".join(out))\nelse:\n    print(\"none\")\n"
+   ],
+   "errors": [
+    "For input:\n3 put k 1\nThe program printed:\n\nExpected:\nnone"
+   ],
+   "completion_tokens": 351,
+   "prompt_tokens": 548
+  },
+  {
+   "task": "brackets",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s = input().rstrip(\"\\n\")\npairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\nst = []\nans = None\nfor i, c in enumerate(s):\n    if c in \"([{\":\n        st.append(c)\n    elif c in pairs:\n        if not st or st[-1] != pairs[c]:\n            ans = i\n            break\n        st.pop()\nif ans is None:\n    ans = len(s) if st else \"yes\"\nprint(ans)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 102,
+   "prompt_tokens": 132
+  },
+  {
+   "task": "inventory",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "line = input().strip()\nd = {}\nfor p in line.split(\",\"):\n    n, q, pr = p.split(\":\")\n    q = int(q)\n    pr = int(pr)\n    e = d.setdefault(n, [0, 0])\n    e[0] += q\n    e[1] += q * pr\nfor n in sorted(d, key=lambda x: (-d[x][1], x)):\n    print(n, d[n][0], d[n][1])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 102,
+   "prompt_tokens": 143
+  },
+  {
+   "task": "sudoku",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "s = input().strip()\ng = [s[i*9:(i+1)*9] for i in range(9)]\nfull = set(\"123456789\")\nok = True\nfor i in range(9):\n    if set(g[i]) != full:\n        ok = False\n    if set(g[r][i] for r in range(9)) != full:\n        ok = False\nfor bi in range(3):\n    for bj in range(3):\n        if set(g[bi*3+x][bj*3+y] for x in range(3) for y in range(3)) != full:\n            ok = False\nprint(\"valid\" if ok else \"invalid\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 145,
+   "prompt_tokens": 135
+  },
+  {
+   "task": "factorize",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\nparts = []\np = 2\nwhile p * p <= n:\n    if n % p == 0:\n        k = 0\n        while n % p == 0:\n            n //= p\n            k += 1\n        parts.append(\"%d^%d\" % (p, k) if k > 1 else str(p))\n    p += 1\nif n > 1:\n    parts.append(str(n))\nprint(\" \".join(parts))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 104,
+   "prompt_tokens": 129
+  },
+  {
+   "task": "lcs",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a, b = input().split()\ndp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\nfor i in range(1, len(a) + 1):\n    for j in range(1, len(b) + 1):\n        if a[i-1] == b[j-1]:\n            dp[i][j] = dp[i-1][j-1] + 1\n        else:\n            dp[i][j] = max(dp[i-1][j], dp[i][j-1])\nprint(dp[len(a)][len(b)])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 128,
+   "prompt_tokens": 86
+  },
+  {
+   "task": "anagram_groups",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "words = input().split()\ng = {}\nfor w in words:\n    g.setdefault(\"\".join(sorted(w)), []).append(w)\ngroups = [sorted(v) for v in g.values()]\ngroups.sort(key=lambda x: x[0])\nfor v in groups:\n    print(\" \".join(v))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 61,
+   "prompt_tokens": 130
+  },
+  {
+   "task": "knapsack",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "cap, items = input().strip().split(\" \", 1)\ncap = int(cap)\ndp = [0] * (cap + 1)\nfor it in items.split(\",\"):\n    w, v = it.split(\":\")\n    w = int(w)\n    v = int(v)\n    for c in range(cap, w - 1, -1):\n        if dp[c - w] + v > dp[c]:\n            dp[c] = dp[c - w] + v\nprint(dp[cap])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 105,
+   "prompt_tokens": 130
+  },
+  {
+   "task": "queens",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "n = int(input())\ndef solve(r, cols, d1, d2):\n    if r == n:\n        return 1\n    t = 0\n    for c in range(n):\n        if c in cols or (r - c) in d1 or (r + c) in d2:\n            continue\n        cols.add(c)\n        d1.add(r - c)\n        d2.add(r + c)\n        t += solve(r + 1, cols, d1, d2)\n        cols.discard(c)\n        d1.discard(r - c)\n        d2.discard(r + c)\n    return t\nprint(solve(0, set(), set(), set()))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 146,
+   "prompt_tokens": 99,
+   "run_seconds": 0.1109
+  }
+ ]
+}

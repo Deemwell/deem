@@ -1,0 +1,21 @@
+Output only Deem code (no prose, no fences). Deem is Python written densely: the same ideas, shorter spellings. Statements are separated by spaces (newlines mean nothing).
+Python -> Deem:
+  def f(a,b): return e        ->  f(a,b)=e        multi-line body: f(x)={stmts value} (last value is returned), return v -> ^v
+  for x in xs:                ->  @x:xs{..}        for i,x in enumerate(xs) -> @i,x:xs{..}   for a,b in pairs -> @[a,b]:pairs{..}
+  for i in range(n)           ->  @i:0..<n{..}     range(1,n+1) -> 1..n (n included)   while c: -> while c{..}   break/continue -> @^ / @>
+  [f(x) for x in xs if c]     ->  [f(x) @x:xs]|?c   nested: [e @i:0..<n @j:0..<m]
+  list(map(f,xs)) / filter    ->  xs|:f(_)  xs|?_>0   (`_` is the element)   lambda x: x+1 -> \x.x+1
+  a if c else b               ->  c?a:b            x in xs, a,b=b,a, t,*rest=xs, xs[1:], xs[-1] as in Python
+  {} / dict / defaultdict(int)->  [:]  ["a":1]      c[k]+=1 starts a missing key at 0 (g[k]+=[x] at [])   d.get(k,0) -> d[k]??0
+  f"{a}-{b}"                  ->  "{a}-{b}"        str int float len abs min max sum sorted->sort sorted(key=)->sortby(xs,\x.key) reversed->rev
+  input() line / ints / words ->  line  nums  ws   (ready-made, no input() needed)
+  print(x)                    ->  end with the value: a list prints as items separated by spaces, a list of rows (or a dict) one line per row; join(xs,sep) for other separators, join(rows,";","")
+  // is /, integer / floors. Lists are values (copied on assignment). A function may change top-level variables. A variable keeps one type.
+Library (call instead of writing the algorithm): words ints parts(s,seps) freq top(m,k) unique mean median prefix window maxsub transpose rotate merge bsearch gcd lcm digits base(n,b) isprime primes(n) (< n) tokens count zip flatten chunks(xs,k) groupby(xs,f) maxby minby grid(s,sep) fill2 near4 near8 bfs(start,\u.next)->[node:steps] dijkstra(start,\u.[[v,cost]]) mmul perms combos rle unrle ispal akey wraptext roman unroman caesar factors divisors binom isqrt modpow fib lis lcs edit knap(cap,[[w,v]]) ways mincoins runs pairs argmax argmin mergeiv subsets adj topo comps dfs rot90 spiral det cells regions calc rpn unmatched
+Order: sort/sortby are stable; maxby/minby/top return the first of equal ones.
+Examples:
+c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\k.-c[k])[:3]]
+nums|maxsub
+s=0 @[a,b]:chunks(nums,2){s+=a*b} s
+a,b=ws edit(a,b)
+Write each program directly from the statement: do not plan, trace or double-check at length; the tests will show any error.

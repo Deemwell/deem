@@ -1,0 +1,4 @@
+// join over records; a local named like a user function does not inherit its hidden arguments
+print(join(rle("aaab"),"",""))
+g=[[1,0],[1,1]] c(i,j)=g[i][j] g[0][1]=1 print(c(0,1) len(regions(g,1)))
+ga=[1,2] ga[0]=5 f(i)=ga[i] print(maxby([3,1,2],\x.-x) f(0))

@@ -1,0 +1,12 @@
+sieve(n)={p=fill(n+1,true) p[0]=false p[1]=false i=2 @i*i<=n{p[i]?{j=i*i @j<=n{p[j]=false j+=i}} i+=1} r=[] @k:0..<n+1{p[k]?r+=[k]} r}
+print(sieve(50), len(sieve(10000)))
+qs(xs)=len(xs)<2?xs:{p=xs[0] r=xs[1..<len(xs)] qs(r|?_<p)+[p]+qs(r|?_>=p)}
+print(qs([5,2,9,1,5,6,0,-3]))
+bs(xs,t)={lo=0 hi=len(xs)-1 @lo<=hi{m=(lo+hi)/2 xs[m]==t?^m; xs[m]<t?{lo=m+1}:{hi=m-1}} -1}
+print(bs([1,3,5,7,9,11],7), bs([1,3,5],4))
+collatz(n)={c=0 @n!=1{n=n%2==0?n/2:3*n+1 c+=1} c} print(collatz(27))
+queens(n)={cols=fill(n,0) place(0,cols,n)}
+place(row,cols,n)=row==n?1:{t=0 @c:0..<n{ok=true @r:0..<row{cr=cols[r];(cr==c||cr-c==row-r||c-cr==row-r)?{ok=false @^}} ok?{cols[row]=c t+=place(row+1,cols,n)}} t}
+print(queens(6), queens(8))
+bubble(xs)={n=len(xs) @i:0..<n{@j:0..<n-i-1{xs[j]>xs[j+1]?{t=xs[j] xs[j]=xs[j+1] xs[j+1]=t}}} xs}
+print(bubble([5,1,4,2,8]))

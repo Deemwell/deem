@@ -1,0 +1,7 @@
+region,item,qty,price
+north,pen,10,1.50
+south,ink,3,12.25
+north,pad,4,2.75
+east,pen,20,1.50
+south,pad,8,2.75
+east,ink,1,12.25

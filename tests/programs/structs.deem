@@ -1,0 +1,10 @@
+P{x:float,y:float}
+Seg{a:P,b:P,name:str}
+len2(s)=(s.b.x-s.a.x)**2+(s.b.y-s.a.y)**2
+p=P(1,2) q=p q.x=10 print(p, q, p.x+q.y)
+s=Seg(P(0,0),P(3,4),"s1") print(len2(s), sqrt(len2(s)), s.name)
+s.b.y=0 print(s.b, len2(s))
+ps=[P(3,1),P(1,2),P(2,0)] print(sortby(ps,\p.p.x)|:_.x, ps|:_.y|sum)
+ps[0].y=100 print(ps[0])
+mid(a,b)=P((a.x+b.x)/2,(a.y+b.y)/2) print(mid(P(0,0),P(2,4)))
+print(P(1,1)==P(1,1), P(1,1)==P(1,2))

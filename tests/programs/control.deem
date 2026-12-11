@@ -1,0 +1,12 @@
+sign(x)=x<0?-1:x>0?1:0
+print(sign(-5), sign(0), sign(9))
+s=0 @i:0..<100{i%3==0?@>; i>20?@^; s+=i} print(s)
+i=0 n=0 @i<10{i+=1; n+=i*i} print(i,n)
+c=0 @{c+=1; c==7?@^} print(c)
+@i,x:["a","b","c"]{print(i,x)}
+t=0 @i:0..<4{@j:0..<4{j>i?@^; t+=1}} print(t)
+first(xs,p)={@x:xs{x>p?^x}; -1}
+print(first([1,5,9],4), first([1,2],10))
+x=5 y=x>3?{z=x*2;z+1}:0 print(y)
+b=true&&false||!false print(b)
+k=0 x>0?k=1 print(k)

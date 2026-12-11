@@ -1,0 +1,196 @@
+{
+ "summary": {
+  "suite": "fresh",
+  "tasks": 20,
+  "all_right": 20,
+  "inputs_right": "80/80",
+  "answer_tokens_all": 613,
+  "c0_code_tokens_all": 884,
+  "on_right_tasks": {
+   "answer_tokens": 613,
+   "c0_code_tokens": 884
+  }
+ },
+ "rows": [
+  {
+   "task": "rle_codec",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 37,
+   "c0_code_tokens": 38,
+   "input_chars": 48
+  },
+  {
+   "task": "edit_distance",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 24,
+   "c0_code_tokens": 8,
+   "input_chars": 56
+  },
+  {
+   "task": "lis_len",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 24,
+   "c0_code_tokens": 3,
+   "input_chars": 58
+  },
+  {
+   "task": "coin_ways",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 24,
+   "c0_code_tokens": 9,
+   "input_chars": 46
+  },
+  {
+   "task": "task_order",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 31,
+   "c0_code_tokens": 25,
+   "input_chars": 91
+  },
+  {
+   "task": "friend_groups",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 32,
+   "c0_code_tokens": 60,
+   "input_chars": 61
+  },
+  {
+   "task": "spiral",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 60,
+   "c0_code_tokens": 15,
+   "input_chars": 60
+  },
+  {
+   "task": "rotate_matrix",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 54,
+   "c0_code_tokens": 49,
+   "input_chars": 61
+  },
+  {
+   "task": "rpn_eval",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 25,
+   "c0_code_tokens": 4,
+   "input_chars": 39
+  },
+  {
+   "task": "day_of_week",
+   "all_right": true,
+   "right": 5,
+   "inputs": 5,
+   "answer_tokens": 30,
+   "c0_code_tokens": 84,
+   "input_chars": 60
+  },
+  {
+   "task": "islands",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 32,
+   "c0_code_tokens": 25,
+   "input_chars": 47
+  },
+  {
+   "task": "ranges",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 37,
+   "c0_code_tokens": 62,
+   "input_chars": 38
+  },
+  {
+   "task": "tictactoe",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 24,
+   "c0_code_tokens": 87,
+   "input_chars": 55
+  },
+  {
+   "task": "bowling",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 24,
+   "c0_code_tokens": 72,
+   "input_chars": 195
+  },
+  {
+   "task": "stock_profit",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 24,
+   "c0_code_tokens": 27,
+   "input_chars": 35
+  },
+  {
+   "task": "meeting_rooms",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 24,
+   "c0_code_tokens": 39,
+   "input_chars": 54
+  },
+  {
+   "task": "determinant",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 24,
+   "c0_code_tokens": 14,
+   "input_chars": 75
+  },
+  {
+   "task": "path_sum",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 25,
+   "c0_code_tokens": 94,
+   "input_chars": 45
+  },
+  {
+   "task": "change_coins",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 30,
+   "c0_code_tokens": 111,
+   "input_chars": 40
+  },
+  {
+   "task": "caesar_crack",
+   "all_right": true,
+   "right": 3,
+   "inputs": 3,
+   "answer_tokens": 28,
+   "c0_code_tokens": 58,
+   "input_chars": 70
+  }
+ ]
+}

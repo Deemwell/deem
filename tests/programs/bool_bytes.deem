@@ -1,0 +1,1 @@
+p=fill(5,true) p[1]=false q=[true,false] q.push(true) f(a)={a[0]=false a} r=f(q) s=p+q print(p q r s len(s) [x @x:s]|?_) v=fill(4,false) d(u)={v[u]=true u<3?d(u+1)} d(0) print(v)

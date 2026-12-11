@@ -1,0 +1,5 @@
+// # Read a file line by line
+// Count lines/words of a text file; `lines` returns [str].
+p="cb_demo.txt" write(p,"alpha beta\ngamma\n")
+n=0 w=0 @l:lines(p){n+=1 w+=len(split(l,""))}
+print("lines {n} words {w}")

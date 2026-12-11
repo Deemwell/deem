@@ -1,0 +1,12 @@
+// integer and float arithmetic (Python-compatible floor division / modulo)
+print(7/2, -7/2, 7%3, -7%3, 7%-3, 2**10, 2**0)
+print(7.0/2, -7.5%2.0, 1.5*4, 0.1+0.2, 1e20, 1.0e-7, 3.0, -0.0+0.0)
+// int is 64 bits; leaving that range is a runtime error (R0112), here caught by ??
+print(9223372036854775807-1, 9223372036854775807+1, 2**63, -(2**64)/3, 2**64%7, 10**30/10**28)
+x=10 x+=5 x*=2 x-=1 x/=4 x%=4
+print(x, abs(-3), abs(-2.5), min(3,1), max(2.0,7.5))
+print(sqrt(16), floor(2.7), ceil(2.1), round(2.5), round(3.5), round(-0.4))
+print(float(3)/2, int(3.9), int(-3.9), int("42")+1, float("1.25"))
+r=2.0 print(r*2, 3.14159*r*r)
+n=3 print(float(n)*0.5)
+print(-2**2, (-2)**2, 2**3**2)

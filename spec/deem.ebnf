@@ -1,0 +1,55 @@
+(* Deem v0.1 — reference grammar (ISO 14977-style EBNF).
+   Tokens may be separated by any whitespace; whitespace is significant in exactly one place:
+   in `postfix`, "(" and "[" continue an expression only when NOT preceded by whitespace. *)
+
+program     = { item [ ";" ] } ;
+item        = import | struct_def | fn_def | stmt ;
+import      = "#" ( ident | string ) ;
+struct_def  = ident "{" [ field { "," field } ] "}" ;          (* top level only *)
+field       = ident ":" type ;
+fn_def      = ident "(" [ param { "," param } ] ")" [ ":" type ] "=" expr ;   (* top level only *)
+param       = ident [ ":" type ] ;
+type        = ident                                            (* int float bool str unit any range or struct *)
+            | "[" type "]" | "[" type ":" type "]"
+            | "(" [ type { "," type } ] ")" "->" type ;
+
+stmt        = loop | block                                     (* block-like statements end the statement *)
+            | expr [ assign_op expr ]
+            | ident ":" type "=" expr ;
+assign_op   = "=" | "+=" | "-=" | "*=" | "/=" | "%=" ;
+block       = "{" { stmt [ ";" ] } "}" ;
+
+expr        = lambda | pipe ;
+lambda      = "\" param { "," param } "." expr ;
+pipe        = tern { "|" ( lambda | postfix ) | "|:" tern | "|?" tern } ;
+tern        = fallback [ "?" branch [ ":" branch ] ] ;
+branch      = lambda | tern [ assign_op tern ] ;              (* `c?x=1` is sugar for `c?{x=1}` *)
+fallback    = or { "??" or } ;
+or          = and { "||" and } ;
+and         = cmp { "&&" cmp } ;
+cmp         = range [ ( "==" | "!=" | "<" | "<=" | ">" | ">=" ) range ] ;   (* not chainable *)
+range       = add [ ".." add ] ;
+add         = mul { ( "+" | "-" ) mul } ;
+mul         = unary { ( "*" | "/" | "%" ) unary } ;
+unary       = ( "-" | "!" ) unary | pow ;
+pow         = postfix [ "**" unary ] ;
+postfix     = primary { "(" [ expr { "," expr } ] ")" | "[" expr "]" | "." ident } ;
+primary     = int | float | string | "true" | "false" | ident | "_"
+            | "(" expr ")" | array | map | block | loop | return | lambda ;
+array       = "[" [ expr { "," expr } [ "," ] ] "]" ;
+map         = "[" ":" "]" | "[" expr ":" expr { "," expr ":" expr } [ "," ] "]" ;
+loop        = "@" ( "^"                                        (* break *)
+                  | ">"                                        (* continue *)
+                  | block                                      (* forever *)
+                  | ident [ "," ident ] ":" expr block         (* for-each / range *)
+                  | expr block ) ;                             (* while *)
+return      = "^" [ expr ] ;
+
+ident       = letter { letter | digit | "_" } ;
+int         = digit { digit } ;
+float       = digit { digit } "." digit { digit } [ ( "e" | "E" ) [ "+" | "-" ] digit { digit } ]
+            | digit { digit } ( "e" | "E" ) [ "+" | "-" ] digit { digit } ;
+string      = '"' { char | escape | "{" expr "}" } '"'      (* `{` followed by an expression start interpolates *)
+            | "'" { rawchar | "\'" | "\\" } "'" ;          (* raw string *)
+escape      = "\" ( "n" | "t" | "r" | "0" | "\" | '"' | "{" | "}" ) ;
+comment     = "//" { any-char-except-newline } ;

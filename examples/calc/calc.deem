@@ -1,0 +1,97 @@
+// Deem calculator: tokenizer + precedence-climbing parser + REPL.
+// run:  deem run examples/calc/calc.deem                 (interactive, `quit` to exit)
+//       deem run examples/calc/calc.deem -- "2+3*4" "sqrt(2)^2"
+// test: deem test examples/calc/calc.deem
+
+R{v:float,p:int}
+
+isdig(c)=c>="0"&&c<="9"
+isal(c)=(c>="a"&&c<="z")||(c>="A"&&c<="Z")||c=="_"
+
+//> tokenize("12+x*(3.5)")==["12","+","x","*","(","3.5",")"]
+tokenize(s)={cs=chars(s) n=len(cs) i=0 ts=[] @i<n{
+  c=cs[i]
+  c==" "?{i+=1 @>}
+  isdig(c)||c=="."?{j=i @j<n&&(isdig(cs[j])||cs[j]=="."){j+=1} ts+=[join(cs[i..<j],"")] i=j @>}
+  isal(c)?{j=i @j<n&&(isal(cs[j])||isdig(cs[j])){j+=1} ts+=[join(cs[i..<j],"")] i=j @>}
+  contains("+-*/%^()=",c)?{ts+=[c] i+=1 @>}
+  fail("unexpected character '{c}'")
+} ts}
+
+apply(f,x)=f=="sqrt"?(x<0.0?fail("sqrt of a negative number"):sqrt(x)):f=="sin"?sin(x):f=="cos"?cos(x):f=="tan"?tan(x):f=="abs"?abs(x):f=="ln"?(x<=0.0?fail("ln of a non-positive number"):log(x)):f=="exp"?exp(x):f=="floor"?float(floor(x)):f=="round"?float(round(x)):fail("unknown function '{f}'")
+
+at(ts,p)=p<len(ts)?ts[p]:""
+
+prim(ts,p,env)={
+  t=at(ts,p)
+  t==""?fail("unexpected end of expression");
+  t=="("?{r=expr(ts,p+1,env) at(ts,r.p)!=")"?fail("missing ')'"); ^R(r.v,r.p+1)};
+  isdig(t[0])||t[0]=="."?^R(float(t)??fail("bad number '{t}'"),p+1);
+  isal(t[0])&&at(ts,p+1)=="("?{r=expr(ts,p+2,env) at(ts,r.p)!=")"?fail("missing ')' after {t}("); ^R(apply(t,r.v),r.p+1)};
+  isal(t[0])?^R(env[t]??fail("unknown variable '{t}'"),p+1);
+  fail("unexpected '{t}'")
+}
+
+// right-associative power binds tighter than unary minus: -2^2 = -4
+power(ts,p,env)={b=prim(ts,p,env) at(ts,b.p)=="^"?{e=unary(ts,b.p+1,env) ^R(b.v**e.v,e.p)}; b}
+unary(ts,p,env)=at(ts,p)=="-"?{r=unary(ts,p+1,env) R(-r.v,r.p)}:at(ts,p)=="+"?unary(ts,p+1,env):power(ts,p,env)
+
+term(ts,p,env)={l=unary(ts,p,env) @contains(["*","/","%"],at(ts,l.p)){
+  op=at(ts,l.p) r=unary(ts,l.p+1,env)
+  (op!="*"&&r.v==0.0)?fail("division by zero");
+  l=R(op=="*"?l.v*r.v:op=="/"?l.v/r.v:l.v%r.v,r.p)
+} l}
+
+expr(ts,p,env)={l=term(ts,p,env) @contains(["+","-"],at(ts,l.p)){
+  op=at(ts,l.p) r=term(ts,l.p+1,env)
+  l=R(op=="+"?l.v+r.v:l.v-r.v,r.p)
+} l}
+
+evalts(ts,env)={r=expr(ts,0,env) r.p!=len(ts)?fail("unexpected '{ts[r.p]}'"); r.v}
+
+//> calc("2+3*4",[:])==14.0
+//> calc("(2+3)*4",[:])==20.0
+//> calc("2^3^2",[:])==512.0
+//> calc("-2^2",[:])==-4.0
+//> calc("10/4",[:])==2.5
+//> calc("7%3",[:])==1.0
+//> calc("sqrt(16)+abs(-3)",[:])==7.0
+//> calc("x*2",["x":21.0])==42.0
+//> (calc("2*(3",[:])??-1.0)==-1.0
+calc(s,env)=evalts(tokenize(s),env)
+
+//> fmt(3.0)=="3"
+//> fmt(2.5)=="2.5"
+fmt(v)=v==float(floor(v))&&abs(v)<1e15?str(floor(v)):str(v)
+
+// one line of input -> (new environment, text to print)
+Step{env:[str:float],out:str}
+//> step("y = 6*7",[:]).out=="y = 42"
+//> step("1/0",[:]).out=="error: division by zero"
+step(line,env)={
+  ts=tokenize(line)??[]
+  len(ts)==0&&trim(line)!=""?^Step(env,"error: {error()}");
+  len(ts)>=2&&ts[1]=="="&&isal(ts[0][0])?{
+    v=evalts(ts[2..<len(ts)],env)??-1.0
+    msg=error()
+    msg!=""?^Step(env,"error: {msg}");
+    env[ts[0]]=v
+    ^Step(env,"{ts[0]} = {fmt(v)}")
+  };
+  v=evalts(ts,env)??0.0
+  msg=error()
+  msg!=""?^Step(env,"error: {msg}");
+  env["ans"]=v
+  Step(env,fmt(v))
+}
+
+env=["pi":pi,"e":exp(1.0)]
+a=args()
+len(a)>0?{@x:a{s=step(x,env) env=s.env print(s.out)}}:{
+  print("Deem calculator. Operators: + - * / % ^ ( ), functions: sqrt sin cos tan abs ln exp floor round, variables: x = expr, `ans`, `quit` to exit")
+  @{
+    line=trim(input())
+    line==""||line=="quit"?@^;
+    s=step(line,env) env=s.env print(s.out)
+  }
+}

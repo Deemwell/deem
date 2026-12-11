@@ -1,0 +1,29 @@
+{
+ "suite": "fresh",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "step6_ft",
+ "pack": "spec/prompt_concepts.txt",
+ "summary": {
+  "solved": "1/1",
+  "solved_dev": "0/0",
+  "solved_test": "1/1",
+  "first_try": 1,
+  "completion_tokens_est": 79,
+  "prompt_tokens_est": 787
+ },
+ "results": [
+  {
+   "task": "friend_groups",
+   "lang": "aix",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "a=split(line,\"|\") n=ints(a[0])[0] s=len(a)>1?a[1]:\"\" es=[[int(x) @x:split(e,\"-\")] @e:split(s,\",\")|?len(_)>2] c=comps([i @i:1..n],es) [len(c),max(c|:len(_))]\n"
+   ],
+   "errors": [],
+   "completion_tokens": 79,
+   "prompt_tokens": 787
+  }
+ ]
+}

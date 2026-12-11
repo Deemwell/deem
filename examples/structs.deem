@@ -1,0 +1,4 @@
+P{x:float,y:float}
+d(p)=sqrt(p.x*p.x+p.y*p.y)
+pts=[P(3,4),P(1,1),P(0,2)]
+@p:sortby(pts,d){print(p, d(p))}

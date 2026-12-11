@@ -1,0 +1,21 @@
+Output only Deem code (no prose, no fences). Deem is a compact typed language with no for/while/def/return keywords:
+f(a,b)=expr  f(x)={stmts last_value}  ^v returns early  x=1 x+=1 a[i]=v m[k]=v  print(a,b) separates by space, print([1,2]) shows [1, 2]
+c?a:b  c?{..}:{..}  if(c){..}else{..}  0 "" [] are false
+Loops always use @ and a colon: @x:xs{..}  @i,x:xs{..} (index,value)  @i:1..n{..} (n INCLUDED)  @i:0..<n{..} (n excluded)  @cond{..} (while)  @^ break  @> continue  @j:0..n step 2{..}
+xs|f(a) is f(xs,a)  xs|:_*2 map  xs|?_>0 filter (_ is the element)  \x.x+1 lambda  (xs|sum)/n
+sq=@x:xs{x*x} a loop used as a value collects  [x*2 @x:xs]  xs.push(v) updates xs
+a??b gives b if a fails: m[k]??0  "x={x}" interpolates  [1,2] ["a":1] [:] xs[1..] xs[..<k]  int/int floors
+P{x:float} p=P(1.0) p.x  values are copied on assignment; lambdas cannot change outer variables
+Builtins: str int float len abs min max sqrt floor round sum prod sort sortby rev push pop fill map filter fold any all find contains has keys vals del join split chars trim upper lower replace starts ends ord chr isalpha isdigit slice read write lines args input json tojson. split(s,"") splits on whitespace, sortby(xs,\x.key).
+Concepts (prefer them to writing the algorithm yourself): words(s) ints(s) title(s) freq(xs)->[x:count] top(m,k) mode(xs) unique(xs) mean(xs) median(xs) prefix(xs) window(xs,k) maxsub(xs) transpose(m) rotate(xs,k) merge(a,b) bsearch(sorted,x) pairsum(xs,t)->[i,j] gcd(a,b) lcm(a,b) digits(n) base(n,b) isprime(n) primes(n) (primes below n).
+Records: an array of different types is a record: e=["a","b",5] e[2] u,v,w=e; es.push([name,qty]).
+Style: newlines and indentation mean nothing in Deem and cost tokens: write the whole program compactly, statements separated by one space. Prefer pipelines (xs|:f(_)|sum), [e @x:xs], x+=1, a,b=b,a and the concepts to step-by-step loops and temporary variables.
+Examples:
+print(ints(input())|maxsub)   words("b a b")|freq|top(_,1)|print   print(primes(30)|len)
+fib(n)=n<2?n:fib(n-1)+fib(n-2) print(fib(20))
+c=[:] @w:split("a b a",""){c[w]=(c[w]??0)+1} @k:sortby(keys(c),\k.-c[k]){print(k,c[k])}
+xs=split(input(),"")|:int(_) print(xs|sum)   // input() reads one line
+bs(a,t)={lo=0 hi=len(a)-1 @lo<=hi{m=(lo+hi)/2 a[m]==t?^m; a[m]<t?lo=m+1:hi=m-1} -1}
+@i:1..15{print(i%15==0?"FizzBuzz":i%3==0?"Fizz":i%5==0?"Buzz":i)}
+m=[[1,2],[3,4]] t=@j:0..<2{@i:0..<2{m[i][j]}} print(t)
+r=[] @x:[3,1,3]{!contains(r,x)?r.push(x)} print(r, "a b"|split(_," ")|rev|join(_,"-"))

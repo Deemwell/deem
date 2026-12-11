@@ -1,0 +1,5 @@
+// JSON in, JSON out. Raw '...' strings need no escaping; a struct serialises to a JSON object.
+R{count:int,avg:float,oldest:str}
+d=json('[{"name":"Ann","age":31},{"name":"Bob","age":25},{"name":"Cid","age":40}]')
+ages=d|:int(_.age)
+print(tojson(R(len(d),float(sum(ages))/float(len(ages)),str(sortby(d,\u.-int(u.age))[0].name))))

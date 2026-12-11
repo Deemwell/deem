@@ -1,0 +1,539 @@
+{
+ "suite": "40",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "final_haiku",
+ "pack": "spec/prompt_concepts.txt",
+ "summary": {
+  "solved": "40/40",
+  "solved_dev": "20/20",
+  "solved_test": "20/20",
+  "first_try": 40,
+  "completion_tokens_est": 2169,
+  "prompt_tokens_est": 4122
+ },
+ "results": [
+  {
+   "task": "reverse_words",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nwords = sys.stdin.readline().split()\nprint(' '.join(reversed(words)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 19,
+   "prompt_tokens": 91
+  },
+  {
+   "task": "vowel_count",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nfor w in sys.stdin.readline().split():\n    print(w, sum(1 for c in w.lower() if c in 'aeiou'))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 32,
+   "prompt_tokens": 116
+  },
+  {
+   "task": "palindrome",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nw = sys.stdin.readline().strip().lower()\nprint('yes' if w == w[::-1] else 'no')\n"
+   ],
+   "errors": [],
+   "completion_tokens": 28,
+   "prompt_tokens": 83
+  },
+  {
+   "task": "caesar",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nline = sys.stdin.readline().rstrip('\\r\\n')\nk_str, _, text = line.partition(' ')\nk = int(k_str) % 26\nout = []\nfor c in text:\n    if 'a' <= c <= 'z':\n        out.append(chr((ord(c) - 97 + k) % 26 + 97))\n    else:\n        out.append(c)\nprint(''.join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 88,
+   "prompt_tokens": 117
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\ns = sys.stdin.readline().lower()\ncounts = [0] * 26\nfor c in s:\n    if 'a' <= c <= 'z':\n        counts[ord(c) - 97] += 1\nbest = 0\nfor i in range(26):\n    if counts[i] > counts[best]:\n        best = i\nprint(chr(best + 97))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 84,
+   "prompt_tokens": 100
+  },
+  {
+   "task": "capitalize",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nline = sys.stdin.readline().rstrip('\\r\\n')\nprint(' '.join(w[:1].upper() + w[1:] for w in line.split(' ')))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 37,
+   "prompt_tokens": 91
+  },
+  {
+   "task": "rle",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\ns = sys.stdin.readline().strip()\nout = []\ni = 0\nwhile i < len(s):\n    j = i\n    while j < len(s) and s[j] == s[i]:\n        j += 1\n    out.append(s[i] + str(j - i))\n    i = j\nprint(''.join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 74,
+   "prompt_tokens": 113
+  },
+  {
+   "task": "longest_word",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nbest = ''\nfor w in sys.stdin.readline().split():\n    if len(w) > len(best):\n        best = w\nprint(best)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 32,
+   "prompt_tokens": 90
+  },
+  {
+   "task": "anagram",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nparts = sys.stdin.readline().split()\na, b = parts[0].lower(), parts[1].lower()\nprint('yes' if sorted(a) == sorted(b) else 'no')\n"
+   ],
+   "errors": [],
+   "completion_tokens": 43,
+   "prompt_tokens": 93
+  },
+  {
+   "task": "unique_chars",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\ns = sys.stdin.readline().rstrip('\\r\\n')\nseen = set()\nout = []\nfor c in s:\n    if c not in seen:\n        seen.add(c)\n        out.append(c)\nprint(''.join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 49,
+   "prompt_tokens": 86
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nn = int(sys.stdin.readline())\nfor i in range(1, n + 1):\n    if i % 15 == 0:\n        print('FizzBuzz')\n    elif i % 3 == 0:\n        print('Fizz')\n    elif i % 5 == 0:\n        print('Buzz')\n    else:\n        print(i)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 75,
+   "prompt_tokens": 135
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nfrom math import gcd\na, b = map(int, sys.stdin.readline().split())\ng = gcd(a, b)\nprint(g, a * b // g)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 37,
+   "prompt_tokens": 89
+  },
+  {
+   "task": "digit_sum",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\ns = sys.stdin.readline().strip()\nprint(sum(int(c) for c in s if c.isdigit()))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 78
+  },
+  {
+   "task": "fib_n",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nn = int(sys.stdin.readline())\na, b = 0, 1\nfor _ in range(n):\n    a, b = b, a + b\nprint(a)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 40,
+   "prompt_tokens": 92
+  },
+  {
+   "task": "binary",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nn = int(sys.stdin.readline())\nprint(bin(n)[2:])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 16,
+   "prompt_tokens": 83
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nn = int(sys.stdin.readline())\nres = []\nfor m in range(2, n + 1):\n    s = 1\n    d = 2\n    while d * d <= m:\n        if m % d == 0:\n            s += d\n            if d * d != m:\n                s += m // d\n        d += 1\n    if s == m:\n        res.append(str(m))\nprint(' '.join(res) if res else 'none')\n"
+   ],
+   "errors": [],
+   "completion_tokens": 104,
+   "prompt_tokens": 100
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nn = int(sys.stdin.readline())\nsteps = 0\nwhile n != 1:\n    n = n // 2 if n % 2 == 0 else 3 * n + 1\n    steps += 1\nprint(steps)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 55,
+   "prompt_tokens": 99
+  },
+  {
+   "task": "is_prime",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nn = int(sys.stdin.readline())\nok = n >= 2\nd = 2\nwhile ok and d * d <= n:\n    if n % d == 0:\n        ok = False\n    d += 1\nprint('yes' if ok else 'no')\n"
+   ],
+   "errors": [],
+   "completion_tokens": 61,
+   "prompt_tokens": 81
+  },
+  {
+   "task": "count_primes",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nn = int(sys.stdin.readline())\nprimes = []\nfor m in range(2, n):\n    p = True\n    d = 2\n    while d * d <= m:\n        if m % d == 0:\n            p = False\n            break\n        d += 1\n    if p:\n        primes.append(m)\nprint(len(primes), primes[-1])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 83,
+   "prompt_tokens": 93,
+   "run_seconds": 33.5584
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nn = int(sys.stdin.readline())\nbest_num, best_steps = 1, 0\nfor m in range(1, n + 1):\n    x = m\n    s = 0\n    while x != 1:\n        x = x // 2 if x % 2 == 0 else 3 * x + 1\n        s += 1\n    if s > best_steps:\n        best_num, best_steps = m, s\nprint(best_num, best_steps)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 107,
+   "prompt_tokens": 110,
+   "run_seconds": 7.0874
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nn = int(sys.stdin.readline())\nprint(sum((i * i) % 7 for i in range(n)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 26,
+   "prompt_tokens": 89,
+   "run_seconds": 1.3957
+  },
+  {
+   "task": "two_sum",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nvals = sys.stdin.readline().split()\ntarget = int(vals[0])\nnums = list(map(int, vals[1:]))\nans = None\nfor i in range(len(nums)):\n    for j in range(i + 1, len(nums)):\n        if nums[i] + nums[j] == target:\n            ans = (i, j)\n            break\n    if ans is not None:\n        break\nprint('none' if ans is None else str(ans[0]) + ' ' + str(ans[1]))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 109,
+   "prompt_tokens": 132
+  },
+  {
+   "task": "dedupe",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nseen = set()\nout = []\nfor x in sys.stdin.readline().split():\n    v = int(x)\n    if v not in seen:\n        seen.add(v)\n        out.append(str(v))\nprint(' '.join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 49,
+   "prompt_tokens": 105
+  },
+  {
+   "task": "second_largest",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nnums = set(map(int, sys.stdin.readline().split()))\nif len(nums) < 2:\n    print('none')\nelse:\n    print(sorted(nums)[-2])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 38,
+   "prompt_tokens": 96
+  },
+  {
+   "task": "rotate",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nvals = sys.stdin.readline().split()\nk = int(vals[0])\nnums = list(map(int, vals[1:]))\nn = len(nums)\nif n == 0:\n    print('')\nelse:\n    k %= n\n    res = nums[n - k:] + nums[:n - k]\n    print(' '.join(map(str, res)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 75,
+   "prompt_tokens": 117
+  },
+  {
+   "task": "max_subarray",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nnums = list(map(int, sys.stdin.readline().split()))\nbest = cur = nums[0]\nfor x in nums[1:]:\n    cur = max(x, cur + x)\n    best = max(best, cur)\nprint(best)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 52,
+   "prompt_tokens": 101
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nout = []\ns = 0\nfor x in map(int, sys.stdin.readline().split()):\n    s += x\n    out.append(str(s))\nprint(' '.join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 40,
+   "prompt_tokens": 92
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nleft, right = sys.stdin.readline().split('|')\na = list(map(int, left.split()))\nb = list(map(int, right.split()))\nprint(' '.join(map(str, sorted(a + b))))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 44,
+   "prompt_tokens": 124
+  },
+  {
+   "task": "moving_avg",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nvals = sys.stdin.readline().split()\nk = int(vals[0])\nnums = list(map(int, vals[1:]))\nout = []\nfor i in range(len(nums) - k + 1):\n    out.append(str(sum(nums[i:i + k]) // k))\nprint(' '.join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 65,
+   "prompt_tokens": 119
+  },
+  {
+   "task": "binary_search",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nvals = sys.stdin.readline().split()\nt = int(vals[0])\nnums = list(map(int, vals[1:]))\nlo, hi = 0, len(nums) - 1\nans = -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if nums[mid] == t:\n        ans = mid\n        break\n    elif nums[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(ans)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 111,
+   "prompt_tokens": 109
+  },
+  {
+   "task": "transpose",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nline = sys.stdin.readline().strip()\nrows = [list(map(int, r.split())) for r in line.split(';')]\ncols = len(rows[0])\nout = []\nfor c in range(cols):\n    out.append(' '.join(str(rows[r][c]) for r in range(len(rows))))\nprint(';'.join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 69,
+   "prompt_tokens": 124
+  },
+  {
+   "task": "row_sums",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nline = sys.stdin.readline().strip()\nrows = [list(map(int, r.split())) for r in line.split(';')]\nprint(' '.join(str(sum(r)) for r in rows))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 41,
+   "prompt_tokens": 99
+  },
+  {
+   "task": "word_freq",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\ncounts = {}\nfor w in sys.stdin.readline().split():\n    counts[w] = counts.get(w, 0) + 1\nfor w in sorted(counts, key=lambda x: -counts[x])[:3]:\n    print(w, counts[w])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 56,
+   "prompt_tokens": 131
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nfrom collections import Counter\nc = Counter(w[0] for w in sys.stdin.readline().split() if w)\nfor k in sorted(c):\n    print(k + ':' + str(c[k]))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 43,
+   "prompt_tokens": 121
+  },
+  {
+   "task": "median",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nnums = sorted(map(int, sys.stdin.readline().split()))\nn = len(nums)\nif n % 2 == 1:\n    print(nums[n // 2])\nelse:\n    print((nums[n // 2 - 1] + nums[n // 2]) // 2)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 62,
+   "prompt_tokens": 96
+  },
+  {
+   "task": "mode",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nfrom collections import Counter\nc = Counter(map(int, sys.stdin.readline().split()))\nprint(max(c, key=lambda v: (c[v], -v)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 35,
+   "prompt_tokens": 93
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nwords = sys.stdin.readline().split()\nprint(' '.join(sorted(words, key=lambda w: (len(w), w))))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 28,
+   "prompt_tokens": 92
+  },
+  {
+   "task": "histogram",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nc = {}\nfor x in map(int, sys.stdin.readline().split()):\n    b = (x // 10) * 10\n    c[b] = c.get(b, 0) + 1\nfor b in sorted(c):\n    print(str(b) + ':' + str(c[b]))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 65,
+   "prompt_tokens": 144
+  },
+  {
+   "task": "range_stats",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nnums = list(map(int, sys.stdin.readline().split()))\nprint(min(nums), max(nums), sum(nums))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 99
+  },
+  {
+   "task": "dot_product",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nleft, right = sys.stdin.readline().split('|')\na = list(map(int, left.split()))\nb = list(map(int, right.split()))\nprint(sum(x * y for x, y in zip(a, b)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 47,
+   "prompt_tokens": 99
+  }
+ ]
+}

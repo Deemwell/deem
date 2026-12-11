@@ -1,0 +1,3 @@
+// helper module (functions only)
+clamp(x,lo,hi)=x<lo?lo:x>hi?hi:x
+mean(xs)=float(sum(xs))/float(len(xs))

@@ -1,0 +1,276 @@
+{
+ "suite": "fresh",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "final_haiku",
+ "pack": "spec/prompt_concepts.txt",
+ "summary": {
+  "solved": "20/20",
+  "solved_dev": "10/10",
+  "solved_test": "10/10",
+  "first_try": 20,
+  "completion_tokens_est": 2839,
+  "prompt_tokens_est": 2438
+ },
+ "results": [
+  {
+   "task": "rle_codec",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nline = sys.stdin.readline().strip()\nmode, data = line.split(' ', 1)\nif mode == 'enc':\n    out = []\n    i = 0\n    while i < len(data):\n        j = i\n        while j < len(data) and data[j] == data[i]:\n            j += 1\n        out.append(data[i] + str(j - i))\n        i = j\n    print(''.join(out))\nelse:\n    out = []\n    i = 0\n    while i < len(data):\n        ch = data[i]\n        i += 1\n        j = i\n        while j < len(data) and data[j].isdigit():\n            j += 1\n        out.append(ch * int(data[i:j]))\n        i = j\n    print(''.join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 172,
+   "prompt_tokens": 140
+  },
+  {
+   "task": "edit_distance",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\na, b = sys.stdin.readline().split()\nm, n = len(a), len(b)\nprev = list(range(n + 1))\nfor i in range(1, m + 1):\n    cur = [i] + [0] * n\n    for j in range(1, n + 1):\n        cost = 0 if a[i - 1] == b[j - 1] else 1\n        cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)\n    prev = cur\nprint(prev[n])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 134,
+   "prompt_tokens": 102
+  },
+  {
+   "task": "lis_len",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nimport bisect\n\nnums = list(map(int, sys.stdin.readline().split()))\ntails = []\nfor x in nums:\n    k = bisect.bisect_left(tails, x)\n    if k == len(tails):\n        tails.append(x)\n    else:\n        tails[k] = x\nprint(len(tails))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 69,
+   "prompt_tokens": 98
+  },
+  {
+   "task": "coin_ways",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nleft, right = sys.stdin.readline().split('|')\namount = int(left.strip())\ncoins = list(map(int, right.split()))\nways = [0] * (amount + 1)\nways[0] = 1\nfor c in coins:\n    for s in range(c, amount + 1):\n        ways[s] += ways[s - c]\nprint(ways[amount])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 82,
+   "prompt_tokens": 114
+  },
+  {
+   "task": "task_order",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nimport heapq\n\nline = sys.stdin.readline().strip()\nedges = {}\nindeg = {}\nfor part in line.split(','):\n    part = part.strip()\n    if not part:\n        continue\n    a, b = part.split('>')\n    a = a.strip()\n    b = b.strip()\n    indeg.setdefault(a, 0)\n    indeg.setdefault(b, 0)\n    edges.setdefault(a, [])\n    edges.setdefault(b, [])\n    edges[a].append(b)\n    indeg[b] += 1\nheap = [t for t in indeg if indeg[t] == 0]\nheapq.heapify(heap)\norder = []\nwhile heap:\n    t = heapq.heappop(heap)\n    order.append(t)\n    for nb in edges[t]:\n        indeg[nb] -= 1\n        if indeg[nb] == 0:\n            heapq.heappush(heap, nb)\nif len(order) < len(indeg):\n    print('cycle')\nelse:\n    print(' '.join(order))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 216,
+   "prompt_tokens": 146
+  },
+  {
+   "task": "friend_groups",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nline = sys.stdin.readline().strip()\nleft, right = line.split('|')\nn = int(left.strip())\nparent = list(range(n + 1))\n\n\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\n\n\nfor pair in right.split(','):\n    pair = pair.strip()\n    if not pair:\n        continue\n    u, v = map(int, pair.split('-'))\n    ru, rv = find(u), find(v)\n    if ru != rv:\n        parent[ru] = rv\nsizes = {}\nfor i in range(1, n + 1):\n    r = find(i)\n    sizes[r] = sizes.get(r, 0) + 1\nprint(len(sizes), max(sizes.values(), default=0))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 174,
+   "prompt_tokens": 133
+  },
+  {
+   "task": "spiral",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nrows = [list(map(int, r.split())) for r in sys.stdin.readline().strip().split(';')]\nres = []\nif rows and rows[0]:\n    top, bottom = 0, len(rows) - 1\n    left, right = 0, len(rows[0]) - 1\n    while top <= bottom and left <= right:\n        for j in range(left, right + 1):\n            res.append(rows[top][j])\n        top += 1\n        for i in range(top, bottom + 1):\n            res.append(rows[i][right])\n        right -= 1\n        if top <= bottom:\n            for j in range(right, left - 1, -1):\n                res.append(rows[bottom][j])\n            bottom -= 1\n        if left <= right:\n            for i in range(bottom, top - 1, -1):\n                res.append(rows[i][left])\n            left += 1\nprint(' '.join(map(str, res)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 209,
+   "prompt_tokens": 130
+  },
+  {
+   "task": "rotate_matrix",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nline = sys.stdin.readline()\nk_s, mat_s = line.split('|')\nk = int(k_s.strip())\nm = [list(map(int, r.split())) for r in mat_s.strip().split(';')]\nfor _ in range(k % 4):\n    m = [list(reversed(col)) for col in zip(*m)]\nprint(';'.join(' '.join(map(str, r)) for r in m))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 88,
+   "prompt_tokens": 118
+  },
+  {
+   "task": "rpn_eval",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nops = {'+', '-', '*', '/'}\nst = []\nfor tok in sys.stdin.readline().split():\n    if tok in ops:\n        b = st.pop()\n        a = st.pop()\n        if tok == '+':\n            st.append(a + b)\n        elif tok == '-':\n            st.append(a - b)\n        elif tok == '*':\n            st.append(a * b)\n        else:\n            st.append(a // b)\n    else:\n        st.append(int(tok))\nprint(st[-1])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 105,
+   "prompt_tokens": 98
+  },
+  {
+   "task": "day_of_week",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nimport datetime\n\nnames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']\ny, m, d = map(int, sys.stdin.readline().strip().split('-'))\nprint(names[datetime.date(y, m, d).weekday()])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 60,
+   "prompt_tokens": 100
+  },
+  {
+   "task": "islands",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nfrom collections import deque\n\nrows = [r.strip() for r in sys.stdin.readline().strip().split(';') if r.strip()]\ng = [[c == '1' for c in r] for r in rows]\nh = len(g)\nw = len(g[0]) if h else 0\nseen = [[False] * w for _ in range(h)]\ncount = 0\nbest = 0\nfor i in range(h):\n    for j in range(w):\n        if g[i][j] and not seen[i][j]:\n            count += 1\n            area = 0\n            q = deque([(i, j)])\n            seen[i][j] = True\n            while q:\n                x, y = q.popleft()\n                area += 1\n                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                    nx, ny = x + dx, y + dy\n                    if 0 <= nx < h and 0 <= ny < w and g[nx][ny] and not seen[nx][ny]:\n                        seen[nx][ny] = True\n                        q.append((nx, ny))\n            best = max(best, area)\nprint(count, best)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 269,
+   "prompt_tokens": 127
+  },
+  {
+   "task": "ranges",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nnums = [int(x) for x in sys.stdin.readline().strip().split(',') if x.strip()]\nout = []\ni = 0\nn = len(nums)\nwhile i < n:\n    j = i\n    while j + 1 < n and nums[j + 1] == nums[j] + 1:\n        j += 1\n    if j > i:\n        out.append(str(nums[i]) + '-' + str(nums[j]))\n    else:\n        out.append(str(nums[i]))\n    i = j + 1\nprint(','.join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 121,
+   "prompt_tokens": 142
+  },
+  {
+   "task": "tictactoe",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nb = [r.strip() for r in sys.stdin.readline().strip().split(';')]\nlines = list(b)\nlines.extend([''.join(b[r][c] for r in range(3)) for c in range(3)])\nlines.append(''.join(b[i][i] for i in range(3)))\nlines.append(''.join(b[i][2 - i] for i in range(3)))\nwinner = None\nfor ln in lines:\n    if ln == 'XXX':\n        winner = 'X'\n        break\n    if ln == 'OOO':\n        winner = 'O'\n        break\nif winner:\n    print(winner)\nelif all(c != '.' for r in b for c in r):\n    print('draw')\nelse:\n    print('none')\n"
+   ],
+   "errors": [],
+   "completion_tokens": 162,
+   "prompt_tokens": 130
+  },
+  {
+   "task": "bowling",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nr = list(map(int, sys.stdin.read().split()))\ntotal = 0\ni = 0\nfor frame in range(10):\n    if r[i] == 10:\n        total += 10 + r[i + 1] + r[i + 2]\n        i += 1\n    elif r[i] + r[i + 1] == 10:\n        total += 10 + r[i + 2]\n        i += 2\n    else:\n        total += r[i] + r[i + 1]\n        i += 2\nprint(total)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 125,
+   "prompt_tokens": 137
+  },
+  {
+   "task": "stock_profit",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\np = list(map(int, sys.stdin.readline().split()))\nbest = 0\nlow = None\nfor x in p:\n    if low is None or x < low:\n        low = x\n    elif x - low > best:\n        best = x - low\nprint(best)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 62,
+   "prompt_tokens": 105
+  },
+  {
+   "task": "meeting_rooms",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nev = []\nfor part in sys.stdin.readline().strip().split(','):\n    part = part.strip()\n    if not part:\n        continue\n    s, e = map(int, part.split('-'))\n    ev.append((s, 1))\n    ev.append((e, -1))\nev.sort()\ncur = 0\nbest = 0\nfor _, d in ev:\n    cur += d\n    best = max(best, cur)\nprint(best)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 97,
+   "prompt_tokens": 119
+  },
+  {
+   "task": "determinant",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nfrom fractions import Fraction\n\nrows = [list(map(int, r.split())) for r in sys.stdin.readline().strip().split(';')]\nn = len(rows)\nm = [[Fraction(x) for x in r] for r in rows]\ndet = Fraction(1)\nfor c in range(n):\n    p = None\n    for r in range(c, n):\n        if m[r][c] != 0:\n            p = r\n            break\n    if p is None:\n        det = Fraction(0)\n        break\n    if p != c:\n        m[c], m[p] = m[p], m[c]\n        det = -det\n    det *= m[c][c]\n    for r in range(c + 1, n):\n        f = m[r][c] / m[c][c]\n        for k in range(c, n):\n            m[r][k] -= f * m[c][k]\nprint(int(det))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 199,
+   "prompt_tokens": 98
+  },
+  {
+   "task": "path_sum",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\ng = [list(map(int, r.split())) for r in sys.stdin.readline().strip().split(';')]\nh = len(g)\nw = len(g[0])\ndp = [[0] * w for _ in range(h)]\nfor i in range(h):\n    for j in range(w):\n        if i == 0 and j == 0:\n            best = 0\n        else:\n            cands = []\n            if i > 0:\n                cands.append(dp[i - 1][j])\n            if j > 0:\n                cands.append(dp[i][j - 1])\n            best = max(cands)\n        dp[i][j] = g[i][j] + best\nprint(dp[h - 1][w - 1])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 161,
+   "prompt_tokens": 123
+  },
+  {
+   "task": "change_coins",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\n\nleft, right = sys.stdin.readline().split('|')\namount = int(left.strip())\ncoins = sorted(set(int(x) for x in right.split()), reverse=True)\nbest = [None] * (amount + 1)\nbest[0] = ()\nfor a in range(1, amount + 1):\n    cand = None\n    for c in coins:\n        if c <= a and best[a - c] is not None:\n            t = tuple(sorted(best[a - c] + (c,), reverse=True))\n            if cand is None or len(t) < len(cand) or (len(t) == len(cand) and t > cand):\n                cand = t\n    best[a] = cand\nif amount == 0:\n    print('')\nelif best[amount] is None:\n    print('impossible')\nelse:\n    print(' '.join(map(str, best[amount])))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 187,
+   "prompt_tokens": 153
+  },
+  {
+   "task": "caesar_crack",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "import sys\nfrom collections import Counter\n\ns = sys.stdin.readline().strip('\\r\\n')\ncnt = Counter(ch for ch in s if 'a' <= ch <= 'z')\nif cnt:\n    top = max(cnt.values())\n    most = min(ch for ch, v in cnt.items() if v == top)\n    shift = (ord(most) - ord('e')) % 26\nelse:\n    shift = 0\nout = []\nfor ch in s:\n    if 'a' <= ch <= 'z':\n        out.append(chr((ord(ch) - ord('a') - shift) % 26 + ord('a')))\n    else:\n        out.append(ch)\nprint(''.join(out))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 147,
+   "prompt_tokens": 125
+  }
+ ]
+}

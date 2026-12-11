@@ -1,0 +1,22 @@
+{
+  "name": "deem-language",
+  "displayName": "Deem language",
+  "description": "Syntax highlighting for Deem (.deem)",
+  "version": "0.1.0",
+  "publisher": "deem",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "deem",
+        "aliases": ["Deem", "deem"],
+        "extensions": [".deem"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      { "language": "deem", "scopeName": "source.deem", "path": "./syntaxes/deem.tmLanguage.json" }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+// LLVM path (`deem build --llvm`): heavy pure numeric `map`s run on threads, results in order
+work(x,k)={s=0 @i:0..<3000{s+=(x*i+i/3+k)%7} s}
+k=5
+r=0..<200|:work(_,k)
+print(r|sum, r[199], (0..<50)|:work(_,1)|sum)
+fs=[1.5,2.5,3.5]|:{x=_ s=0.0 @i:0..<1000{s+=x*float(i)} s}
+print(fs, [3,4]|:{x=_ t=0 @i:0..<500{t+=i%x} t>400})

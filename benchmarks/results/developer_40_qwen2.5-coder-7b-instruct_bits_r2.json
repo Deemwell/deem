@@ -1,0 +1,844 @@
+{
+ "suite": "40",
+ "model": "qwen2.5-coder-7b-instruct",
+ "base": "http://127.0.0.1:1243/v1",
+ "temperature": 0.0,
+ "attempts": 3,
+ "feedback": "human",
+ "grammar": false,
+ "summary": {
+  "aix": {
+   "success_rate": 0.275,
+   "first_try_success": 0.15,
+   "mean_attempts": 2.6,
+   "completion_tokens": 2859,
+   "prompt_tokens": 70807,
+   "gen_seconds": 69.7,
+   "total_tokens": 73666,
+   "tokens_per_second": 41.0,
+   "sure_tokens_p90": 0.774,
+   "sure_tokens_p99": 0.539,
+   "decision_bits": 560.6,
+   "bits_per_token": 0.196,
+   "choice_tokens_p_lt_0_5": 196,
+   "solved_dev": "8/20",
+   "solved_test": "3/20"
+  }
+ },
+ "results": [
+  {
+   "task": "reverse_words",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1810,
+   "completion_tokens": 10,
+   "gen_seconds": 1.5,
+   "success": false,
+   "errors": [
+    "error E0417 at 1:1: built-in `rev` cannot be used as a value. hint: to call it write `rev(..)` with no space before `(`; to pass it as a value wrap it: `\\x.rev(x)`",
+    "For input:\nthe quick brown fox\nThe program printed:\nxof nworb kciuq eht\nExpected:\nfox brown quick the",
+    "For input:\nthe quick brown fox\nThe program printed:\nxof nworb kciuq eht\nExpected:\nfox brown quick the"
+   ],
+   "codes": [
+    "rev\n",
+    "rev(line)\n",
+    "rev(line)\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "vowel_count",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1943,
+   "completion_tokens": 123,
+   "gen_seconds": 3.12,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:15: unknown variable `xs`",
+    "error E0402 at 1:15: unknown variable `xs`",
+    "error E0402 at 1:15: unknown variable `xs`"
+   ],
+   "codes": [
+    "line|split|@w:xs{vowels=0 w|lower|chars|@c:xs{vowels+=c in \"aeiou\"} print(w, vowels)}\n",
+    "line|split|@w:xs{vowels=0 w|lower|chars|@c:xs{vowels+=c in \"aeiou\"} print(w, vowels)}\n",
+    "line|split|@w:xs{vowels=0 w|lower|chars|@c:xs{vowels+=c in \"aeiou\"} print(w, vowels)}\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "palindrome",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 1210,
+   "completion_tokens": 30,
+   "gen_seconds": 1.01,
+   "success": true,
+   "errors": [
+    "error E0401 at 1:3: unknown function `stdin`. hint: did you mean `sin`?"
+   ],
+   "codes": [
+    "w=stdin() ispal(lower(w))?\"yes\":\"no\"\n",
+    "w=readline() ispal(lower(w))?\"yes\":\"no\"\n"
+   ],
+   "final_code": "w=readline() ispal(lower(w))?\"yes\":\"no\"\n",
+   "code_chars": 40,
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "caesar",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2119,
+   "completion_tokens": 52,
+   "gen_seconds": 2.29,
+   "success": false,
+   "errors": [
+    "error E0304 at 2:1: argument 1 of `caesar` must be str, found [int]",
+    "For input:\n3 hello world\nThe program printed:\n\nExpected:\nkhoor zruog",
+    "error E0304 at 2:7: argument 1 of `caesar` must be str, found int"
+   ],
+   "codes": [
+    "k,*a=nums\ncaesar(a,k)\n",
+    "k,*a=nums\njoin([caesar(str(x),k) @x:a],\" \")\n",
+    "k,*a=nums\njoin([caesar(x,k) @x:a],\" \")\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1961,
+   "completion_tokens": 51,
+   "gen_seconds": 1.68,
+   "success": false,
+   "errors": [
+    "error E0304 at 24:22: `keys` expects [?6:?7] here, found ?1. hint: signature: keys([K:V])->[K]",
+    "error E0304 at 24:22: `keys` expects [?6:?7] here, found ?1. hint: signature: keys([K:V])->[K]",
+    "error E0304 at 24:22: `keys` expects [?6:?7] here, found ?1. hint: signature: keys([K:V])->[K]"
+   ],
+   "codes": [
+    "line|lower|chars|freq|top(1,1)[0]\n",
+    "line|lower|chars|freq|top(1,1)[0]\n",
+    "line|lower|chars|freq|top(1,1)[0]\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "capitalize",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1823,
+   "completion_tokens": 27,
+   "gen_seconds": 0.82,
+   "success": false,
+   "errors": [
+    "error E0304 at 1:1: argument 1 of `akey` must be str, found [str]",
+    "error E0303 at 1:1: `join` called with 1 argument(s). hint: signature: join([T],str)->str",
+    "For input:\nhello big world\nThe program printed:\nBDEGHILLLOORW\nExpected:\nHello Big World"
+   ],
+   "codes": [
+    "ws|akey|upper\n",
+    "ws|join|akey|upper\n",
+    "ws|join(\" \")|akey|upper\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "rle",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2303,
+   "completion_tokens": 72,
+   "gen_seconds": 1.58,
+   "success": false,
+   "errors": [
+    "error E0206 at 1:30: expected parameter name, found `[`. hint: parameters are plain names, optionally typed: `f(a,b:int)=...`",
+    "error E0206 at 1:30: expected parameter name, found `[`. hint: parameters are plain names, optionally typed: `f(a,b:int)=...`",
+    "error E0206 at 1:30: expected parameter name, found `[`. hint: parameters are plain names, optionally typed: `f(a,b:int)=...`"
+   ],
+   "codes": [
+    "s=stdin() rle(s) | join(map(\\[ch,n].ch+str(n),\"\",\"\"))\n",
+    "s=stdin() rle(s) | join(map(\\[ch,n].ch+str(n),\"\",\"\"))\n",
+    "s=stdin() rle(s) | join(map(\\[ch,n].ch+str(n),\"\",\"\"))\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "longest_word",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1883,
+   "completion_tokens": 42,
+   "gen_seconds": 1.06,
+   "success": false,
+   "errors": [
+    "error E0403 at 1:30: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2",
+    "error E0403 at 1:30: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2",
+    "error E0403 at 1:30: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2"
+   ],
+   "codes": [
+    "line|split maxby(sort(unique(_)),\\x.len)\n",
+    "line|split maxby(sort(unique(_)),\\x.len)\n",
+    "line|split maxby(sort(unique(_)),\\x.len)\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "anagram",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 1147,
+   "completion_tokens": 80,
+   "gen_seconds": 1.64,
+   "success": true,
+   "errors": [
+    "error E0304 at 1:46: `sort` expects [?6] here, found str. hint: signature: sort([T])->[T]"
+   ],
+   "codes": [
+    "a,b=split(line) a=lower(a) b=lower(b) a=sort(a) b=sort(b) a==b?\"yes\":\"no\"\n",
+    "a,b=split(line) a=lower(a) b=lower(b) a=chars(a) b=chars(b) a=sort(a) b=sort(b) a==b?\"yes\":\"no\"\n"
+   ],
+   "final_code": "a,b=split(line) a=lower(a) b=lower(b) a=chars(a) b=chars(b) a=sort(a) b=sort(b) a==b?\"yes\":\"no\"\n",
+   "code_chars": 96,
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "unique_chars",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1959,
+   "completion_tokens": 52,
+   "gen_seconds": 1.35,
+   "success": false,
+   "errors": [
+    "error E0401 at 1:6: unknown function `stdin`. hint: did you mean `sin`?",
+    "error E0303 at 1:17: `join` called with 1 argument(s). hint: signature: join([T],str)->str",
+    "For input:\nprogramming\nThe program printed:\np r o g a m i n\nExpected:\nprogamin"
+   ],
+   "codes": [
+    "line=stdin() chars(line)|unique|join\n",
+    "line=readline() chars(line)|unique|join\n",
+    "line=readline() chars(line)|unique|join(\" \")\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 597,
+   "completion_tokens": 59,
+   "gen_seconds": 1.58,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(line) @i:1..n{if(i%3==0&&i%5==0){print(\"FizzBuzz\")}else if(i%3==0){print(\"Fizz\")}else if(i%5==0){print(\"Buzz\")}else{print(i)}}\n"
+   ],
+   "final_code": "n=int(line) @i:1..n{if(i%3==0&&i%5==0){print(\"FizzBuzz\")}else if(i%3==0){print(\"Fizz\")}else if(i%5==0){print(\"Buzz\")}else{print(i)}}\n",
+   "code_chars": 133,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2051,
+   "completion_tokens": 39,
+   "gen_seconds": 1.98,
+   "success": false,
+   "errors": [
+    "For input:\n48 18\nThe program printed:\n144\nExpected:\n6 144",
+    "For input:\n48 18\nThe program printed:\n144\nExpected:\n6 144",
+    "For input:\n48 18\nThe program printed:\n144\nExpected:\n6 144"
+   ],
+   "codes": [
+    "a,b=nums gcd(a,b) lcm(a,b)\n",
+    "a,b=nums gcd(a,b) lcm(a,b)\n",
+    "a,b=nums gcd(a,b) lcm(a,b)\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "digit_sum",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 643,
+   "completion_tokens": 11,
+   "gen_seconds": 0.68,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=nums[0] sum(digits(n))\n"
+   ],
+   "final_code": "n=nums[0] sum(digits(n))\n",
+   "code_chars": 25,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "fib_n",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2805,
+   "completion_tokens": 106,
+   "gen_seconds": 4.05,
+   "success": true,
+   "errors": [
+    "For input:\n10\nruntime error[R0101]: index out of range\n   in aix__k0<[int],int>\n   in main",
+    "error E0304 at 1:32: `append` expects str here, found [?4]. hint: `append(path,text)` appends to a file; to add an element use `push(xs,v)` or `xs+=[v]`"
+   ],
+   "codes": [
+    "n=int(input()) f=[0,1] @i:2..n{f[i]=f[i-1]+f[i-2]} print(f[n])\n",
+    "n=int(input()) f=[0,1] @i:2..n{f.append(f[i-1]+f[i-2])} print(f[n])\n",
+    "n=int(input()) f=[0,1] @i:2..n{f+=[f[i-1]+f[i-2]]} print(f[n])\n"
+   ],
+   "final_code": "n=int(input()) f=[0,1] @i:2..n{f+=[f[i-1]+f[i-2]]} print(f[n])\n",
+   "code_chars": 63,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "binary",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 1061,
+   "completion_tokens": 14,
+   "gen_seconds": 0.66,
+   "success": true,
+   "errors": [
+    "error E0401 at 1:1: unknown function `bin`. hint: did you mean `min`?"
+   ],
+   "codes": [
+    "bin(nums[0])\n",
+    "base(nums[0],2)\n"
+   ],
+   "final_code": "base(nums[0],2)\n",
+   "code_chars": 16,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2285,
+   "completion_tokens": 166,
+   "gen_seconds": 4.31,
+   "success": false,
+   "errors": [
+    "error E0201 at 2:20: expected `,` or `)` in argument list, found `->`. expected one of: , )",
+    "error E0201 at 2:20: expected `,` or `)` in argument list, found `->`. expected one of: , )",
+    "error E0201 at 2:20: expected `,` or `)` in argument list, found `->`. expected one of: , )"
+   ],
+   "codes": [
+    "n=int(line)\nfactors(n)=filter(x->n%x==0,1..n-1)\nperfect(n)=sum(factors(n))==n\n@i:1..n{if(perfect(i)){print(i,\" \")}}\n",
+    "n=int(line)\nfactors(n)=filter(x->n%x==0,1..n-1)\nperfect(n)=sum(factors(n))==n\n@i:1..n{if(perfect(i)){print(i,\" \")}}\n",
+    "n=int(line)\nfactors(n)=filter(x->n%x==0,1..n-1)\nperfect(n)=sum(factors(n))==n\n@i:1..n{if(perfect(i)){print(i,\" \")}}\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2111,
+   "completion_tokens": 116,
+   "gen_seconds": 3.69,
+   "success": false,
+   "errors": [
+    "error E0213 at 1:34: expected `{` to start the loop body, found `:`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0201 at 1:40: expected expression, found `:`. expected one of: number string name ( [ { @ ^ \\ - ! true false _",
+    "error E0201 at 1:40: expected expression, found `:`. expected one of: number string name ( [ { @ ^ \\ - ! true false _"
+   ],
+   "codes": [
+    "n=int(input()) steps=0 while n!=1: if n%2==0: n/=2 else: n=3*n+1 steps+=1 print(int(steps))\n",
+    "n=int(input()) steps=0 @n!=1{ if n%2==0: n/=2 else: n=3*n+1 steps+=1 } print(int(steps))\n",
+    "n=int(input()) steps=0 @n!=1{ if n%2==0: n/=2 else: n=3*n+1 steps+=1 } print(int(steps))\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "is_prime",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 670,
+   "completion_tokens": 12,
+   "gen_seconds": 0.49,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "isprime(nums[0])?\"yes\":\"no\"\n"
+   ],
+   "final_code": "isprime(nums[0])?\"yes\":\"no\"\n",
+   "code_chars": 28,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "count_primes",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 530,
+   "completion_tokens": 38,
+   "gen_seconds": 1.06,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(input()) primes_below_n=primes(n) count_primes=len(primes_below_n) max_prime=max(primes_below_n) print(count_primes, max_prime)\n"
+   ],
+   "final_code": "n=int(input()) primes_below_n=primes(n) count_primes=len(primes_below_n) max_prime=max(primes_below_n) print(count_primes, max_prime)\n",
+   "code_chars": 134,
+   "run_seconds": 0.4315,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2006,
+   "completion_tokens": 138,
+   "gen_seconds": 2.81,
+   "success": false,
+   "errors": [
+    "error E0401 at 1:11: unknown function `f`",
+    "error E0401 at 1:11: unknown function `f`",
+    "error E0401 at 1:11: unknown function `f`"
+   ],
+   "codes": [
+    "n=nums[0] f(x){c=0 while x>1{x=x%2==0?x/2:3*x+1 c+=1} c} maxby(1..n,f)\n",
+    "n=nums[0] f(x){c=0 while x>1{x=x%2==0?x/2:3*x+1 c+=1} c} maxby(1..n,f)\n",
+    "n=nums[0] f(x){c=0 while x>1{x=x%2==0?x/2:3*x+1 c+=1} c} maxby(1..n,f)\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1745,
+   "completion_tokens": 81,
+   "gen_seconds": 1.61,
+   "success": false,
+   "errors": [
+    "error E0209 at 1:39: unexpected `:` after expression. hint: type annotations are only allowed on a plain variable: `x:int=0`",
+    "error E0209 at 1:39: unexpected `:` after expression. hint: type annotations are only allowed on a plain variable: `x:int=0`",
+    "error E0209 at 1:39: unexpected `:` after expression. hint: type annotations are only allowed on a plain variable: `x:int=0`"
+   ],
+   "codes": [
+    "n=int(input()) sum=0 for i in range(n): sum=(sum+(i*i)%7)%7 print(sum)\n",
+    "n=int(input()) sum=0 for i in range(n): sum=(sum+(i*i)%7)%7 print(sum)\n",
+    "n=int(input()) sum=0 for i in range(n): sum=(sum+(i*i)%7)%7 print(sum)\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "two_sum",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2182,
+   "completion_tokens": 133,
+   "gen_seconds": 2.49,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:44: unknown variable `m`",
+    "For input:\n9 2 7 11 15\nThe program printed:\n\nExpected:\n0 1",
+    "For input:\n9 2 7 11 15\nThe program printed:\n\nExpected:\n0 1"
+   ],
+   "codes": [
+    "t,n=split(line) t=int(t) @i,x:nums{if(x in m){print(i \" \" m[x]) @^} m[x]=i}\n",
+    "t,n=split(line) t=int(t) m=[:] @i,x:nums{if(x in m){print(i \" \" m[x]) @^} m[x]=i}\n",
+    "t,n=split(line) t=int(t) m=[:] @i,x:nums{if(x in m){print(i \" \" m[t-x]) @^} m[x]=i}\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "dedupe",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1910,
+   "completion_tokens": 60,
+   "gen_seconds": 1.28,
+   "success": false,
+   "errors": [
+    "For input:\n3 1 3 2 1 5 2\nThe program printed:\n5 3 2 1\nExpected:\n3 1 2 5",
+    "For input:\n3 1 3 2 1 5 2\nThe program printed:\n5 3 2 1\nExpected:\n3 1 2 5",
+    "For input:\n3 1 3 2 1 5 2\nThe program printed:\n5 3 2 1\nExpected:\n3 1 2 5"
+   ],
+   "codes": [
+    "nums|sortby(\\x.-x)|unique|join(\" \")\n",
+    "nums|sortby(\\x.-x)|unique|join(\" \")\n",
+    "nums|sortby(\\x.-x)|unique|join(\" \")\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "second_largest",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2363,
+   "completion_tokens": 87,
+   "gen_seconds": 1.76,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:38: unknown variable `x`",
+    "error E0403 at 1:38: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2",
+    "error E0403 at 1:38: `_` can only be used inside `|:` (map) or `|?` (filter). hint: example: xs|:_*2"
+   ],
+   "codes": [
+    "nums|sortby(\\x.-x)|unique|@x:1..<len(x){x[1]}\n",
+    "nums|sortby(\\x.-x)|unique|@x:1..<len(_){_[-1]}\n",
+    "nums|sortby(\\x.-x)|unique|@x:1..<len(_){_[-1]}\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "rotate",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2000,
+   "completion_tokens": 79,
+   "gen_seconds": 1.57,
+   "success": false,
+   "errors": [
+    "For input:\n2 1 2 3 4 5\nThe program printed:\n1\nExpected:\n4 5 1 2 3",
+    "For input:\n2 1 2 3 4 5\nThe program printed:\n1\nExpected:\n4 5 1 2 3",
+    "For input:\n2 1 2 3 4 5\nThe program printed:\n1\nExpected:\n4 5 1 2 3"
+   ],
+   "codes": [
+    "k,nums=split(read(),' ')\nnums=rotate(nums,int(k))\nprint(join(nums,' '))\n",
+    "k,nums=split(read(),' ')\nnums=rotate(nums,int(k))\nprint(join(nums,' '))\n",
+    "k,nums=split(read(),' ')\nnums=rotate(nums,int(k))\nprint(join(nums,' '))\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "max_subarray",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1786,
+   "completion_tokens": 68,
+   "gen_seconds": 1.35,
+   "success": false,
+   "errors": [
+    "For input:\n-2 1 -3 4 -1 2 1 -5 4\nThe program printed:\n3\nExpected:\n6",
+    "error E0302 at 38:20: operator `-` cannot combine int and range",
+    "error E0302 at 38:20: operator `-` cannot combine int and range"
+   ],
+   "codes": [
+    "nums|window(2)|map(\\a:a[0]+a[1])|max\n",
+    "nums|window(1..len(nums))|map(sum)|max\n",
+    "nums|window(1..len(nums))|map(sum)|max\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1920,
+   "completion_tokens": 28,
+   "gen_seconds": 0.73,
+   "success": false,
+   "errors": [
+    "error E0417 at 1:13: built-in `sum` cannot be used as a value. hint: to call it write `sum(..)` with no space before `(`; to pass it as a value wrap it: `\\x.sum(x)`",
+    "error E0320 at 1:16: cannot infer the type of this expression. hint: add a type annotation, e.g. `xs:[int]=[]` or `f(x:str)=...`",
+    "error E0320 at 1:30: cannot infer the type of this expression. hint: add a type annotation, e.g. `xs:[int]=[]` or `f(x:str)=...`"
+   ],
+   "codes": [
+    "nums|prefix sum\n",
+    "nums|prefix \\x.sum(x)\n",
+    "nums:[int]=[] nums|prefix \\x.sum(x)\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1942,
+   "completion_tokens": 47,
+   "gen_seconds": 1.03,
+   "success": false,
+   "errors": [
+    "error E0302 at 49:88: operator `+` cannot combine [str] and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 49:88: operator `+` cannot combine [str] and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 49:88: operator `+` cannot combine [str] and str. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "a,b=split(read(),'|') merge(a,b)\n",
+    "a,b=split(read(),'|') merge(a,b) |join(' ')\n",
+    "a,b=split(read(),'|') merge(a,b) |join(' ')\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "moving_avg",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2236,
+   "completion_tokens": 97,
+   "gen_seconds": 1.93,
+   "success": false,
+   "errors": [
+    "For input:\n3 1 2 3 4 5 6\nThe program printed:\n2\n3\n4\nExpected:\n2 3 4 5",
+    "error E0201 at 1:61: expected `,` or `)` in argument list, found `=`. expected one of: , )",
+    "error E0201 at 1:61: expected `,` or `)` in argument list, found `=`. expected one of: , )"
+   ],
+   "codes": [
+    "k,*a=nums n=len(a) @i:0..<n-k{print(int(sum(a[i:i+k])/k))}\n",
+    "k,*a=nums n=len(a) @i:0..<n-k{print(int(sum(a[i:i+k])/k),end=\" \")}.print()\n",
+    "k,*a=nums n=len(a) @i:0..<n-k{print(int(sum(a[i:i+k])/k),end=\" \")}.print()\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "binary_search",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2017,
+   "completion_tokens": 101,
+   "gen_seconds": 2.08,
+   "success": false,
+   "errors": [
+    "error E0302 at 52:52: operator `==` cannot combine int and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "For input:\n9 1 3 5 7 9 11\nThe program printed:\n-1\nExpected:\n4",
+    "For input:\n9 1 3 5 7 9 11\nThe program printed:\n-1\nExpected:\n4"
+   ],
+   "codes": [
+    "t,n=split(read()) n=int(n) a=map(int,split(read())) i=bsearch(a,t) print(i)\n",
+    "t,n=split(read()) n=int(n) a=map(int,split(read())) i=bsearch(a,int(t)) print(i)\n",
+    "t,n=split(read()) n=int(n) a=map(int,split(read())) i=bsearch(a,int(t)) print(i)\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "transpose",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2153,
+   "completion_tokens": 96,
+   "gen_seconds": 1.95,
+   "success": false,
+   "errors": [
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {"
+   ],
+   "codes": [
+    "m=[ints(r) @r:split(line,\";\")] @t:transpose(m) @t|join(\" \") @t|join(\";\")\n",
+    "m=[ints(r) @r:split(line,\";\")] @t:transpose(m) @t|join(\" \") @t|join(\";\")\n",
+    "m=[ints(r) @r:split(line,\";\")] @t:transpose(m) @t|join(\" \") @t|join(\";\")\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "row_sums",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 580,
+   "completion_tokens": 22,
+   "gen_seconds": 0.53,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "m=[ints(r) @r:split(line,\";\")] [sum(r) @r:m]\n"
+   ],
+   "final_code": "m=[ints(r) @r:split(line,\";\")] [sum(r) @r:m]\n",
+   "code_chars": 45,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "word_freq",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 603,
+   "completion_tokens": 36,
+   "gen_seconds": 0.74,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:3]]\n"
+   ],
+   "final_code": "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:3]]\n",
+   "code_chars": 64,
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2378,
+   "completion_tokens": 108,
+   "gen_seconds": 2.04,
+   "success": false,
+   "errors": [
+    "error E0212 at 1:55: expected `.` after lambda parameters, found `)`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,",
+    "error E0212 at 1:55: expected `.` after lambda parameters, found `)`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,",
+    "error E0212 at 1:55: expected `.` after lambda parameters, found `)`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,"
+   ],
+   "codes": [
+    "c=[:] @w:ws{c[w[0]]+=1} [[k,c[k]] @k:sortby(keys(c),\\k)[::1]]\n",
+    "c=[:] @w:ws{c[w[0]]+=1} [[k,c[k]] @k:sortby(keys(c),\\k)[::1]]\n",
+    "c=[:] @w:ws{c[w[0]]+=1} [[k,c[k]] @k:sortby(keys(c),\\k)[::1]]\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "median",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 1320,
+   "completion_tokens": 105,
+   "gen_seconds": 1.91,
+   "success": true,
+   "errors": [
+    "error E0302 at 1:80: operator `/` cannot combine str and ?11. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "nums=split(str(read()),\" \") a=sort(nums) n=len(a) mid=n/2 if n%2==0{print(int((a[mid-1]+a[mid])/2))}else{print(int(a[mid]))}\n",
+    "nums=split(str(read()),\" \") a=sort(nums) n=len(a) mid=n/2 if n%2==0{print(int((int(a[mid-1])+int(a[mid]))/2))}else{print(int(a[mid]))}\n"
+   ],
+   "final_code": "nums=split(str(read()),\" \") a=sort(nums) n=len(a) mid=n/2 if n%2==0{print(int((int(a[mid-1])+int(a[mid]))/2))}else{print(int(a[mid]))}\n",
+   "code_chars": 135,
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "mode",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2090,
+   "completion_tokens": 67,
+   "gen_seconds": 1.38,
+   "success": false,
+   "errors": [
+    "error E0304 at 1:1: `split` expects str here, found [int]. hint: signature: split(str,str)->[str]",
+    "error E0303 at 1:1: `top` takes 2 argument(s), got 3. hint: signature: top(m,k)",
+    "error E0304 at 1:1: `split` expects str here, found [int]. hint: signature: split(str,str)->[str]"
+   ],
+   "codes": [
+    "nums|split(\" \")|map(int)|freq|top(1,1)\n",
+    "line|split(\" \")|map(int)|freq|top(1,1)\n",
+    "nums|split(\" \")|map(int)|freq|top(1)\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1946,
+   "completion_tokens": 39,
+   "gen_seconds": 0.93,
+   "success": false,
+   "errors": [
+    "error E0212 at 1:26: expected `.` after lambda parameters, found `)`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,",
+    "error E0212 at 1:26: expected `.` after lambda parameters, found `)`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,",
+    "error E0212 at 1:26: expected `.` after lambda parameters, found `)`. hint: lambdas are written `\\x.body` or `\\a,b.body`. expected one of: . ,"
+   ],
+   "codes": [
+    "ws|sortby(\\w.\\w.length,\\w)\n",
+    "ws|sortby(\\w.\\w.length,\\w)\n",
+    "ws|sortby(\\w.\\w.length,\\w)\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "histogram",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2495,
+   "completion_tokens": 192,
+   "gen_seconds": 3.46,
+   "success": false,
+   "errors": [
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {"
+   ],
+   "codes": [
+    "line|split(\" \")|ints|@x:sort|@i:0..<10|@j:10..100|@k:i..<j|@v:count(x,k)|@v?{print(i/10,\":\",v)}\n",
+    "line|split(\" \")|ints|@x:sort|@i:0..<10|@j:10..100|@k:i..<j|@v:count(x,k)|@v?{print(i/10,\":\",v)}\n",
+    "line|split(\" \")|ints|@x:sort|@i:0..<10|@j:10..100|@k:i..<j|@v:count(x,k)|@v?{print(i/10,\":\",v)}\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "range_stats",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 1906,
+   "completion_tokens": 34,
+   "gen_seconds": 0.86,
+   "success": false,
+   "errors": [
+    "error E0417 at 1:7: built-in `min` cannot be used as a value. hint: to call it write `min(..)` with no space before `(`; to pass it as a value wrap it: `\\x.min(x)`",
+    "error E0307 at 1:1: cannot call a value of type int with arguments ([int])",
+    "error E0307 at 1:1: cannot call a value of type int with arguments ([int])"
+   ],
+   "codes": [
+    "nums|{min max sum}\n",
+    "nums|{min(nums) max(nums) sum(nums)}\n",
+    "nums|{min(nums) max(nums) sum(nums)}\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "dot_product",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 2318,
+   "completion_tokens": 141,
+   "gen_seconds": 2.66,
+   "success": false,
+   "errors": [
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {"
+   ],
+   "codes": [
+    "nums|parts(\" \")|ints|@a:zip|@b:map(\\x.x[1])|@c:map(\\x.x[0]*x[1])|sum\n",
+    "nums|parts(\" \")|ints|@a:zip|@b:map(\\x.x[1])|@c:map(\\x.x[0]*x[1])|sum\n",
+    "nums|parts(\" \")|ints|@a:zip|@b:map(\\x.x[1])|@c:map(\\x.x[0]*x[1])|sum\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  }
+ ]
+}

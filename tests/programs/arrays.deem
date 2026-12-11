@@ -1,0 +1,13 @@
+xs=[5,3,8,1]
+xs+=[7] xs[0]=9 print(xs, len(xs), xs[-1], xs[1..<3],)
+print(xs|sort, xs|rev, xs|sum, xs|prod, min(xs), max(xs))
+print(xs|:_*2, xs|?_>4, fold(xs,0,\a,x.a+x), any(xs,\x.x>8), all(xs,\x.x>0))
+print(find(xs,8), find(xs,42), contains(xs,1), push(xs,0), pop(xs), fill(3,0))
+m=[[1,2],[3,4]] m[1][0]=30 m[0]+=[5] print(m, m[1][0], len(m[0]))
+grid=fill(3,fill(3,0)) @i:0..<3{grid[i][i]=1} print(grid)
+fs=[1.5,2.5] fs+=[3.0] print(fs, fs|sum, dot(fs,fs))
+e=[] e+=["x"] e+=["y"] print(e, len(e))
+ys=[] @i:0..<10{ys=push(ys,i*i)} print(ys)
+print([3,1,2]==[3,1,2], [1,2]<[1,3], [[1],[2]]|:_[0])
+w=["pear","fig","apple"] print(w|sort, sortby(w,\s.len(s)), w|:len(_))
+print(matmul([[1.0,2.0],[3.0,4.0]],[[5.0,6.0],[7.0,8.0]]))

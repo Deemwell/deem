@@ -1,0 +1,10 @@
+[package]
+name = "deem_runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+deem_compiler = { path = "../compiler" }
+rayon = "1.12"
+indexmap = "2"

@@ -1,0 +1,831 @@
+{
+ "suite": "40",
+ "model": "qwen2.5-coder-7b-instruct",
+ "base": "http://localhost:1234/v1",
+ "temperature": 0.0,
+ "attempts": 3,
+ "feedback": "human",
+ "grammar": true,
+ "summary": {
+  "aix": {
+   "success_rate": 0.35,
+   "first_try_success": 0.225,
+   "mean_attempts": 2.48,
+   "completion_tokens": 6711,
+   "prompt_tokens": 166100,
+   "gen_seconds": 429.8,
+   "total_tokens": 172811,
+   "tokens_per_second": 15.6,
+   "sure_tokens_p90": 0.899,
+   "sure_tokens_p99": 0.792,
+   "solved_dev": "7/20",
+   "solved_test": "7/20"
+  }
+ },
+ "results": [
+  {
+   "task": "reverse_words",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1548,
+   "completion_tokens": 4,
+   "gen_seconds": 2.69,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "ws|rev\n"
+   ],
+   "final_code": "ws|rev\n",
+   "code_chars": 7,
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "vowel_count",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5036,
+   "completion_tokens": 99,
+   "gen_seconds": 9.7,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:15: unknown variable `for`. hint: loops: `@x:xs{..}`, `@i:0..n{..}`, `@cond{..}`",
+    "error E0402 at 1:15: unknown variable `for`. hint: loops: `@x:xs{..}`, `@i:0..n{..}`, `@cond{..}`",
+    "error E0402 at 1:15: unknown variable `for`. hint: loops: `@x:xs{..}`, `@i:0..n{..}`, `@cond{..}`"
+   ],
+   "codes": [
+    "s=0 @w:ws{v=0 for c in w|c in \"aeiouAEIOU\" v+=1 print(w,v)}\n",
+    "s=0 @w:ws{v=0 for c in w|c in \"aeiouAEIOU\" v+=1 print(w,v)}\n",
+    "s=0 @w:ws{v=0 for c in w|c in \"aeiouAEIOU\" v+=1 print(w,v)}\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "palindrome",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4790,
+   "completion_tokens": 36,
+   "gen_seconds": 7.54,
+   "success": false,
+   "errors": [
+    "error E0401 at 1:24: unknown function `reverse`",
+    "error E0401 at 1:24: unknown function `reverse`",
+    "error E0401 at 1:24: unknown function `reverse`"
+   ],
+   "codes": [
+    "s=trim(lower(line)) s==reverse(s)\n",
+    "s=trim(lower(line)) s==reverse(s)\n",
+    "s=trim(lower(line)) s==reverse(s)\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "caesar",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5000,
+   "completion_tokens": 78,
+   "gen_seconds": 8.41,
+   "success": false,
+   "errors": [
+    "error E0302 at 128:49: operator `%` cannot combine str and ?14. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 128:49: operator `%` cannot combine str and ?14. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 128:49: operator `%` cannot combine str and ?14. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "k,*s=split(line) r=\"\" @c:s{r+=c?caesar(c,k):c} r\n",
+    "k,*s=split(line) r=\"\" @c:s{r+=c?caesar(c,k):c} r\n",
+    "k,*s=split(line) r=\"\" @c:s{r+=c?caesar(c,k):c} r\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4906,
+   "completion_tokens": 120,
+   "gen_seconds": 9.62,
+   "success": false,
+   "errors": [
+    "For input:\nHello World\nThe program printed:\nHello 1\nExpected:\nl",
+    "error E0302 at 1:66: filter condition must be bool, found str",
+    "error E0302 at 1:66: filter condition must be bool, found str"
+   ],
+   "codes": [
+    "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:1]]\n",
+    "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:1]]|?k[0]\n",
+    "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:1]]|?k[0]\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "capitalize",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3185,
+   "completion_tokens": 55,
+   "gen_seconds": 5.84,
+   "success": true,
+   "errors": [
+    "error E0302 at 1:38: operator `+` cannot combine ?3 and str. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "s=0 @w:ws{w=upper(w[0])+lower(w[1:]) s+=w+\" \"} s[:-1]\n",
+    "s=\"\" @w:ws{s+=\" \"+upper(w[0])+lower(w[1:])} s[1:]\n"
+   ],
+   "final_code": "s=\"\" @w:ws{s+=\" \"+upper(w[0])+lower(w[1:])} s[1:]\n",
+   "code_chars": 50,
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "rle",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4957,
+   "completion_tokens": 64,
+   "gen_seconds": 8.48,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:27: operator `+` cannot combine ?1 and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0313 at 1:31: str has no field `format`. hint: AIX has no methods on built-in types; call functions instead, e.g. `len(xs)` or `xs|len`",
+    "error E0313 at 1:31: str has no field `format`. hint: AIX has no methods on built-in types; call functions instead, e.g. `len(xs)` or `xs|len`"
+   ],
+   "codes": [
+    "s=0 @[a,b]:chunks(line,1){s+=a} s\n",
+    "s=\"\" @[a,b]:chunks(line,1){s+=\"{}{}\".format(a,len(b))} s\n",
+    "s=\"\" @[a,b]:chunks(line,1){s+=\"{}{}\".format(a,len(b))} s\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "longest_word",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3156,
+   "completion_tokens": 48,
+   "gen_seconds": 5.98,
+   "success": true,
+   "errors": [
+    "error E0402 at 1:39: unknown variable `m`"
+   ],
+   "codes": [
+    "s=0 @w:ws{if(len(w)>s){s=len(w);m=w}} m\n",
+    "s=0 m=\"\" @w:ws{if(len(w)>s){s=len(w);m=w}} m\n"
+   ],
+   "final_code": "s=0 m=\"\" @w:ws{if(len(w)>s){s=len(w);m=w}} m\n",
+   "code_chars": 45,
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "anagram",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4937,
+   "completion_tokens": 134,
+   "gen_seconds": 9.39,
+   "success": false,
+   "errors": [
+    "error E0304 at 1:46: `sort` expects [?6] here, found str. hint: signature: sort([T])->[T]",
+    "error E0304 at 1:39: cannot assign [str] to `a` of type str",
+    "error E0304 at 1:39: cannot assign [str] to `a` of type str"
+   ],
+   "codes": [
+    "a,b=split(line) a=lower(a) b=lower(b) a=sort(a) b=sort(b) a==b?print(\"yes\"):\"no\"\n",
+    "a,b=split(line) a=lower(a) b=lower(b) a=chars(a) b=chars(b) a=sort(a) b=sort(b) a==b?print(\"yes\"):\"no\"\n",
+    "a,b=split(line) a=lower(a) b=lower(b) a=chars(a) b=chars(b) a=sort(a) b=sort(b) a==b?print(\"yes\"):\"no\"\n"
+   ],
+   "cat": "str",
+   "split": "dev"
+  },
+  {
+   "task": "unique_chars",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4861,
+   "completion_tokens": 58,
+   "gen_seconds": 16.6,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:20: operator `+` cannot combine ?1 and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0209 at 1:34: unexpected `:` after expression. hint: type annotations are only allowed on a plain variable: `x:int=0`",
+    "error E0209 at 1:34: unexpected `:` after expression. hint: type annotations are only allowed on a plain variable: `x:int=0`"
+   ],
+   "codes": [
+    "s=0 @c:chars(line){s+=c if c not in s} s\n",
+    "s=\"\" @c:chars(line){if c not in s:s=s+c} s\n",
+    "s=\"\" @c:chars(line){if c not in s:s=s+c} s\n"
+   ],
+   "cat": "str",
+   "split": "test"
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5056,
+   "completion_tokens": 96,
+   "gen_seconds": 8.92,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:24: operator `+` cannot combine unit and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 1:24: operator `+` cannot combine unit and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 1:24: operator `+` cannot combine unit and str. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "n=int(input()) @i:1..n{print(i%3?\"\":\"Fizz\")+(i%5?\"\":\"Buzz\") or i}\n",
+    "n=int(input()) @i:1..n{print(i%3?\"\":\"Fizz\")+(i%5?\"\":\"Buzz\") or str(i)}\n",
+    "n=int(input()) @i:1..n{print(i%3?\"\":\"Fizz\")+(i%5?\"\":\"Buzz\") or \"{i}\"}\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4904,
+   "completion_tokens": 102,
+   "gen_seconds": 8.77,
+   "success": false,
+   "errors": [
+    "error E0304 at 1:21: cannot assign int to `a` of type str",
+    "error E0304 at 1:21: cannot assign int to `a` of type str",
+    "error E0304 at 1:21: cannot assign int to `a` of type str"
+   ],
+   "codes": [
+    "a,b=split(line,\" \") a=int(a) b=int(b) gcd=gcd(a,b) lcm=(a*b)//gcd print(gcd,lcm)\n",
+    "a,b=split(line,\" \") a=int(a) b=int(b) gcd=gcd(a,b) lcm=(a*b)//gcd print(gcd,lcm)\n",
+    "a,b=split(line,\" \") a=int(a) b=int(b) gcd=gcd(a,b) lcm=(a*b)//gcd print(gcd,lcm)\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "digit_sum",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1539,
+   "completion_tokens": 25,
+   "gen_seconds": 2.74,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(line) s=0 while n>0{s+=n%10 n=n//10} s\n"
+   ],
+   "final_code": "n=int(line) s=0 while n>0{s+=n%10 n=n//10} s\n",
+   "code_chars": 45,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "fib_n",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4947,
+   "completion_tokens": 102,
+   "gen_seconds": 9.27,
+   "success": true,
+   "errors": [
+    "For input:\n10\nruntime error[R0101]: index out of range\n   in aix__k0<[int],int>\n   in main",
+    "error E0304 at 1:32: `append` expects str here, found [?4]. hint: `append(path,text)` appends to a file; to add an element use `push(xs,v)` or `xs+=[v]`"
+   ],
+   "codes": [
+    "n=int(input()) f=[0,1] @i:2..n{f[i]=f[i-1]+f[i-2]} f[n]\n",
+    "n=int(input()) f=[0,1] @i:2..n{f.append(f[i-1]+f[i-2])} f[n]\n",
+    "n=int(input()) f=[0,1] @i:2..n{f.push(f[i-1]+f[i-2])} f[n]\n"
+   ],
+   "final_code": "n=int(input()) f=[0,1] @i:2..n{f.push(f[i-1]+f[i-2])} f[n]\n",
+   "code_chars": 59,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "binary",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1543,
+   "completion_tokens": 18,
+   "gen_seconds": 2.57,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(input()) b=base(n,2) b?b:\"0\"\n"
+   ],
+   "final_code": "n=int(input()) b=base(n,2) b?b:\"0\"\n",
+   "code_chars": 35,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4996,
+   "completion_tokens": 166,
+   "gen_seconds": 12.44,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:38: unknown variable `i`. hint: `i` is a top-level variable that is reassigned, so functions cannot read it; pass it as an argument",
+    "For input:\n5\nThe program printed:\n\nExpected:\nnone",
+    "error E0402 at 1:38: unknown variable `i`. hint: `i` is a top-level variable that is reassigned, so functions cannot read it; pass it as an argument"
+   ],
+   "codes": [
+    "n=int(input()) f(x)={s=0 @i:1..<x|?x%i==0{s+=i} s} a=[] @i:1..n|?f(i)==i{a.push(i)} a\n",
+    "n=int(input()) f(x,i)={s=0 @j:1..<i|?x%j==0{s+=j} s} a=[] @i:1..n|?f(i,i)==i{a.push(i)} a\n",
+    "n=int(input()) f(x)={s=0 @i:1..<x|?x%i==0{s+=i} s} a=[] @i:1..n|?f(i)==i{a.push(i)} a|?len(a)==0?\"none\":join(a,\" \")\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1556,
+   "completion_tokens": 38,
+   "gen_seconds": 3.19,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(input()) steps=0 while n!=1{ if(n%2==0){ n/=2 } else{ n=3*n+1 } steps+=1 } steps\n"
+   ],
+   "final_code": "n=int(input()) steps=0 while n!=1{ if(n%2==0){ n/=2 } else{ n=3*n+1 } steps+=1 } steps\n",
+   "code_chars": 87,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "is_prime",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4967,
+   "completion_tokens": 135,
+   "gen_seconds": 10.37,
+   "success": true,
+   "errors": [
+    "error E0213 at 1:67: expected `{` to start the loop body, found `if`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0402 at 1:88: unknown variable `break`. hint: use `@^` to break out of a loop"
+   ],
+   "codes": [
+    "n=int(input()) isprime=true if n<2 isprime=false i=2 while i*i<=n if n%i==0 isprime=false break if isprime print(\"yes\") else print(\"no\")\n",
+    "n=int(input()) isprime=true if n<2 isprime=false @i:2..sqrt(n){if n%i==0 isprime=false break} if isprime print(\"yes\") else print(\"no\")\n",
+    "n=int(input()) isprime=true if n<2 isprime=false @i:2..sqrt(n){if n%i==0 isprime=false @^} if isprime print(\"yes\") else print(\"no\")\n"
+   ],
+   "final_code": "n=int(input()) isprime=true if n<2 isprime=false @i:2..sqrt(n){if n%i==0 isprime=false @^} if isprime print(\"yes\") else print(\"no\")\n",
+   "code_chars": 132,
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "count_primes",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4919,
+   "completion_tokens": 90,
+   "gen_seconds": 12.97,
+   "success": false,
+   "errors": [
+    "error E0304 at 1:16: cannot assign ?4 to `primes` of type (int)->?4",
+    "error E0304 at 1:16: cannot assign ?4 to `primes` of type (int)->?4",
+    "error E0304 at 1:16: cannot assign ?4 to `primes` of type (int)->?4"
+   ],
+   "codes": [
+    "n=int(input()) primes=primes(n) count=len(primes) max_prime=primes[-1] [count, max_prime]\n",
+    "n=int(input()) primes=primes(n) count=len(primes) max_prime=primes[-1] [count, max_prime]\n",
+    "n=int(input()) primes=primes(n) count=len(primes) max_prime=primes[-1] [count, max_prime]\n"
+   ],
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5125,
+   "completion_tokens": 210,
+   "gen_seconds": 16.39,
+   "success": false,
+   "errors": [
+    "error E0213 at 1:83: expected `{` to start the loop body, found `steps`. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "For input:\n10\nThe program printed:\n10 19\nExpected:\n9 19",
+    "For input:\n10\nThe program printed:\n10 19\nExpected:\n9 19"
+   ],
+   "codes": [
+    "n=int(input()) max_steps=0 max_num=0 for i in range(1,n+1) steps=0 x=i while x!=1 steps+=1 if x%2==0 x=x//2 else x=3*x+1 if steps>max_steps max_steps=steps max_num=i print(max_num,max_steps)\n",
+    "n=int(input()) max_steps=0 max_num=0 @i:1..n{ steps=0 x=i while x!=1{ steps+=1 if x%2==0 x=x//2 else x=3*x+1 } if steps>max_steps max_steps=steps max_num=i } print(max_num,max_steps)\n",
+    "n=int(input()) max_steps=0 max_num=0 @i:1..n{ steps=0 x=i while x!=1{ steps+=1 if x%2==0 x=x//2 else x=3*x+1 } if steps>max_steps max_steps=steps max_num=i } print(max_num,max_steps)\n"
+   ],
+   "cat": "num",
+   "split": "test"
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1548,
+   "completion_tokens": 24,
+   "gen_seconds": 2.76,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "n=int(input()) s=0 @i:0..<n{ s+=i*i % 7 } s\n"
+   ],
+   "final_code": "n=int(input()) s=0 @i:0..<n{ s+=i*i % 7 } s\n",
+   "code_chars": 44,
+   "run_seconds": 0.0347,
+   "cat": "num",
+   "split": "dev"
+  },
+  {
+   "task": "two_sum",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1590,
+   "completion_tokens": 52,
+   "gen_seconds": 3.41,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "t,*a=nums r=[[i,j] @i:0..<len(a) @j:i+1..<len(a)]|?a[_[0]]+a[_[1]]==t r?r[0]:\"none\"\n"
+   ],
+   "final_code": "t,*a=nums r=[[i,j] @i:0..<len(a) @j:i+1..<len(a)]|?a[_[0]]+a[_[1]]==t r?r[0]:\"none\"\n",
+   "code_chars": 84,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "dedupe",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4931,
+   "completion_tokens": 85,
+   "gen_seconds": 8.96,
+   "success": false,
+   "errors": [
+    "error E0314 at 1:28: both sides of `??` have different types: int and [?10:?11]",
+    "error E0314 at 1:28: both sides of `??` have different types: int and [?10:?11]",
+    "error E0314 at 1:28: both sides of `??` have different types: int and [?10:?11]"
+   ],
+   "codes": [
+    "nums|:int s=[:] @n:nums{if n??s{s[n]=1}} s|keys|join\n",
+    "nums|:int s=[:] @n:nums{if n??s{s[n]=1}} s|keys|join(\" \")\n",
+    "nums|:int s=[:] @n:nums{if n??s{s[n]=1}} s|keys|join(\" \")\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "second_largest",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4928,
+   "completion_tokens": 78,
+   "gen_seconds": 9.36,
+   "success": false,
+   "errors": [
+    "error E0311 at 1:1: cannot iterate over int. hint: iterate over an array, a range `a..b`, a string or a map",
+    "error E0311 at 1:1: cannot iterate over int. hint: iterate over an array, a range `a..b`, a string or a map",
+    "error E0311 at 1:1: cannot iterate over int. hint: iterate over an array, a range `a..b`, a string or a map"
+   ],
+   "codes": [
+    "nums|sortby(\\x.-x)|unique|len|?len>1?nums[1]:\"none\"\n",
+    "nums|sortby(\\x.-x)|unique|len|?len>1?nums[1]:\"none\"\n",
+    "nums|sortby(\\x.-x)|unique|len|?len>1?nums[1]:\"none\"\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "rotate",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1574,
+   "completion_tokens": 16,
+   "gen_seconds": 2.56,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "k,*a=split(line) a=rotate(a,int(k)) a\n"
+   ],
+   "final_code": "k,*a=split(line) a=rotate(a,int(k)) a\n",
+   "code_chars": 38,
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "max_subarray",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1558,
+   "completion_tokens": 4,
+   "gen_seconds": 2.31,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "nums|maxsub\n"
+   ],
+   "final_code": "nums|maxsub\n",
+   "code_chars": 12,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4840,
+   "completion_tokens": 41,
+   "gen_seconds": 7.72,
+   "success": false,
+   "errors": [
+    "For input:\n1 2 3 4\nThe program printed:\n\nExpected:\n1 3 6 10",
+    "For input:\n1 2 3 4\nThe program printed:\n1\n3\n6\n10\nExpected:\n1 3 6 10",
+    "For input:\n1 2 3 4\nThe program printed:\n1\n3\n6\n10\nExpected:\n1 3 6 10"
+   ],
+   "codes": [
+    "s=0 @n:nums{s+=n s}\n",
+    "s=0 @n:nums{s+=n print(s)}\n",
+    "s=0 @n:nums{s+=n print(s)}\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5021,
+   "completion_tokens": 105,
+   "gen_seconds": 8.88,
+   "success": false,
+   "errors": [
+    "error E0304 at 1:30: cannot assign [int] to `nums1` of type str",
+    "error E0304 at 1:30: cannot assign [int] to `nums1` of type str",
+    "error E0304 at 1:30: cannot assign [int] to `nums1` of type str"
+   ],
+   "codes": [
+    "nums1,nums2=split(line,\" |\") nums1=nums1|:int nums2=nums2|:int merge(nums1,nums2)\n",
+    "nums1,nums2=split(line,\" |\") nums1=nums1|:int nums2=nums2|:int merge(nums1,nums2)\n",
+    "nums1,nums2=split(line,\" |\") nums1=nums1|:int nums2=nums2|:int merge(nums1,nums2)\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "moving_avg",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4998,
+   "completion_tokens": 104,
+   "gen_seconds": 9.33,
+   "success": false,
+   "errors": [
+    "error E0302 at 1:57: operator `-` cannot combine int and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 1:57: operator `-` cannot combine int and str. hint: build strings with interpolation: \"{x}\" or str(x)",
+    "error E0302 at 1:57: operator `-` cannot combine int and str. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "k,*nums=split(line) r=[floor(sum(nums[i:i+k])/k) @i:0..<len(nums)-k+1] r\n",
+    "k,*nums=split(line) r=[floor(sum(nums[i:i+k])/k) @i:0..<len(nums)-k+1] join(r,\" \")\n",
+    "k,*nums=split(line) r=[floor(sum(nums[i:i+k])/k) @i:0..<len(nums)-k+1] join(map(str,r),\" \")\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "binary_search",
+   "lang": "aix",
+   "attempts": 2,
+   "prompt_tokens": 3216,
+   "completion_tokens": 44,
+   "gen_seconds": 5.34,
+   "success": true,
+   "errors": [
+    "error E0303 at 1:24: `bsearch` takes 2 argument(s), got 4. hint: signature: bsearch(a,x)"
+   ],
+   "codes": [
+    "t,*a=split(line,\" \") i=bsearch(a,0,len(a)-1,t) i??-1\n",
+    "t,*a=split(line,\" \") i=bsearch(a,t) i??-1\n"
+   ],
+   "final_code": "t,*a=split(line,\" \") i=bsearch(a,t) i??-1\n",
+   "code_chars": 42,
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "transpose",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5182,
+   "completion_tokens": 168,
+   "gen_seconds": 10.5,
+   "success": false,
+   "errors": [
+    "For input:\n1 2 3;4 5 6\nThe program printed:\n[\"1\", \"4\"];[\" \", \" \"];[\"2\", \"5\"];[\" \", \" \"];[\"3\", \"6\"]\nExpected:\n1 4;2 5;3 6",
+    "For input:\n1 2 3;4 5 6\nThe program printed:\n[ \" 1 \" ,   \" 4 \" ] ; [ \"   \" ,   \"   \" ] ; [ \" 2 \" ,   \" 5 \" ] ; [ \"   \" ,   \"   \" ] ; [ \" 3 \" ,   \" 6 \" ]\nExpected:\n1 4;2 5;3 6",
+    "For input:\n1 2 3;4 5 6\nThe program printed:\n[ \" 1 \" ,   \" 4 \" ] ; [ \"   \" ,   \"   \" ] ; [ \" 2 \" ,   \" 5 \" ] ; [ \"   \" ,   \"   \" ] ; [ \" 3 \" ,   \" 6 \" ]\nExpected:\n1 4;2 5;3 6"
+   ],
+   "codes": [
+    "m=grid(line,\";\") h=len(m) w=len(m[0]) t=fill(w,[]) @i:0..<h @j:0..<w{t[j].push(m[i][j])} join(t,\";\")\n",
+    "m=grid(line,\";\") h=len(m) w=len(m[0]) t=fill(w,[]) @i:0..<h @j:0..<w{t[j].push(m[i][j])} join(t,\";\")|join(_, \" \")\n",
+    "m=grid(line,\";\") h=len(m) w=len(m[0]) t=fill(w,[]) @i:0..<h @j:0..<w{t[j].push(m[i][j])} join(t,\";\")|join(_, \" \")|trim\n"
+   ],
+   "cat": "arr",
+   "split": "dev"
+  },
+  {
+   "task": "row_sums",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4893,
+   "completion_tokens": 83,
+   "gen_seconds": 8.78,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:11: unknown variable `c`",
+    "error E0402 at 1:11: unknown variable `c`",
+    "error E0302 at 1:11: operator `+` cannot combine ?3 and str. hint: build strings with interpolation: \"{x}\" or str(x)"
+   ],
+   "codes": [
+    "s=0 @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:3]]\n",
+    "s=0 @w:ws{c[w]=0} @w:ws{s+=w[0]*w[1]*w[2]} s\n",
+    "s=0 @w:ws{s+=sum(w)} s\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  },
+  {
+   "task": "word_freq",
+   "lang": "aix",
+   "attempts": 1,
+   "prompt_tokens": 1588,
+   "completion_tokens": 36,
+   "gen_seconds": 3.24,
+   "success": true,
+   "errors": [],
+   "codes": [
+    "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:3]]\n"
+   ],
+   "final_code": "c=[:] @w:ws{c[w]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])[:3]]\n",
+   "code_chars": 64,
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5028,
+   "completion_tokens": 120,
+   "gen_seconds": 9.92,
+   "success": false,
+   "errors": [
+    "For input:\napple avocado banana cherry\nThe program printed:\na 2\nb 1\nc 1\nExpected:\na:2\nb:1\nc:1",
+    "For input:\napple avocado banana cherry\nThe program printed:\na: 2\nb: 1\nc: 1\nExpected:\na:2\nb:1\nc:1",
+    "For input:\napple avocado banana cherry\nThe program printed:\na:2 b:1 c:1\nExpected:\na:2\nb:1\nc:1"
+   ],
+   "codes": [
+    "c=[:] @w:ws{c[w[0]]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])]\n",
+    "c=[:] @w:ws{c[w[0]]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])]|:join(_,\": \")\n",
+    "c=[:] @w:ws{c[w[0]]+=1} [[k,c[k]] @k:sortby(keys(c),\\k.-c[k])]|:join(_,\":\")\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "median",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4949,
+   "completion_tokens": 132,
+   "gen_seconds": 10.36,
+   "success": false,
+   "errors": [
+    "error E0307 at 1:1: cannot call a value of type [int] with arguments ([unit])",
+    "error E0307 at 1:1: cannot call a value of type [int] with arguments ([unit])",
+    "error E0307 at 1:1: cannot call a value of type [int] with arguments ([unit])"
+   ],
+   "codes": [
+    "nums|sortby(\\x.-x)|:len(nums)%2==0?[nums[len(nums)//2-1],nums[len(nums)//2]]|[nums[len(nums)//2]]|:avg|floor\n",
+    "nums|sortby(\\x.-x)|:len(nums)%2==0?[nums[len(nums)//2-1],nums[len(nums)//2]]|[nums[len(nums)//2]]|:avg|floor\n",
+    "nums|sortby(\\x.-x)|:len(nums)%2==0?[nums[len(nums)//2-1],nums[len(nums)//2]]|[nums[len(nums)//2]]|:avg|floor\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "mode",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4873,
+   "completion_tokens": 94,
+   "gen_seconds": 8.86,
+   "success": false,
+   "errors": [
+    "For input:\n1 2 2 3 3\ntimeout: the program ran longer than 60 seconds",
+    "error E0312 at 1:40: cannot index into int",
+    "error E0312 at 1:40: cannot index into int"
+   ],
+   "codes": [
+    "a,b=ints(line) c=[:] @a{c[a]+=1} print(minby(keys(c),\\k.-c[k]))\n",
+    "a,b=ints(line) c=[:] @a{c[a]+=1} print(minby(keys(c),\\k.-c[k])[0])\n",
+    "a,b=ints(line) c=[:] @a{c[a]+=1} print(minby(keys(c),\\k.-c[k])[0])\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4901,
+   "completion_tokens": 48,
+   "gen_seconds": 8.59,
+   "success": false,
+   "errors": [
+    "error E0303 at 1:1: `sortby` called with 3 argument(s). hint: signature: sortby([T],(T)->K)->[T]",
+    "error E0303 at 1:1: `sortby` called with 3 argument(s). hint: signature: sortby([T],(T)->K)->[T]",
+    "error E0303 at 1:1: `sortby` called with 3 argument(s). hint: signature: sortby([T],(T)->K)->[T]"
+   ],
+   "codes": [
+    "ws|sortby(\\w.\\w.length,\\w.\\w.lower)\n",
+    "ws|sortby(\\w.\\w.length,\\w.\\w.lower)\n",
+    "ws|sortby(\\w.\\w.length,\\w.\\w.lower)\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "histogram",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 5104,
+   "completion_tokens": 136,
+   "gen_seconds": 10.05,
+   "success": false,
+   "errors": [
+    "error E0402 at 1:21: unknown variable `c`",
+    "error E0302 at 1:13: operator `*` cannot combine [?11] and ?12",
+    "error E0302 at 1:13: operator `*` cannot combine [?11] and ?12"
+   ],
+   "codes": [
+    "nums|:int @i:0..<10{c[i]=0} @n:nums{c[n/10]+=1} [[i,c[i]] @i:0..<10|?c[i]>0]\n",
+    "nums|:int c=[0]*10 @n:nums{c[n/10]+=1} [[i,c[i]] @i:0..<10|?c[i]>0]\n",
+    "nums|:int c=[0]*10 @n:nums{c[n/10]+=1} [[i,c[i]] @i:0..<10|?c[i]>0]\n"
+   ],
+   "cat": "data",
+   "split": "test"
+  },
+  {
+   "task": "range_stats",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 4916,
+   "completion_tokens": 63,
+   "gen_seconds": 11.66,
+   "success": false,
+   "errors": [
+    "error E0201 at 1:54: expected `,` or `]` in array literal, found `max`. expected one of: , ]",
+    "error E0201 at 1:54: expected `,` or `]` in array literal, found `max`. expected one of: , ]",
+    "error E0307 at 1:1: cannot call a value of type [int] with arguments ([int])"
+   ],
+   "codes": [
+    "nums|{min=min(nums) max=max(nums) sum=sum(nums) [min max,sum]}\n",
+    "nums|{min=min(nums) max=max(nums) sum=sum(nums) [min max,sum]}\n",
+    "nums|{min=min(nums) max=max(nums) sum=sum(nums) [min,max,sum]}\n"
+   ],
+   "cat": "data",
+   "split": "dev"
+  },
+  {
+   "task": "dot_product",
+   "lang": "aix",
+   "attempts": 3,
+   "prompt_tokens": 8534,
+   "completion_tokens": 3600,
+   "gen_seconds": 115.35,
+   "success": false,
+   "errors": [
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {",
+    "error E0213 at 2:1: expected `{` to start the loop body, found end of input. hint: loops are `@cond{..}`, `@x:xs{..}` or `@i:0..n{..}`. expected one of: {"
+   ],
+   "codes": [
+    "a,b=split(line,\"|\") a=ints(a) b=ints(b) sum(a[i]*b[i] @i:0..<len(a) |:0  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1\n",
+    "a,b=split(line,\"|\") a=ints(a) b=ints(b) sum(a[i]*b[i] @i:0..<len(a) |:0  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1\n",
+    "a,b=split(line,\"|\") a=ints(a) b=ints(b) sum(a[i]*b[i] @i:0..<len(a) |:0  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1  @v:v+1\n"
+   ],
+   "cat": "arr",
+   "split": "test"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+// std/csv — minimal CSV (comma separated, no quoting) (Deem source)
+//> csv_rows("a,b\n1,2\n")==[["a","b"],["1","2"]]
+csv_rows(text)=split(trim(text),"\n")|:split(trim(_),",")
+//> csv_records("name,age\nann,31\n")[0]["age"]=="31"
+csv_records(text)={rows=csv_rows(text) h=rows[0] rows[1..<len(rows)]|:{r=_ m=[:] @i,k:h{m[k]=r[i]} m}}
+//> csv_column("x,y\n1,2\n3,4",1)==["2","4"]
+csv_column(text,i)=csv_rows(text)[1..<len(csv_rows(text))]|:_[i]

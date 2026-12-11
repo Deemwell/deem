@@ -1,0 +1,196 @@
+{
+ "summary": {
+  "suite": "indep",
+  "tasks": 20,
+  "all_right": 20,
+  "inputs_right": "73/73",
+  "answer_tokens_all": 1753,
+  "c0_code_tokens_all": 1697,
+  "on_right_tasks": {
+   "answer_tokens": 1753,
+   "c0_code_tokens": 1697
+  }
+ },
+ "rows": [
+  {
+   "task": "a_plus_b",
+   "all_right": true,
+   "right": 3,
+   "inputs": 3,
+   "answer_tokens": 21,
+   "c0_code_tokens": 3,
+   "input_chars": 35
+  },
+  {
+   "task": "aks_test",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 220,
+   "c0_code_tokens": 54,
+   "input_chars": 7
+  },
+  {
+   "task": "attractive_numbers",
+   "all_right": true,
+   "right": 3,
+   "inputs": 3,
+   "answer_tokens": 83,
+   "c0_code_tokens": 27,
+   "input_chars": 8
+  },
+  {
+   "task": "bernstein_basis",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 40,
+   "c0_code_tokens": 94,
+   "input_chars": 23
+  },
+  {
+   "task": "calendar_month",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 334,
+   "c0_code_tokens": 184,
+   "input_chars": 32
+  },
+  {
+   "task": "lexical_analyzer",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 87,
+   "c0_code_tokens": 293,
+   "input_chars": 126
+  },
+  {
+   "task": "count_octal",
+   "all_right": true,
+   "right": 3,
+   "inputs": 3,
+   "answer_tokens": 160,
+   "c0_code_tokens": 19,
+   "input_chars": 6
+  },
+  {
+   "task": "damm_algorithm",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 24,
+   "c0_code_tokens": 79,
+   "input_chars": 21
+  },
+  {
+   "task": "unique_chars",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 36,
+   "c0_code_tokens": 40,
+   "input_chars": 52
+  },
+  {
+   "task": "egyptian_division",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 33,
+   "c0_code_tokens": 77,
+   "input_chars": 26
+  },
+  {
+   "task": "faulhaber_formula",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 82,
+   "c0_code_tokens": 88,
+   "input_chars": 5
+  },
+  {
+   "task": "line_intersection",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 36,
+   "c0_code_tokens": 135,
+   "input_chars": 78
+  },
+  {
+   "task": "forward_difference",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 46,
+   "c0_code_tokens": 33,
+   "input_chars": 120
+  },
+  {
+   "task": "gstrans",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 59,
+   "c0_code_tokens": 200,
+   "input_chars": 105
+  },
+  {
+   "task": "inconsummate_numbers",
+   "all_right": true,
+   "right": 3,
+   "inputs": 3,
+   "answer_tokens": 164,
+   "c0_code_tokens": 65,
+   "input_chars": 7
+  },
+  {
+   "task": "jacobsthal_numbers",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 191,
+   "c0_code_tokens": 74,
+   "input_chars": 50
+  },
+  {
+   "task": "last_list_item",
+   "all_right": true,
+   "right": 3,
+   "inputs": 3,
+   "answer_tokens": 18,
+   "c0_code_tokens": 39,
+   "input_chars": 42
+  },
+  {
+   "task": "long_primes",
+   "all_right": true,
+   "right": 3,
+   "inputs": 3,
+   "answer_tokens": 33,
+   "c0_code_tokens": 47,
+   "input_chars": 8
+  },
+  {
+   "task": "lucas_lehmer",
+   "all_right": true,
+   "right": 3,
+   "inputs": 3,
+   "answer_tokens": 58,
+   "c0_code_tokens": 62,
+   "input_chars": 9
+  },
+  {
+   "task": "matrix_chain",
+   "all_right": true,
+   "right": 4,
+   "inputs": 4,
+   "answer_tokens": 28,
+   "c0_code_tokens": 84,
+   "input_chars": 99
+  }
+ ]
+}

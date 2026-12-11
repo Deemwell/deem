@@ -1,0 +1,542 @@
+{
+ "suite": "40",
+ "protocol": "batch (assistant interface), token counts estimated",
+ "model": "final_sonnet_pymax",
+ "pack": "spec/prompt_python_max.txt",
+ "summary": {
+  "solved": "40/40",
+  "solved_dev": "20/20",
+  "solved_test": "20/20",
+  "first_try": 39,
+  "completion_tokens_est": 1148,
+  "prompt_tokens_est": 36709
+ },
+ "results": [
+  {
+   "task": "reverse_words",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(*input().split()[::-1])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 14,
+   "prompt_tokens": 882
+  },
+  {
+   "task": "vowel_count",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nfor w in input().split(): print(w,sum(c in \"aeiou\" for c in w.lower()))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 27,
+   "prompt_tokens": 907
+  },
+  {
+   "task": "palindrome",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\ns=input().lower()\nprint(\"yes\" if s==s[::-1] else \"no\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 874
+  },
+  {
+   "task": "caesar",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nk,t=input().split(\" \",1)\nprint(caesar(t,int(k)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 22,
+   "prompt_tokens": 908
+  },
+  {
+   "task": "most_common_letter",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nc=freq([x for x in input().lower() if \"a\"<=x<=\"z\"])\nprint(min(c,key=lambda x:(-c[x],x)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 40,
+   "prompt_tokens": 891
+  },
+  {
+   "task": "capitalize",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(\" \".join(w.capitalize() for w in input().split(\" \")))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 21,
+   "prompt_tokens": 882
+  },
+  {
+   "task": "rle",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(\"\".join(c+str(n) for c,n in rle(input())))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 22,
+   "prompt_tokens": 904
+  },
+  {
+   "task": "longest_word",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(maxby(input().split(),len))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 14,
+   "prompt_tokens": 881
+  },
+  {
+   "task": "anagram",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\na,b=input().lower().split()\nprint(\"yes\" if sorted(a)==sorted(b) else \"no\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 28,
+   "prompt_tokens": 884
+  },
+  {
+   "task": "unique_chars",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(\"\".join(unique(input())))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 12,
+   "prompt_tokens": 877
+  },
+  {
+   "task": "fizzbuzz",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nfor i in range(1,int(input())+1): print(\"Fizz\"*(i%3==0)+\"Buzz\"*(i%5==0) or i)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 40,
+   "prompt_tokens": 926
+  },
+  {
+   "task": "gcd_lcm",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\na,b=map(int,input().split())\nprint(gcd(a,b),lcm(a,b))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 880
+  },
+  {
+   "task": "digit_sum",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(sum(digits(int(input()))))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 13,
+   "prompt_tokens": 869
+  },
+  {
+   "task": "fib_n",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\na,b=0,1\nfor _ in range(int(input())): a,b=b,a+b\nprint(a)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 29,
+   "prompt_tokens": 883
+  },
+  {
+   "task": "binary",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(bin(int(input()))[2:])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 13,
+   "prompt_tokens": 874
+  },
+  {
+   "task": "perfect_numbers",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 2,
+   "codes": [
+    "from pylib import *\nprint(*[i for i in range(2,int(input())+1) if sum(divisors(i))==2*i])\n",
+    "from pylib import *\nprint(*[i for i in range(2,int(input())+1) if sum(divisors(i))==2*i] or [\"none\"])\n"
+   ],
+   "errors": [
+    "For input:\n5\nThe program printed:\n\nExpected:\nnone"
+   ],
+   "completion_tokens": 68,
+   "prompt_tokens": 1838
+  },
+  {
+   "task": "collatz_steps",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nn=int(input()); c=0\nwhile n>1: n,c=(n//2 if n%2==0 else 3*n+1),c+1\nprint(c)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 44,
+   "prompt_tokens": 890
+  },
+  {
+   "task": "is_prime",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(\"yes\" if isprime(int(input())) else \"no\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 19,
+   "prompt_tokens": 872
+  },
+  {
+   "task": "count_primes",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\np=primes(int(input()))\nprint(len(p),p[-1])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 20,
+   "prompt_tokens": 884,
+   "run_seconds": 0.237
+  },
+  {
+   "task": "collatz_longest",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\ndef f(n):\n    c=0\n    while n>1: n,c=(n//2 if n%2==0 else 3*n+1),c+1\n    return c\nb=maxby(range(1,int(input())+1),f)\nprint(b,f(b))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 66,
+   "prompt_tokens": 901,
+   "run_seconds": 4.0873
+  },
+  {
+   "task": "sum_sq_mod",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(sum(i*i%7 for i in range(int(input()))))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 19,
+   "prompt_tokens": 880,
+   "run_seconds": 1.4622
+  },
+  {
+   "task": "two_sum",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nt,*a=map(int,input().split())\nr=[(i,j) for i in range(len(a)) for j in range(i+1,len(a)) if a[i]+a[j]==t]\nprint(*r[0] if r else [\"none\"])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 59,
+   "prompt_tokens": 923
+  },
+  {
+   "task": "dedupe",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(*unique(input().split()))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 12,
+   "prompt_tokens": 896
+  },
+  {
+   "task": "second_largest",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\ns=sorted(set(map(int,input().split())))\nprint(s[-2] if len(s)>1 else \"none\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 29,
+   "prompt_tokens": 887
+  },
+  {
+   "task": "rotate",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nk,*a=map(int,input().split())\nk=k%len(a) if a else 0\nprint(*(a[-k:]+a[:-k] if k else a))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 43,
+   "prompt_tokens": 908
+  },
+  {
+   "task": "max_subarray",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(maxsub(list(map(int,input().split()))))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 16,
+   "prompt_tokens": 892
+  },
+  {
+   "task": "prefix_sums",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\ns=0\nr=[]\nfor x in map(int,input().split()):\n    s+=x\n    r+=[s]\nprint(*r)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 35,
+   "prompt_tokens": 883
+  },
+  {
+   "task": "merge_sorted",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(*sorted(ints(input())))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 12,
+   "prompt_tokens": 915
+  },
+  {
+   "task": "moving_avg",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nk,*a=map(int,input().split())\nprint(*[sum(a[i:i+k])//k for i in range(len(a)-k+1)])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 37,
+   "prompt_tokens": 910
+  },
+  {
+   "task": "binary_search",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nt,*a=map(int,input().split())\nprint(a.index(t) if t in a else -1)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 28,
+   "prompt_tokens": 900
+  },
+  {
+   "task": "transpose",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(\";\".join(\" \".join(r) for r in zip(*[r.split() for r in input().split(\";\")])))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 32,
+   "prompt_tokens": 915
+  },
+  {
+   "task": "row_sums",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(*[sum(map(int,r.split())) for r in input().split(\";\")])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 23,
+   "prompt_tokens": 890
+  },
+  {
+   "task": "word_freq",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nc=freq(input().split())\nfor k in top(c,3): print(k,c[k])\n"
+   ],
+   "errors": [],
+   "completion_tokens": 25,
+   "prompt_tokens": 922
+  },
+  {
+   "task": "group_first_letter",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nc=freq([w[0] for w in input().split()])\nfor k in sorted(c): print(f\"{k}:{c[k]}\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 35,
+   "prompt_tokens": 912
+  },
+  {
+   "task": "median",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\ns=sorted(map(int,input().split()))\nn=len(s)\nprint(s[n//2] if n%2 else (s[n//2-1]+s[n//2])//2)\n"
+   ],
+   "errors": [],
+   "completion_tokens": 45,
+   "prompt_tokens": 887
+  },
+  {
+   "task": "mode",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nc=freq(map(int,input().split()))\nprint(min(c,key=lambda x:(-c[x],x)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 27,
+   "prompt_tokens": 884
+  },
+  {
+   "task": "sort_by_len",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nprint(*sorted(input().split(),key=lambda w:(len(w),w)))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 21,
+   "prompt_tokens": 883
+  },
+  {
+   "task": "histogram",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\nc=freq(x//10*10 for x in map(int,input().split()))\nfor k in sorted(c): print(f\"{k}:{c[k]}\")\n"
+   ],
+   "errors": [],
+   "completion_tokens": 37,
+   "prompt_tokens": 935
+  },
+  {
+   "task": "range_stats",
+   "lang": "python",
+   "split": "dev",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\na=list(map(int,input().split()))\nprint(min(a),max(a),sum(a))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 23,
+   "prompt_tokens": 890
+  },
+  {
+   "task": "dot_product",
+   "lang": "python",
+   "split": "test",
+   "success": true,
+   "attempts": 1,
+   "codes": [
+    "from pylib import *\na,b=input().split(\"|\")\nprint(sum(x*y for x,y in zip(ints(a),ints(b))))\n"
+   ],
+   "errors": [],
+   "completion_tokens": 28,
+   "prompt_tokens": 890
+  }
+ ]
+}

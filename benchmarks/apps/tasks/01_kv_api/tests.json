@@ -1,0 +1,200 @@
+{
+ "kind": "http",
+ "scenarios": [
+  {
+   "name": "crud",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/kv",
+     "status": 200,
+     "expect": {
+      "keys": [],
+      "count": 0
+     }
+    },
+    {
+     "method": "PUT",
+     "path": "/kv/b",
+     "status": 201,
+     "expect": {
+      "key": "b",
+      "value": 1
+     },
+     "json": {
+      "value": 1
+     }
+    },
+    {
+     "method": "PUT",
+     "path": "/kv/a",
+     "status": 201,
+     "expect": {
+      "key": "a",
+      "value": {
+       "x": [
+        1,
+        2
+       ]
+      }
+     },
+     "json": {
+      "value": {
+       "x": [
+        1,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "method": "PUT",
+     "path": "/kv/b",
+     "status": 200,
+     "expect": {
+      "key": "b",
+      "value": "two"
+     },
+     "json": {
+      "value": "two"
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/kv/b",
+     "status": 200,
+     "expect": {
+      "key": "b",
+      "value": "two"
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/kv",
+     "status": 200,
+     "expect": {
+      "keys": [
+       "a",
+       "b"
+      ],
+      "count": 2
+     }
+    },
+    {
+     "method": "DELETE",
+     "path": "/kv/a",
+     "status": 204
+    },
+    {
+     "method": "DELETE",
+     "path": "/kv/a",
+     "status": 404,
+     "expect": {
+      "error": "not found"
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/kv/a",
+     "status": 404,
+     "expect": {
+      "error": "not found"
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/kv",
+     "status": 200,
+     "expect": {
+      "keys": [
+       "b"
+      ],
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "null_and_false_values",
+   "steps": [
+    {
+     "method": "PUT",
+     "path": "/kv/n",
+     "status": 201,
+     "expect": {
+      "value": null
+     },
+     "json": {
+      "value": null
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/kv/n",
+     "status": 200,
+     "expect": {
+      "key": "n",
+      "value": null
+     }
+    },
+    {
+     "method": "PUT",
+     "path": "/kv/f",
+     "status": 201,
+     "expect": {
+      "value": false
+     },
+     "json": {
+      "value": false
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/kv/f",
+     "status": 200,
+     "expect": {
+      "value": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "bad_requests",
+   "steps": [
+    {
+     "method": "PUT",
+     "path": "/kv/z",
+     "status": 400,
+     "expect": {
+      "error": "bad request"
+     },
+     "json": {
+      "val": 1
+     }
+    },
+    {
+     "method": "PUT",
+     "path": "/kv/z",
+     "status": 400,
+     "expect": {
+      "error": "bad request"
+     },
+     "body": "[1,2]"
+    },
+    {
+     "method": "GET",
+     "path": "/kv/z",
+     "status": 404
+    },
+    {
+     "method": "GET",
+     "path": "/nope",
+     "status": 404,
+     "expect": {
+      "error": "not found"
+     }
+    }
+   ]
+  }
+ ]
+}

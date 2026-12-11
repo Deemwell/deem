@@ -1,0 +1,2 @@
+// expect: E0401
+print(foo(1))

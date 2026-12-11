@@ -1,0 +1,30 @@
+{
+ "kind": "cli",
+ "scenarios": [
+  {
+   "name": "blinker",
+   "stdin": "5 5 1\n.....\n..#..\n..#..\n..#..\n.....\n",
+   "stdout": ".....\n.....\n.###.\n.....\n.....\nalive: 3\n"
+  },
+  {
+   "name": "block_still",
+   "stdin": "4 4 5\n....\n.##.\n.##.\n....\n",
+   "stdout": "....\n.##.\n.##.\n....\nalive: 4\n"
+  },
+  {
+   "name": "glider_4_gens",
+   "stdin": "6 6 4\n.#....\n..#...\n###...\n......\n......\n......\n",
+   "stdout": "......\n..#...\n...#..\n.###..\n......\n......\nalive: 5\n"
+  },
+  {
+   "name": "zero_generations",
+   "stdin": "2 3 0\n#.#\n.#.\n",
+   "stdout": "#.#\n.#.\nalive: 3\n"
+  },
+  {
+   "name": "edge_death",
+   "stdin": "3 3 1\n###\n...\n...\n",
+   "stdout": ".#.\n.#.\n...\nalive: 2\n"
+  }
+ ]
+}

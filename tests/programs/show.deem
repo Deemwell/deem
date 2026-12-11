@@ -1,0 +1,6 @@
+// a program ending in a value prints it: arrays as items separated by spaces, rows on lines
+c=[:] @w:split("b a b c b a"," "){c[w]+=1}
+r=[[0,1]] q=[] print(r?r[0]:"none", q?q:"none")
+print([gcd(12,8),lcm(4,6)])
+ks=sortby(keys(c),\k.-c[k])
+[[k,c[k]] @k:ks]

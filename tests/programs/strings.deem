@@ -1,0 +1,11 @@
+name="Deem" n=3
+print("hello {name}, n={n}, sq={n*n} \{literal\}")
+s="a,b,,c" p=split(s,",") print(p, len(p), join(p,"-"))
+print("Hello"|upper, "Hello"|lower, "  hi  "|trim, replace("aXbX","X","-"))
+print("abc"[1], "abcdef"[1..<4], "abc"[-1], len("héllo"), "héllo"[1])
+print(chars("abc"), "abc"|rev, ord("A"), chr(97), starts("prefix","pre"), ends("x.deem",".deem"))
+print(find("hello","ll"), contains("hello","z"), "ab"+"cd", "a"<"b", str(12)+str(1.5)+str(true))
+t="" @i:0..<5{t+=str(i)} print(t)
+words="the quick brown fox"|split(" ") print(words|:len(_), words|join("+"))
+print(split("a b  c",""), [1,2,3]|join(","))
+print('{"a": 1}', len('x\'y'), 'c:\dir', json('{"k":[1,2]}').k)

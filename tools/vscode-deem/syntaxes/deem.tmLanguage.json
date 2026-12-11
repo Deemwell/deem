@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Deem",
+  "scopeName": "source.deem",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#string" },
+    { "include": "#raw" },
+    { "include": "#number" },
+    { "include": "#loop" },
+    { "include": "#operators" },
+    { "include": "#definition" },
+    { "include": "#call" },
+    { "match": "\\b(true|false)\\b", "name": "constant.language.deem" },
+    { "match": "\\b_\\b", "name": "variable.language.placeholder.deem" },
+    { "match": "(?<=:)\\s*\\b(int|float|bool|str|unit|any|range)\\b", "name": "storage.type.deem" },
+    { "match": "#[A-Za-z_][A-Za-z0-9_]*", "name": "keyword.control.import.deem" }
+  ],
+  "repository": {
+    "comment": { "match": "//.*$", "name": "comment.line.double-slash.deem" },
+    "string": {
+      "begin": "\"", "end": "\"", "name": "string.quoted.double.deem",
+      "patterns": [
+        { "match": "\\\\.", "name": "constant.character.escape.deem" },
+        { "begin": "\\{(?=[A-Za-z0-9_(\\[!-])", "end": "\\}", "name": "meta.interpolation.deem", "patterns": [{ "include": "$self" }] }
+      ]
+    },
+    "raw": { "begin": "'", "end": "'", "name": "string.quoted.single.deem", "patterns": [{ "match": "\\\\['\\\\]", "name": "constant.character.escape.deem" }] },
+    "number": { "match": "\\b\\d+(\\.\\d+)?([eE][+-]?\\d+)?\\b", "name": "constant.numeric.deem" },
+    "loop": { "match": "@\\^|@>|@", "name": "keyword.control.loop.deem" },
+    "operators": {
+      "patterns": [
+        { "match": "\\|:|\\|\\?", "name": "keyword.operator.pipeline.deem" },
+        { "match": "\\?\\?", "name": "keyword.operator.fallback.deem" },
+        { "match": "\\^", "name": "keyword.control.return.deem" },
+        { "match": "\\\\(?=[A-Za-z_])", "name": "storage.type.function.lambda.deem" },
+        { "match": "\\?|:(?!:)", "name": "keyword.operator.ternary.deem" },
+        { "match": "==|!=|<=|>=|&&|\\|\\||\\*\\*|\\.\\.|[-+*/%<>!=|]", "name": "keyword.operator.deem" }
+      ]
+    },
+    "definition": {
+      "match": "^\\s*([A-Za-z][A-Za-z0-9_]*)(?=\\([^)]*\\)\\s*(:[^=]+)?=(?!=))",
+      "captures": { "1": { "name": "entity.name.function.deem" } }
+    },
+    "call": { "match": "\\b([A-Za-z][A-Za-z0-9_]*)(?=\\()", "captures": { "1": { "name": "support.function.deem" } } }
+  }
+}

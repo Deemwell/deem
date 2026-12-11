@@ -1,0 +1,434 @@
+// Concepts: general operations with one exact meaning. Loaded automatically when
+// a program uses any of them; a user function with the same name takes precedence.
+// They are textbook-level building blocks, not solutions to particular tasks.
+
+// ---- text
+//> words("  a b  c ")==["a","b","c"]
+words(s:str)=split(s,"")
+// every integer that occurs in the text ("-" is a sign only before a digit and not after one)
+//> ints("3 -1 20")==[3,-1,20]
+//> ints("10 5:10,4:-40 a7")==[10,5,10,4,-40,7]
+//> ints("1-3,8-10")==[1,3,8,10]
+ints(s:str)={r=[] cur="" prev=" " @c:chars(s){isdigit(c)?cur+=c:{cur!=""?r.push(int(cur)) cur=(c=="-"&&!isdigit(prev)&&!isalpha(prev))?"-":""} prev=c} cur!=""&&cur!="-"?r.push(int(cur)) r}
+// pieces of a text between any of the separator characters (empty pieces skipped)
+//> parts("a-b:4,c-d:10","-:,")==["a","b","4","c","d","10"]
+parts(s:str,seps:str)={r=[] cur="" @c:chars(s){if(contains(seps,c)){cur!=""?r.push(cur) cur=""}else{cur+=c}} cur!=""?r.push(cur) r}
+//> title("hello big world")=="Hello Big World"
+title(s:str)=split(s,"")|:upper(_[0])+_[1..]|join(_," ")
+
+// ---- counting
+//> freq(["b","a","b"])==["b":2,"a":1]
+freq(xs)={c=[:] @x:xs{c[x]=(c[x]??0)+1} c}
+// keys with the largest counts first; ties keep the first-seen order
+//> top(freq(["b","a","b","c","a","a"]),2)==["a","b"]
+top(m,k)=sortby(keys(m),\x.-m[x])[..<min(k,len(keys(m)))]
+//> mode([4,4,1,1,9])==1
+mode(xs)={m=freq(xs) best=xs[0] @k:keys(m){m[k]>m[best]||(m[k]==m[best]&&k<best)?best=k} best}
+//> unique([3,1,3,2,1])==[3,1,2]
+unique(xs)={r=[] seen=[:] @x:xs{!has(seen,x)?{seen[x]=true r.push(x)}} r}
+
+// ---- statistics
+//> mean([1,2,3,4])==2.5
+mean(xs)=float(sum(xs))/float(len(xs))
+//> median([3,1,2])==2
+median(xs)={s=sort(xs) n=len(s) n%2==1?s[n/2]:(s[n/2-1]+s[n/2])/2}
+//> prefix([1,2,3])==[1,3,6]
+prefix(xs)={r=[] t=0 @x:xs{t+=x r.push(t)} r}
+//> window([1,2,3,4],3)==[[1,2,3],[2,3,4]]
+window(xs,k)=@i:0..len(xs)-k{xs[i..<i+k]}
+// largest sum of a non-empty contiguous run (Kadane)
+//> maxsub([-2,1,-3,4,-1,2,1,-5,4])==6
+maxsub(xs)={best=xs[0] cur=xs[0] @x:xs[1..]{cur=max(x,cur+x) best=max(best,cur)} best}
+
+// ---- arrays
+//> transpose([[1,2,3],[4,5,6]])==[[1,4],[2,5],[3,6]]
+transpose(m)=@j:0..<len(m[0]){@i:0..<len(m){m[i][j]}}
+//> rotate([1,2,3,4,5],2)==[4,5,1,2,3]
+rotate(xs,k)={n=len(xs) s=((k%n)+n)%n xs[n-s..]+xs[..<n-s]}
+//> merge([1,4,9],[2,3])==[1,2,3,4,9]
+merge(a,b)={i=0 j=0 r=[] @i<len(a)&&j<len(b){a[i]<=b[j]?r.push(a[i++]):r.push(b[j++])} r+a[i..]+b[j..]}
+// index of x in a sorted array (binary search), -1 if absent
+//> bsearch([1,3,5,7],5)==2
+bsearch(a,x)={lo=0 hi=len(a)-1 @lo<=hi{m=(lo+hi)/2 a[m]==x?^m; a[m]<x?lo=m+1:hi=m-1} -1}
+// first pair i<j with a[i]+a[j]==t (hash map, one pass), [] if none
+//> pairsum([2,7,11,15],9)==[0,1]
+pairsum(a,t)={best=[] seen=[:] @j,x:a{has(seen,t-x)&&(len(best)==0||seen[t-x]<best[0]||(seen[t-x]==best[0]&&j<best[1]))?best=[seen[t-x],j] !has(seen,x)?seen[x]=j} best}
+
+// ---- numbers
+//> gcd(48,18)==6
+gcd(a,b)=b==0?a:gcd(b,a%b)
+//> lcm(4,6)==12
+lcm(a,b)=a/gcd(a,b)*b
+//> digits(305)==[3,0,5]
+digits(n)=chars(str(n))|:int(_)
+//> base(10,2)=="1010"
+base(n,b)={n==0?^"0" s="" @n>0{s=str(n%b)+s n=n/b} s}
+//> isprime(97)
+isprime(n)={n<2?^false i=2 @i*i<=n{n%i==0?^false i+=1} true}
+// all primes below n (sieve of Eratosthenes)
+//> primes(20)==[2,3,5,7,11,13,17,19]
+primes(n)={p=fill(n,true) n>0?p[0]=false n>1?p[1]=false @i:2..sqrt(n){p[i]?@j:i*i..<n step i{p[j]=false}} @i:0..<n{p[i]?i}}
+
+// ---- algorithms (general building blocks)
+// numbers, words and single symbols of a string, spaces skipped
+//> tokens("12+ab*(3)")==["12","+","ab","*","(","3",")"]
+tokens(s:str)={r=[] cur="" kind=0 @c:chars(s){k=isdigit(c)?1:isalpha(c)?2:0 k>0&&k==kind?cur+=c:{cur!=""?r.push(cur) cur="" k>0?cur=c:c!=" "?r.push(c)} kind=k} cur!=""?r.push(cur) r}
+//> count([1,2,1],1)==2
+count(xs,x)={n=0 @y:xs{y==x?n+=1} n}
+//> zip([1,2],[3,4])==[[1,3],[2,4]]
+zip(a,b)=@i:0..<min(len(a),len(b)){[a[i],b[i]]}
+//> flatten([[1,2],[3]])==[1,2,3]
+flatten(xss)={r=[] @xs:xss{r=r+xs} r}
+//> chunks([1,2,3,4,5],2)==[[1,2],[3,4],[5]]
+chunks(xs,k)={r=[] i=0 @i<len(xs){r.push(xs[i..<min(i+k,len(xs))]) i+=k} r}
+// key -> elements with that key, in order
+//> groupby(["ab","c","de"],\w.len(w))==[2:["ab","de"],1:["c"]]
+groupby(xs,f)={g=[:] @x:xs{k=f(x) l=g[k]??[] l.push(x) g[k]=l} g}
+//> maxby(["a","ccc","bb"],\w.len(w))=="ccc"
+maxby(xs,f)={b=xs[0] @x:xs{f(x)>f(b)?b=x} b}
+//> minby(["aa","c","b"],\w.len(w))=="c"
+minby(xs,f)={b=xs[0] @x:xs{f(x)<f(b)?b=x} b}
+//> grid("ab;cd",";")==[["a","b"],["c","d"]]
+grid(s:str,sep:str)=split(s,sep)|:chars(_)
+//> fill2(2,3,0)==[[0,0,0],[0,0,0]]
+fill2(h,w,v)=@i:0..<h{fill(w,v)}
+// in-bounds 4-neighbours of cell (i,j) in an h x w grid
+//> near4(0,0,2,2)==[[1,0],[0,1]]
+near4(i,j,h,w)=[[i+1,j],[i-1,j],[i,j+1],[i,j-1]]|?_[0]>=0&&_[0]<h&&_[1]>=0&&_[1]<w
+// breadth-first search: node -> number of steps from start, for every reachable node
+//> bfs(1,\u.u<4?[u+1,u*2]:[])==[1:0,2:1,3:2,4:2,6:3]
+bfs(start,nb)={d=[:] d[start]=0 q=[start] h=0 @h<len(q){u=q[h] h+=1 @v:nb(u){!has(d,v)?{d[v]=d[u]+1 q.push(v)}}} d}
+// shortest distances from start; nb(u) gives [[v,cost],..]
+//> dijkstra("a",\u.u=="a"?[["b",4],["c",10]]:u=="b"?[["c",3]]:[])==["a":0,"b":4,"c":7]
+dijkstra(start,nb)={d=[:] d[start]=0 done=[:] @{u=start best=-1 @k:keys(d){!has(done,k)&&(best<0||d[k]<best)?{best=d[k] u=k}} best<0?@^ done[u]=true @e:nb(u){v=e[0] c=best+e[1] !has(d,v)||c<d[v]?d[v]=c}} d}
+//> mmul([[1,2],[3,4]],[[5,6],[7,8]])==[[19,22],[43,50]]
+mmul(a,b)=@i:0..<len(a){@j:0..<len(b[0]){s=0 @k:0..<len(b){s+=a[i][k]*b[k][j]} s}}
+//> len(perms([1,2,3]))==6
+perms(xs)={len(xs)<=1?^[xs] r=[] @i,x:xs{@p:perms(xs[..<i]+xs[i+1..]){r.push([x]+p)}} r}
+//> combos([1,2,3],2)==[[1,2],[1,3],[2,3]]
+combos(xs,k)={k==0?^[xs[..<0]] len(xs)<k?^[] r=[] @c:combos(xs[1..],k-1){r.push([xs[0]]+c)} r+combos(xs[1..],k)}
+
+// ---- catalog (docs/LIBRARY_CATALOG.md): text
+//> rle("aaabcc")==[["a",3],["b",1],["c",2]]
+rle(s:str)={r=[] c="" n=0 @x:chars(s){x==c?n+=1:{n>0?r.push([c,n]) c=x n=1}} n>0?r.push([c,n]) r}
+//> unrle([["a",3],["b",1]])=="aaab"
+unrle(ps)={s="" @[c,n]:ps{@i:1..n{s+=c}} s}
+//> ispal("level")&&!ispal("ab")
+ispal(s:str)=s==join(rev(chars(s)),"")
+//> akey("listen")==akey("silent")
+akey(w:str)=join(sort(chars(w)),"")
+// greedy word wrap: lines of at most `width` characters (a longer word stays alone)
+//> wraptext(["a","bb","ccc","d"],4)==["a bb","ccc","d"]
+wraptext(ws,width)={r=[] c="" @x:ws{c==""?c=x:len(c)+1+len(x)<=width?c+=" "+x:{r.push(c) c=x}} c!=""?r.push(c) r}
+//> roman(1994)=="MCMXCIV"
+roman(n)={v=[1000,900,500,400,100,90,50,40,10,9,5,4,1] y=["M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"] s="" @i:0..<13{@n>=v[i]{s+=y[i] n-=v[i]}} s}
+//> unroman("MCMXCIV")==1994
+unroman(s:str)={m=["I":1,"V":5,"X":10,"L":50,"C":100,"D":500,"M":1000] v=[m[c] @c:chars(s)] t=0 @i,x:v{t+=i+1<len(v)&&v[i+1]>x?-x:x} t}
+//> caesar("abz XY!",1)=="bca YZ!"
+caesar(s:str,k)=join([islower(c)?chr((ord(c)-97+k%26+26)%26+97):isupper(c)?chr((ord(c)-65+k%26+26)%26+65):c @c:chars(s)],"")
+
+// ---- catalog: numbers
+//> factors(360)==[[2,3],[3,2],[5,1]]
+factors(n)={r=[] p=2 @p*p<=n{e=0 @n%p==0{n=n/p e+=1} e>0?r.push([p,e]) p+=1} n>1?r.push([n,1]) r}
+//> divisors(12)==[1,2,3,4,6,12]
+divisors(n)={a=[] b=[] i=1 @i*i<=n{n%i==0?{a.push(i) i*i!=n?b.push(n/i)} i+=1} a+rev(b)}
+//> binom(5,2)==10
+binom(n,k)={k<0||k>n?^0 r=1 @i:1..min(k,n-k){r=r*(n-i+1)/i} r}
+//> isqrt(99)==9
+isqrt(n)={x=int(sqrt(float(n))) @x*x>n{x-=1} @(x+1)*(x+1)<=n{x+=1} x}
+//> modpow(3,200,13)==9
+modpow(b,e,m)={r=1%m b=b%m @e>0{e%2==1?r=r*b%m b=b*b%m e=e/2} r}
+//> fib(10)==55
+fib(n)={a=0 b=1 @i:1..n{t=a+b a=b b=t} a}
+
+// ---- catalog: sequences and dynamic programming
+// length of the longest strictly increasing subsequence
+//> lis([10,9,2,5,3,7,101,18])==4
+//> lcs("abcde","ace")==3
+// Levenshtein distance
+//> edit("kitten","sitting")==3
+// 0/1 knapsack: items [[weight,value]] -> best total value within the capacity
+//> knap(5,[[2,3],[3,4],[4,5]])==7
+// ways to make an amount from coins (any number of each, order does not matter)
+//> ways(5,[1,2,5])==4
+// fewest coins making the amount, -1 if impossible
+//> mincoins(11,[1,2,5])==3
+// consecutive groups of equal elements
+//> runs([1,1,2,1])==[[1,1],[2],[1]]
+runs(xs)={r=[] @x:xs{r&&r[-1][0]==x?r[-1].push(x):r.push([x])} r}
+//> pairs([1,2,3])==[[1,2],[2,3]]
+pairs(xs)=[[xs[i],xs[i+1]] @i:0..<len(xs)-1]
+//> argmax([3,9,2,9])==1
+argmax(xs)={b=0 @i,x:xs{x>xs[b]?b=i} b}
+//> argmin([3,1,2,1])==1
+argmin(xs)={b=0 @i,x:xs{x<xs[b]?b=i} b}
+// merge overlapping intervals [[a,b]] (sorted by start)
+//> mergeiv([[8,10],[1,3],[2,6]])==[[1,6],[8,10]]
+mergeiv(ivs)={r=[] @[a,b]:sortby(ivs,\x.x[0]){r&&a<=r[-1][1]?r[-1][1]=max(r[-1][1],b):r.push([a,b])} r}
+//> len(subsets([1,2,3]))==8
+subsets(xs)={r=[xs[..<0]] @x:xs{r=r+[s+[x] @s:r]} r}
+
+// ---- catalog: graphs (edges [[u,v]])
+// node -> neighbours; every node of an edge is a key
+//> adj([[1,2],[2,3]],true)==[1:[2],2:[3],3:[]]
+adj(edges,directed)={g=[:] @[u,v]:edges{g[u]=(g[u]??[])+[v] g[v]=g[v]??[] !directed?g[v]=g[v]+[u]} g}
+// topological order taking the smallest available node first; [] if there is a cycle
+//> topo([["b","c"],["a","c"]])==["a","b","c"]
+topo(edges)={g=adj(edges,true) d=[:] @k:keys(g){d[k]=d[k]??0 @v:g[k]{d[v]=(d[v]??0)+1}} r=[] q=sort(keys(g)|?d[_]==0) @q{n=q[0] q=q[1:] r.push(n) @v:g[n]{d[v]-=1 d[v]==0?q=sort(q+[v])}} len(r)==len(keys(g))?r:r[..<0]}
+// connected components of an undirected graph, each sorted, in order of their first node
+//> comps([1,2,3,4],[[1,2],[4,2]])==[[1,2,4],[3]]
+comps(nodes,edges)={g=adj(edges,false) seen=[:] r=[] @s:nodes{!has(seen,s)?{c=[] st=[s] seen[s]=true @st{u=st.pop() c.push(u) @v:g[u]??[]{!has(seen,v)?{seen[v]=true st.push(v)}}} r.push(sort(c))}} r}
+// depth-first order from start; nb(u) gives the neighbours
+//> dfs(1,\u.u<4?[u*2,u*2+1]:[])==[1,2,4,5,3,6,7]
+dfs(start,nb)={seen=[:] r=[] st=[start] @st{u=st.pop() !has(seen,u)?{seen[u]=true r.push(u) @v:rev(nb(u)){!has(seen,v)?st.push(v)}}} r}
+
+// ---- catalog: grids and matrices
+// in-bounds 8-neighbours of cell (i,j) in an h x w grid
+//> len(near8(0,0,3,3))==3&&len(near8(1,1,3,3))==8
+near8(i,j,h,w)=[[i+a,j+b] @a:-1..1 @b:-1..1]|?(_[0]!=i||_[1]!=j)&&_[0]>=0&&_[0]<h&&_[1]>=0&&_[1]<w
+//> rot90([[1,2],[3,4]])==[[3,1],[4,2]]
+rot90(m)=[[m[len(m)-1-i][j] @i:0..<len(m)] @j:0..<len(m[0])]
+//> spiral([[1,2,3],[4,5,6],[7,8,9]])==[1,2,3,6,9,8,7,4,5]
+spiral(m)={r=m[0][..<0] @m{r=r+m[0] m=len(m)>1?rev(transpose(m[1:])):m[..<0]} r}
+//> det([[2,0,1],[1,3,2],[1,1,1]])==0&&det([[1,2],[3,4]])==-2
+det(m)=len(m)==1?m[0][0]:sum([(j%2==0?1:-1)*m[0][j]*det([r[..<j]+r[j+1..] @r:m[1..]]) @j:0..<len(m)])
+// positions [i,j] holding v
+//> cells([[1,0],[0,1]],1)==[[0,0],[1,1]]
+cells(g,v)=[[i,j] @i:0..<len(g) @j:0..<len(g[i])]|?g[_[0]][_[1]]==v
+// connected regions (up/down/left/right) of cells holding v, each a list of [i,j]
+//> len(regions([[1,1,0],[0,0,1]],1))==2
+regions(g,v)={h=len(g) w=len(g[0]) seen=fill2(h,w,false) r=[] @[i,j]:cells(g,v){!seen[i][j]?{c=[] st=[[i,j]] seen[i][j]=true @st{p=st.pop() c.push(p) @[a,b]:near4(p[0],p[1],h,w){g[a][b]==v&&!seen[a][b]?{seen[a][b]=true st.push([a,b])}}} r.push(c)}} r}
+
+// ---- catalog: stacks and parsing
+calc_ap(st,o)={b=st.pop() a=st.pop() st.push(o=="+"?a+b:o=="-"?a-b:o=="*"?a*b:a/b) st}
+// arithmetic expression with + - * / (floor division) and parentheses
+//> calc("2*(3+4)-10/3")==11
+calc(s:str)={v=[] o=[] @t:tokens(s){isdigit(t)?v.push(int(t)):t=="("?o.push(t):t==")"?{@o[-1]!="("{v=calc_ap(v,o.pop())} o.pop()}:{@o&&o[-1]!="("&&(o[-1]=="*"||o[-1]=="/"||t=="+"||t=="-"){v=calc_ap(v,o.pop())} o.push(t)}} @o{v=calc_ap(v,o.pop())} v[0]}
+// reverse Polish expression
+//> rpn("5 1 2 + 4 * + 3 -")==14
+rpn(s:str)={st=[] @t:split(s){len(t)==1&&t in "+-*/"?st=calc_ap(st,t):st.push(int(t))} st[-1]}
+// index of the first closing bracket that does not match, len(s) if some stay open, -1 if balanced
+//> unmatched("(a[b)]")==4&&unmatched("((")==2&&unmatched("{[]}")==-1
+unmatched(s:str)={m=[")":"(","]":"[","}":"{"] st=[] @i,c:chars(s){c in "([{"?st.push(c):has(m,c)?{!st||st.pop()!=m[c]?^i}} st?len(s):-1}
+
+// ---- schemes: a program is a scheme plus its parameters (hypothesis P1)
+// apply f n times
+//> iter([0,1],5,\p.[p[1],p[0]+p[1]])==[5,8]&&iter(7,0,\x.x+1)==7
+iter(x,n,f)={@i:0..<n{x=f(x)} x}
+// how many times f is applied while c holds
+//> steps(6,\x.x>1,\x.x%2==1?3*x+1:x/2)==8&&steps(1,\x.x>1,\x.x/2)==0
+steps(x,c,f)={k=0 while c(x){x=f(x) k+=1} k}
+// running results of f(acc,x)
+//> scan([1,2,3],0,\a,b.a+b)==[1,3,6]
+scan(xs,s,f)={r=[] @x:xs{s=f(s,x) r.push(s)} r}
+// final result of f(acc,x)
+//> fold([1,2,3],1,\a,b.a*b)==6
+fold(xs,s,f)={@x:xs{s=f(s,x)} s}
+// the first element, or d when there is none
+//> first([3,4],0)==3
+//> first([],"none")=="none"
+first(xs,d)=len(xs)>0?xs[0]:d
+//> yn(1<2)=="yes"&&yn(2<1)=="no"
+yn(c)=c?"yes":"no"
+
+// ---- numbers as text
+// a number with exactly n digits after the point, like Python f"{x:.2f}" (exact ties to even, other ties up)
+//> fmtf(3.14159,2)=="3.14"&&fmtf(2,3)=="2.000"&&fmtf(-0.5,0)=="-0"&&fmtf(0.125,2)=="0.12"&&fmtf(-7.005,1)=="-7.0"
+//> fmtf(1234.5,1)=="1234.5"&&fmtf(0.05,1)=="0.1"&&fmtf(9.999,2)=="10.00"
+fmtf(x,n)={p=1 @i:0..<n{p*=10} v=abs(float(x))*float(p) r=int(v+0.5) w=abs(float(x)) @i:0..n{w*=2.0} float(r)-v==0.5&&r%2==1&&w==float(int(w))?r-=1 fr=str(r%p) @len(fr)<n{fr="0"+fr} (x<0?"-":"")+str(r/p)+(n>0?"."+fr:"")}
+
+// ---- calendar
+// month calendar like Python calendar.monthcalendar: weeks (Monday first) of 7 day numbers, 0 outside the month
+//> monthgrid(2024,2)==[[0,0,0,1,2,3,4],[5,6,7,8,9,10,11],[12,13,14,15,16,17,18],[19,20,21,22,23,24,25],[26,27,28,29,0,0,0]]
+//> monthgrid(2023,10)[0]==[0,0,0,0,0,0,1]&&len(monthgrid(2021,2))==4&&monthgrid(2024,1)[0][0]==1
+monthgrid(y,m)={yy=m<3?y-1:y t=[0,3,2,5,0,3,5,1,4,6,2,4] f=(yy+yy/4-yy/100+yy/400+t[m-1])%7 d=m==2?(y%4==0&&(y%100!=0||y%400==0)?29:28):m==4||m==6||m==9||m==11?30:31 r=fill(f,0)+[k @k:1..d] @len(r)%7!=0{r.push(0)} chunks(r,7)}
+
+// leap year (Gregorian)
+//> isleap(2024)&&isleap(2000)&&!isleap(1900)&&!isleap(2100)&&!isleap(2023)
+isleap(y)=y%4==0&&(y%100!=0||y%400==0)
+// days in month m (1..12) of year y, leap years included
+//> mdays(2024,2)==29&&mdays(2023,2)==28&&mdays(1900,2)==28&&mdays(2000,2)==29&&mdays(2100,2)==28
+//> mdays(2024,1)==31&&mdays(2024,4)==30&&mdays(2024,9)==30&&mdays(2024,11)==30&&mdays(2024,12)==31
+mdays(y,m)=m==2?(isleap(y)?29:28):m==4||m==6||m==9||m==11?30:31
+// day of the week of a date: 0=Monday .. 6=Sunday, like Python date.weekday()
+//> weekday(1900,1,1)==0&&weekday(2000,2,29)==1&&weekday(2024,2,29)==3&&weekday(2100,12,31)==4&&weekday(2023,10,15)==6
+weekday(y,m,d)={yy=m<3?y-1:y t=[0,3,2,5,0,3,5,1,4,6,2,4] (yy+yy/4-yy/100+yy/400+t[m-1]+d+6)%7}
+// name of the day of the week of a date: "Monday" .. "Sunday"
+//> dayname(2024,2,29)=="Thursday"&&dayname(2023,10,15)=="Sunday"&&dayname(2000,1,1)=="Saturday"&&dayname(1900,1,1)=="Monday"
+dayname(y,m,d)=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][weekday(y,m,d)]
+
+// ---- regular expressions (backtracking; . [a-z] [^..] \d \w \s \D \W \S ( ) (?: ) | * + ? {n} {n,m} {n,} lazy ? ^ $)
+// node kinds: [0,c] char  [1] any  [2,neg,lo,hi,..] set  [3,kids..] cat  [4,kids..] alt  [5,kid,min,max,lazy] repeat  [6,idx,kid] group  [7] ^  [8] $
+rx_cls(e)=e==100?[48,57]:e==119?[48,57,65,90,95,95,97,122]:e==115?[9,13,32,32]:[]
+rx_esc(e)=e==110?10:e==116?9:e==114?13:e
+rx_atom(p,t,i,g)={
+  c=p[i]
+  if(c==40){
+    cap=!(i+2<len(p)&&p[i+1]==63&&p[i+2]==58)
+    j=cap?i+1:i+3
+    idx=0
+    if(cap){g+=1 idx=g}
+    t,j,g=rx_alt(p,t,j,g)
+    kid=len(t)-1
+    if(cap){t.push([6,idx,kid])}
+    (t,j+1,g)
+  }else if(c==91){
+    neg=p[i+1]==94
+    j=neg?i+2:i+1
+    rs=[]
+    first=true
+    while(first||p[j]!=93){
+      first=false
+      lo=p[j]
+      cl=[]
+      if(lo==92){cl=rx_cls(p[j+1]) lo=rx_esc(p[j+1]) j+=2}else{j+=1}
+      if(len(cl)>0){rs=rs+cl}else{
+        hi=lo
+        if(p[j]==45&&p[j+1]!=93){hi=p[j+1]==92?rx_esc(p[j+2]):p[j+1] j+=p[j+1]==92?3:2}
+        rs.push(lo) rs.push(hi)
+      }
+    }
+    t.push([2,neg?1:0]+rs)
+    (t,j+1,g)
+  }else if(c==46){t.push([1]) (t,i+1,g)}
+  else if(c==94){t.push([7]) (t,i+1,g)}
+  else if(c==36){t.push([8]) (t,i+1,g)}
+  else if(c==92){
+    e=p[i+1]
+    cl=rx_cls(e>=65&&e<=90?e+32:e)
+    if(len(cl)>0){t.push([2,e<97?1:0]+cl)}else{t.push([0,rx_esc(e)])}
+    (t,i+2,g)
+  }else{t.push([0,c]) (t,i+1,g)}
+}
+rx_num(p,j)={a=0 @j<len(p)&&p[j]>=48&&p[j]<=57{a=a*10+p[j]-48 j+=1} (a,j)}
+rx_rep(p,t,i,g)={
+  t,i,g=rx_atom(p,t,i,g)
+  kid=len(t)-1
+  q=i<len(p)?p[i]:0
+  mn=-1
+  mx=0
+  big=1000000000
+  if(q==42){mn=0 mx=big i+=1}
+  else if(q==43){mn=1 mx=big i+=1}
+  else if(q==63){mn=0 mx=1 i+=1}
+  else if(q==123){
+    mn,j=rx_num(p,i+1)
+    mx=mn
+    if(p[j]==44){
+      if(p[j+1]==125){mx=big j+=1}else{mx,j=rx_num(p,j+1)}
+    }
+    i=j+1
+  }
+  if(mn>=0){
+    lz=0
+    if(i<len(p)&&p[i]==63){lz=1 i+=1}
+    t.push([5,kid,mn,mx,lz])
+  }
+  (t,i,g)
+}
+rx_cat(p,t,i,g)={
+  kids=[]
+  while(i<len(p)&&p[i]!=124&&p[i]!=41){
+    t,i,g=rx_rep(p,t,i,g)
+    kids.push(len(t)-1)
+  }
+  t.push([3]+kids)
+  (t,i,g)
+}
+rx_alt(p,t,i,g)={
+  t,i,g=rx_cat(p,t,i,g)
+  kids=[len(t)-1]
+  while(i<len(p)&&p[i]==124){
+    t,i,g=rx_cat(p,t,i+1,g)
+    kids.push(len(t)-1)
+  }
+  if(len(kids)>1){t.push([4]+kids)}
+  (t,i,g)
+}
+rx_in(nd,c)={f=false @j:0..<(len(nd)-2)/2{nd[2+2*j]<=c&&c<=nd[3+2*j]?f=true} f}
+rx_rp(t,s,nd,st,k)={
+  more=[]
+  if(k<nd[3]){
+    @y:rx_m(t,s,nd[1],st){
+      if(y[0]!=st[0]||k<nd[2]){more=more+rx_rp(t,s,nd,y,k+1)}
+    }
+  }
+  here=k>=nd[2]?[st]:[]
+  nd[4]==1?here+more:more+here
+}
+// all ways (best first) to match node id from state st = [pos, start0,end0, start1,end1, ..]
+rx_m(t,s,id,st)={
+  nd=t[id]
+  k=nd[0]
+  pos=st[0]
+  r=[]
+  if(k==0){if(pos<len(s)&&s[pos]==nd[1]){r=[[pos+1]+st[1:]]}}
+  else if(k==1){if(pos<len(s)&&s[pos]!=10){r=[[pos+1]+st[1:]]}}
+  else if(k==2){if(pos<len(s)&&rx_in(nd,s[pos])!=(nd[1]==1)){r=[[pos+1]+st[1:]]}}
+  else if(k==3){
+    r=[st]
+    @j:1..<len(nd){
+      nx=[]
+      @x:r{nx=nx+rx_m(t,s,nd[j],x)}
+      r=nx
+    }
+  }
+  else if(k==4){@j:1..<len(nd){r=r+rx_m(t,s,nd[j],st)}}
+  else if(k==5){r=rx_rp(t,s,nd,st,0)}
+  else if(k==6){
+    @y:rx_m(t,s,nd[2],st){
+      z=y
+      z[2*nd[1]-1]=pos
+      z[2*nd[1]]=y[0]
+      r.push(z)
+    }
+  }
+  else if(k==7){if(pos==0){r=[st]}}
+  else{if(pos==len(s)){r=[st]}}
+  r
+}
+// every non-overlapping match of the pattern in the text, leftmost first: [whole, group1, group2, ..] (a group that did not take part is "")
+//> refind("\\d+","a12b345")==[["12"],["345"]]
+//> refind("(\\w+)=(\\d+)","x=1, yy=22")==[["x=1","x","1"],["yy=22","yy","22"]]
+//> refind("[a-c]+|[0-9]","abz9cc")==[["ab"],["9"],["cc"]]
+//> refind("(a|b)*c","abac xc")==[["abac","a"],["c",""]]
+//> refind("a\{2,3}","aaaaaaa")==[["aaa"],["aaa"]]&&refind("<.+?>","<a><b>")==[["<a>"],["<b>"]]&&refind("x*","ab")==[[""],[""],[""]]
+//> refind("(?:ab)+(c)?","ababc ab")==[["ababc","c"],["ab",""]]&&refind("^\\s*(\\S+)","  hi x")==[["  hi","hi"]]
+refind(pat:str,s:str)={
+  p=chars(pat)|:ord(_)
+  t=[]
+  t,e,g=rx_alt(p,t,0,0)
+  root=len(t)-1
+  cs=chars(s)
+  c=cs|:ord(_)
+  out=[]
+  i=0
+  while(i<=len(c)){
+    r=rx_m(t,c,root,[i]+fill(2*g,-1))
+    if(len(r)>0){
+      st=r[0]
+      row=[join(cs[i:st[0]],"")]
+      @q:1..g{row.push(st[2*q-1]<0?"":join(cs[st[2*q-1]:st[2*q]],""))}
+      out.push(row)
+      i=st[0]>i?st[0]:i+1
+    }else{i+=1}
+  }
+  out
+}
+
+// ---- exact fractions: a fraction is a pair [numerator,denominator], reduced, denominator > 0 (an int n is [n,1])
+//> frac(6,-4)==[-3,2]
+frac(a,b)={g=gcd(abs(a),abs(b)) s=b<0?-1:1 [s*a/g,s*b/g]}
+//> fadd(frac(1,2),frac(1,3))==[5,6]
+fadd(x,y)=frac(x[0]*y[1]+y[0]*x[1],x[1]*y[1])
+//> fsub(frac(1,2),frac(1,3))==[1,6]
+fsub(x,y)=frac(x[0]*y[1]-y[0]*x[1],x[1]*y[1])
+//> fmul(frac(2,3),frac(3,4))==[1,2]
+fmul(x,y)=frac(x[0]*y[0],x[1]*y[1])
+//> fdiv(frac(1,2),frac(-3,4))==[-2,3]
+fdiv(x,y)=frac(x[0]*y[1],x[1]*y[0])
+//> fsum([frac(1,2),frac(1,3),frac(1,6)])==[1,1]
+fsum(xs)={r=[0,1] @x:xs{r=fadd(r,x)} r}
+//> fstr(frac(3,-4))=="-3/4"
+//> fstr(frac(4,2))=="2"
+fstr(x)=x[1]==1?"{x[0]}":"{x[0]}/{x[1]}"

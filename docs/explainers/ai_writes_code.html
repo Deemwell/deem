@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как ИИ пишет код</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: one reading column, each section = idea + a live widget beside or below it */
+:root{
+  --bg:#f4f5f2; --panel:#ffffff; --ink:#16201c; --muted:#5d6b65; --line:#dde2de;
+  --accent:#d9480f; --accent-soft:#fde3d6; --cool:#127a6f; --cool-soft:#d5efe9; --warn:#b7791f;
+  --display:"Manrope",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101614; --panel:#18201d; --ink:#e6ece9; --muted:#9aa8a2; --line:#2a3530;
+  --accent:#ff7a3d; --accent-soft:#3a2418; --cool:#3cc2b2; --cool-soft:#123530; --warn:#e0a84a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#101614; --panel:#18201d; --ink:#e6ece9; --muted:#9aa8a2; --line:#2a3530;
+  --accent:#ff7a3d; --accent-soft:#3a2418; --cool:#3cc2b2; --cool-soft:#123530; --warn:#e0a84a; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 80px}
+header{display:grid;gap:10px;padding:8px 0 24px;border-bottom:1px solid var(--line)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--muted);font-size:19px;max-width:62ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+nav.toc a{font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);padding:5px 11px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{padding:40px 0;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.step{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+button,select,input[type=text],textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:9px;font-weight:600;font-size:15px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:hover{filter:brightness(1.1)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea,input[type=text]{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:15px}
+label{font-size:14px;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);width:180px}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0;max-width:none}
+.callout.cool{border-color:var(--cool);background:var(--cool-soft)}
+/* pipeline */
+.pipe{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.pipe .stage{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;min-width:140px}
+.pipe .stage.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.pipe .stage b{display:block;font-size:15px}
+.pipe .stage span{font-size:13px;color:var(--muted)}
+.pipe .arrow{align-self:center;color:var(--muted);font-family:var(--mono)}
+/* tokens */
+.toks{display:flex;flex-wrap:wrap;gap:4px;font-family:var(--mono);font-size:15px}
+.tok{padding:3px 6px;border-radius:6px;white-space:pre;border:1px solid transparent}
+.tok sub{font-size:10px;color:var(--muted);margin-left:3px}
+.stat{display:grid;gap:2px}
+.stat .n{font-family:var(--display);font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
+/* generation */
+.code{font-family:var(--mono);font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;min-height:64px;white-space:pre-wrap;word-break:break-word}
+.code .t{border-radius:4px;padding:1px 0}
+.code .caret{display:inline-block;width:9px;height:1.1em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.code .caret{animation:none}}
+.cands{display:grid;gap:6px}
+.cand{display:grid;grid-template-columns:110px 1fr 64px 70px;gap:10px;align-items:center;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-align:left;font-weight:500}
+.cand:hover{border-color:var(--accent);filter:none}
+.cand .w{font-family:var(--mono);white-space:pre}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cool);border-radius:5px}
+.cand.top .bar i{background:var(--accent)}
+.num{font-variant-numeric:tabular-nums;font-family:var(--mono);text-align:right}
+/* attention */
+.att{position:relative;padding:8px 0 4px}
+.att .toks .tok{cursor:default;background:var(--bg);border-color:var(--line)}
+.att .toks .tok.src{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.loop .s{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);font-size:14px;opacity:.55;transition:opacity .2s}
+.loop .s.on{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.loop .s.done{opacity:1}
+.loop .s b{display:block;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.num{text-align:right}
+.tablewrap{overflow-x:auto}
+svg text{fill:var(--ink);font-family:var(--body)}
+.foot{color:var(--muted);font-size:14px;padding-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="step">ОБЪЯСНЕНИЕ 1 ИЗ 2</div>
+  <h1>Как ИИ пишет код: от видеокарты до готовой программы</h1>
+  <p class="lead">Языковая модель не знает команд и не хранит учебник по Python. Это огромная таблица чисел, которая по началу текста предсказывает следующий кусочек. Ниже по шагам: что происходит физически и программно, когда она решает задачу. В каждом разделе есть что потрогать.</p>
+  <nav class="toc" aria-label="Разделы">
+    <a href="#tokens">1. Токены</a><a href="#numbers">2. Числа</a><a href="#predict">3. Предсказание</a><a href="#attention">4. Внимание</a><a href="#hardware">5. Железо</a><a href="#solve">6. Решение задачи</a><a href="#meaning">7. Что из этого следует</a>
+  </nav>
+</header>
+
+<section>
+  <h2>Весь путь одним взглядом</h2>
+  <p>Нажмите на этап, чтобы увидеть, что на нём происходит.</p>
+  <div class="pipe" id="pipe"></div>
+  <div class="card" id="pipeText"></div>
+</section>
+
+<section id="tokens">
+  <div class="step">ШАГ 1 · ТОКЕНИЗАЦИЯ</div>
+  <h2>Модель видит не буквы, а токены</h2>
+  <p>Текст режется на кусочки из словаря примерно на 100–200 тысяч частых фрагментов. Частое слово целиком — один токен, редкое — несколько. Пробел обычно приклеен к слову. Русский текст режется мельче английского, потому что в обучающих данных его меньше. Каждый токен стоит модели одного полного прохода через все её числа.</p>
+  <div class="card grid2" style="align-items:start">
+    <div style="display:grid;gap:10px">
+      <label for="tokIn">Введите любой текст или код</label>
+      <textarea id="tokIn" rows="5">def even_sum(xs):
+    return sum(x for x in xs if x % 2 == 0)
+# сумма чётных чисел</textarea>
+      <div class="row">
+        <button class="ghost" data-ex="py">Python</button>
+        <button class="ghost" data-ex="deem">Deem</button>
+        <button class="ghost" data-ex="rs">Rust</button>
+        <button class="ghost" data-ex="ru">Русский текст</button>
+      </div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="toks" id="tokOut" aria-live="polite"></div>
+      <div class="row" style="gap:28px">
+        <div class="stat"><span class="n" id="tokN">0</span><span class="small muted">токенов</span></div>
+        <div class="stat"><span class="n" id="chrN">0</span><span class="small muted">символов</span></div>
+        <div class="stat"><span class="n" id="ratio">0</span><span class="small muted">символов на токен</span></div>
+      </div>
+      <p class="small muted" style="margin:0">Резка здесь приблизительная: страница имитирует правила токенизатора GPT-4o, но без его настоящего словаря. Реальные числа из наших замеров (o200k): одна и та же задача заняла 1767 токенов на Python, 822 на Deem и 4726 на Rust (Sonnet, suite 40).</p>
+    </div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="step">ШАГ 2 · ЧИСЛА ВМЕСТО СЛОВ</div>
+  <h2>Каждый токен превращается в длинный вектор</h2>
+  <p>У каждого токена в словаре есть номер, а у номера — строка из нескольких тысяч чисел (эмбеддинг). Похожие по смыслу токены имеют похожие векторы: «sum» ближе к «total», чем к «print». Дальше модель работает только с этими числами. Слов, правил и команд внутри нет.</p>
+  <div class="card grid2">
+    <div>
+      <label for="embPick">Выберите токен</label>
+      <div class="row" id="embBtns" style="margin-top:6px"></div>
+      <svg id="embSvg" viewBox="0 0 420 260" width="100%" role="img" aria-label="Карта похожести токенов"></svg>
+    </div>
+    <div style="display:grid;gap:10px;align-content:start">
+      <div class="mono small" id="embVec" style="word-break:break-all"></div>
+      <p class="small muted">Слева — упрощённая карта: из тысяч измерений оставлено два. Числа справа — фрагмент вектора (условные значения для примера). У модели масштаба GPT-4 таких чисел на токен 8–16 тысяч, а всего чисел (весов) — сотни миллиардов.</p>
+    </div>
+  </div>
+</section>
+
+<section id="predict">
+  <div class="step">ШАГ 3 · ПРЕДСКАЗАНИЕ СЛЕДУЮЩЕГО ТОКЕНА</div>
+  <h2>Код появляется по одному токену, и каждый — это выбор</h2>
+  <p>На каждом шаге модель выдаёт вероятность для каждого токена словаря: «каким будет следующий кусочек». Программа выбирает один (обычно самый вероятный), дописывает его в конец, и всё повторяется. Модель не видит программу целиком заранее: она пишет её слева направо, как текст.</p>
+  <div class="card" style="display:grid;gap:14px">
+    <div class="small muted">Задача: «напиши функцию, которая возвращает сумму чётных чисел списка»</div>
+    <div class="code" id="genCode" aria-live="polite"></div>
+    <div class="row">
+      <button id="genNext">Следующий токен</button>
+      <button class="ghost" id="genAll">Дописать до конца</button>
+      <button class="ghost" id="genReset">Сначала</button>
+      <span style="flex:1"></span>
+      <label for="temp">Температура <span class="mono" id="tempV">0.7</span></label>
+      <input type="range" id="temp" min="0.1" max="2" step="0.1" value="0.7">
+    </div>
+    <div class="cands" id="cands"></div>
+    <div class="row" style="gap:28px">
+      <div class="stat"><span class="n" id="gTok">0</span><span class="small muted">токенов написано</span></div>
+      <div class="stat"><span class="n" id="gSure">0%</span><span class="small muted">из них модель была уверена ≥ 90%</span></div>
+      <div class="stat"><span class="n" id="gBits">0</span><span class="small muted">бит «настоящих решений»</span></div>
+    </div>
+    <p class="small muted" style="margin:0">Вероятности — пример, подобранный вручную, но устроенный как у настоящей модели. Нажмите на любой вариант в списке, чтобы выбрать его вместо самого вероятного. Температура меняет распределение: при низкой модель почти всегда берёт лидера, при высокой чаще выбирает менее вероятные варианты.</p>
+  </div>
+  <div class="callout cool"><b>«Бит решений».</b> Если модель уверена в токене на 99%, этот токен почти ничего ей не стоит: он следовал из контекста. Если вероятность 30%, это настоящий выбор. Его цена — −log₂(p) ≈ 1,7 бита. Сумма по программе показывает, сколько решений модель на самом деле приняла. Наш замер на Qwen-7B: в коде на Python уверенных (p ≥ 0,99) токенов 79%, на Deem — 60%. Токенов в Deem меньше, но каждый в среднем «дороже».</div>
+</section>
+
+<section id="attention">
+  <div class="step">ШАГ 4 · ВНИМАНИЕ</div>
+  <h2>Чтобы выбрать токен, модель «оглядывается» на весь текст</h2>
+  <p>Главный механизм трансформера — внимание (attention). Для каждого нового токена модель вычисляет, какие из предыдущих токенов сейчас важны, и смешивает их векторы с этими весами. Это повторяется в десятках слоёв подряд. Так она помнит, что переменная называется <span class="mono">xs</span>, что скобка открыта и что задача была про чётные числа.</p>
+  <div class="card att">
+    <p class="small muted" style="margin-bottom:8px">Наведите курсор или нажмите на токен: линии показывают, на какие предыдущие токены он смотрит сильнее всего (условные веса).</p>
+    <svg id="attSvg" width="100%" height="90" aria-hidden="true"></svg>
+    <div class="toks" id="attToks"></div>
+    <p class="small" id="attNote" style="margin:10px 0 0"></p>
+  </div>
+</section>
+
+<section id="hardware">
+  <div class="step">ШАГ 5 · ФИЗИКА</div>
+  <h2>Каждый токен — это прогон всех весов через видеокарту</h2>
+  <p>Физически модель — файл с миллиардами чисел. Чтобы выдать один токен, видеокарта должна прочитать из памяти все эти числа и перемножить их с вектором текущего текста (матричные умножения). Поэтому скорость генерации почти всегда упирается не в вычисления, а в то, как быстро память отдаёт веса. Отсюда простая формула: токенов в секунду ≈ пропускная способность памяти ÷ размер модели.</p>
+  <div class="card grid2">
+    <div style="display:grid;gap:12px">
+      <div><label for="hwP">Параметров (млрд)</label> <span class="mono" id="hwPv"></span><br><input type="range" id="hwP" min="1" max="400" step="1" value="7"></div>
+      <div><label for="hwB">Бит на вес</label> <span class="mono" id="hwBv"></span><br><input type="range" id="hwB" min="2" max="16" step="1" value="4"></div>
+      <div><label for="hwG">Видеокарта</label><br>
+        <select id="hwG">
+          <option value="448">Игровая видеокарта среднего класса — 448 ГБ/с (8 ГБ)</option>
+          <option value="1008">Топовая игровая видеокарта — 1008 ГБ/с (24 ГБ)</option>
+          <option value="3350">Серверный ускоритель в дата-центре — 3350 ГБ/с (80 ГБ)</option>
+          <option value="60">Обычный процессор без видеокарты — ~60 ГБ/с</option>
+        </select></div>
+      <div><label for="hwT">Длина программы (токенов)</label> <span class="mono" id="hwTv"></span><br><input type="range" id="hwT" min="50" max="3000" step="50" value="800"></div>
+    </div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="row" style="gap:28px">
+        <div class="stat"><span class="n" id="hwSize"></span><span class="small muted">весит модель</span></div>
+        <div class="stat"><span class="n" id="hwTps"></span><span class="small muted">токенов/с (потолок)</span></div>
+        <div class="stat"><span class="n" id="hwSec"></span><span class="small muted">на всю программу</span></div>
+      </div>
+      <p class="small" id="hwFit"></p>
+      <div class="callout cool small">Проверка на реальности: модель на 7 млрд параметров в 4 битах (≈ 4,4 ГБ) на видеокарте с памятью 448 ГБ/с имеет потолок около 100 ток/с; в нашем замере получилось <b>71 ток/с</b>. Та же модель без видеокарты, на процессоре, — <b>7 ток/с</b>. Большие облачные модели (Claude, GPT) работают так же, только на тысячах серверных ускорителей сразу: модель делится между ними, и каждый читает свою часть весов.</div>
+    </div>
+  </div>
+</section>
+
+<section id="solve">
+  <div class="step">ШАГ 6 · КАК ИИ РЕШАЕТ ЗАДАЧУ</div>
+  <h2>Решение задачи — это цикл «написал → проверил → исправил»</h2>
+  <p>Сама модель только продолжает текст. «Решателем» её делает программа-обвязка (агент): она подаёт условие, получает код, запускает его, а ошибки отправляет обратно как новый текст. Так устроен и наш бенчмарк: условие, пример, скрытые тесты, до трёх попыток.</p>
+  <div class="card" style="display:grid;gap:14px">
+    <div class="loop" id="loop"></div>
+    <div class="code small" id="loopText" style="min-height:120px"></div>
+    <div class="row"><button id="loopNext">Следующий шаг</button><button class="ghost" id="loopReset">Сначала</button></div>
+  </div>
+</section>
+
+<section id="meaning">
+  <div class="step">ШАГ 7 · ЧТО ИЗ ЭТОГО СЛЕДУЕТ ДЛЯ «ЯЗЫКА ДЛЯ ИИ»</div>
+  <h2>Где у ИИ тратятся силы</h2>
+  <div class="tablewrap card">
+  <table>
+    <thead><tr><th>Что стоит ресурсов</th><th>Почему</th><th>Что это значит для языка</th></tr></thead>
+    <tbody>
+      <tr><td>Каждый выходной токен</td><td>Один токен = один проход всех весов через видеокарту, строго по очереди</td><td>Чем меньше токенов в программе, тем быстрее и дешевле</td></tr>
+      <tr><td>Неуверенные токены</td><td>Там модель реально выбирает и чаще ошибается; на незнакомом языке их больше</td><td>Знакомая модели форма почти бесплатна; важны только настоящие решения</td></tr>
+      <tr><td>Скрытые рассуждения</td><td>Перед кодом модель может «думать» токенами, которых не видно в ответе</td><td>Время генерации Deem у нас вдвое больше, чем у Python, при меньшем числе видимых токенов</td></tr>
+      <tr><td>Входной текст (промпт)</td><td>Читается быстрее, чем пишется: все токены разом, параллельно, плюс кэширование</td><td>Описание языка в 1466 токенов дешевле, чем кажется, но не бесплатно</td></tr>
+      <tr><td>Повторы после ошибок</td><td>Каждая попытка — заново весь ответ плюс текст ошибки</td><td>Язык, который ловит ошибки до запуска и понятно их называет, экономит попытки</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">Главный вывод для поиска «уровня выше»: модель — машина предсказания следующего кусочка. Её реальная работа — не печать символов, а выборы в тех местах, где продолжение не очевидно. Язык, в котором ИИ сообщает только эти выборы, а всё предсказуемое достраивает система, был бы ближе всего к пределу.</div>
+</section>
+
+<div class="foot">Числа из проекта Deem: токены — итоговый прогон и suite 40 (o200k), скорость локальной модели — Qwen2.5-7B на игровой видеокарте, уверенность токенов — logprobs llama.cpp. Остальные вероятности и векторы на странице — пояснительные примеры.</div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* ---------- pipeline ---------- */
+const stages=[
+ ["Текст условия","«сумма чётных чисел списка»","Человек или программа даёт модели текст: условие задачи, иногда пример, описание языка. Для модели это просто строка символов."],
+ ["Токены","≈ 10 кусочков","Токенизатор режет текст на фрагменты из словаря и заменяет каждый номером. Дальше работа идёт только с номерами (раздел 1)."],
+ ["Векторы","тысячи чисел на токен","Каждый номер превращается в вектор из тысяч чисел. Смысл слова закодирован в том, каким получился вектор (раздел 2)."],
+ ["Слои трансформера","десятки раз","Векторы проходят через 30–120 одинаковых по устройству слоёв. В каждом токены «смотрят» друг на друга (внимание) и пересчитываются матричными умножениями (раздел 4)."],
+ ["Вероятности","на весь словарь","На выходе — вероятность каждого из ~200 тысяч токенов стать следующим. Выбирается один (раздел 3)."],
+ ["Код","токен за токеном","Выбранный токен дописывается, и весь путь повторяется для следующего. Программа из 800 токенов — это 800 полных прогонов модели."]];
+const pipe=$("#pipe");
+stages.forEach((s,i)=>{
+  if(i){const a=document.createElement("div");a.className="arrow";a.textContent="→";pipe.appendChild(a);}
+  const b=document.createElement("button");b.className="stage";b.type="button";
+  b.innerHTML=`<b>${s[0]}</b><span>${s[1]}</span>`;b.style.color="inherit";b.style.textAlign="left";b.style.font="inherit";
+  b.onclick=()=>{pipe.querySelectorAll(".stage").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#pipeText").innerHTML=`<h3>${i+1}. ${s[0]}</h3><p style="margin:0">${s[2]}</p>`;};
+  pipe.appendChild(b); if(i===0) setTimeout(()=>b.click());
+});
+
+/* ---------- tokenizer (approximation of BPE behaviour) ---------- */
+const common=new Set("def return for in if sum print len range int str list self import from while else elif and or not true false none fn let mut use std io println vec map filter the of to is that this with print_r xs x i j n s main string read line input split".split(" "));
+function tokenize(t){
+  const out=[]; const re=/( ?[A-Za-z_]+| ?[А-Яа-яЁё]+| ?\d{1,3}|\n[ \t]*| +|[^\sA-Za-z_А-Яа-яЁё\d]{1,2})/gy; let m;
+  re.lastIndex=0;
+  while(re.lastIndex<t.length){
+    m=re.exec(t); if(!m){out.push(t[re.lastIndex]);re.lastIndex++;continue;}
+    let w=m[0];
+    const core=w.trim();
+    if(/^[А-Яа-яЁё]+$/.test(core)){ // Cyrillic: ~3 chars per token
+      let lead=w.startsWith(" ")?" ":""; let s=core; let first=true;
+      while(s.length){const k=Math.min(s.length,first?3:4);out.push((first?lead:"")+s.slice(0,k));s=s.slice(k);first=false;}
+    } else if(/^[A-Za-z_]+$/.test(core) && core.length>6 && !common.has(core.toLowerCase())){
+      let lead=w.startsWith(" ")?" ":""; let parts=core.split(/(?<=_)|(?=[A-Z])/); let first=true;
+      parts.forEach(p=>{while(p.length){const k=Math.min(p.length,5);out.push((first?lead:"")+p.slice(0,k));p=p.slice(k);first=false;}});
+    } else out.push(w);
+  }
+  return out.filter(x=>x.length);
+}
+function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0)%199997;}
+const palette=["var(--accent-soft)","var(--cool-soft)","#efe7c8","#e4def5","#dcefd6"];
+const ex={py:"def even_sum(xs):\n    return sum(x for x in xs if x % 2 == 0)",deem:"even_sum(xs)=xs|?_%2==0|sum",rs:"fn even_sum(xs: &[i64]) -> i64 {\n    xs.iter().filter(|x| *x % 2 == 0).sum()\n}",ru:"Напиши функцию, которая возвращает сумму чётных чисел списка"};
+function renderTok(){
+  const t=$("#tokIn").value; const ts=tokenize(t); const box=$("#tokOut"); box.innerHTML="";
+  ts.forEach((x,i)=>{const s=document.createElement("span");s.className="tok";s.style.background=palette[i%palette.length];s.style.color="var(--ink)";
+    s.textContent=x.replace(/\n/g,"⏎").replace(/ /g,"·");const sub=document.createElement("sub");sub.textContent=hash(x);s.appendChild(sub);s.title="номер "+hash(x);box.appendChild(s);});
+  $("#tokN").textContent=ts.length;$("#chrN").textContent=t.length;$("#ratio").textContent=ts.length?(t.length/ts.length).toFixed(1):"0";
+}
+$("#tokIn").addEventListener("input",renderTok);
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("#tokIn").value=ex[b.dataset.ex];renderTok();});
+renderTok();
+
+/* ---------- embeddings ---------- */
+const emb={sum:[300,90],total:[318,108],add:[280,120],len:[250,70],count:[268,52],print:[90,190],show:[110,215],output:[75,165],for:[180,150],while:[198,170],loop:[160,168],xs:[360,200],list:[340,222],array:[378,230]};
+const groups={sum:"агрегаты",total:"агрегаты",add:"агрегаты",len:"агрегаты",count:"агрегаты",print:"вывод",show:"вывод",output:"вывод",for:"циклы",while:"циклы",loop:"циклы",xs:"данные",list:"данные",array:"данные"};
+function vec(w){let h=hash(w);const v=[];for(let i=0;i<12;i++){h=Math.imul(h^(h>>>13),1274126177)>>>0;v.push(((h%2000)/1000-1).toFixed(3));}return v;}
+let embSel="sum";
+function renderEmb(){
+  const svg=$("#embSvg");let s="";
+  const [sx,sy]=emb[embSel];
+  Object.entries(emb).forEach(([w,[x,y]])=>{const d=Math.hypot(x-sx,y-sy);if(w!==embSel&&d<70)s+=`<line x1="${sx}" y1="${sy}" x2="${x}" y2="${y}" stroke="var(--accent)" stroke-width="1.5" opacity="${(1-d/70).toFixed(2)}"/>`;});
+  Object.entries(emb).forEach(([w,[x,y]])=>{const on=w===embSel;s+=`<circle cx="${x}" cy="${y}" r="${on?8:5}" fill="${on?"var(--accent)":"var(--cool)"}"/><text x="${x+10}" y="${y+4}" font-size="13" font-weight="${on?700:400}">${w}</text>`;});
+  svg.innerHTML=s;
+  const v=vec(embSel);$("#embVec").innerHTML=`<b>${embSel}</b> (группа «${groups[embSel]}») →<br>[${v.join(", ")}, … ещё ≈ 4000 чисел]`;
+}
+const eb=$("#embBtns");Object.keys(emb).forEach(w=>{const b=document.createElement("button");b.className="ghost";b.type="button";b.textContent=w;b.style.padding="4px 9px";b.style.fontSize="13px";b.onclick=()=>{embSel=w;renderEmb();};eb.appendChild(b);});
+renderEmb();
+
+/* ---------- generation ---------- */
+// each step: [chosen token, logits of candidates]
+const steps=[
+ {c:[["def",6],["class",1.5],["import",1.2],["#",0.8]]},
+ {c:[[" even",3.2],[" sum",3.0],[" f",1.6],[" solve",1.4]]},
+ {c:[["_sum",5],["_total",2.6],["(",1.0],["_s",0.4]]},
+ {c:[["(",8],[":",0.5],["_list",0.4]]},
+ {c:[["xs",2.4],["nums",2.6],["lst",1.9],["arr",1.5],["numbers",1.8]]},
+ {c:[["):",7],[",",1.2],[" :",0.4]]},
+ {c:[["\n    ",9],[" ",0.3]]},
+ {c:[["return",4.2],["total",2.4],["s",1.6],["\"\"\"",1.4]]},
+ {c:[[" sum",4.6],[" len",0.6],[" [",0.9],[" reduce",0.4]]},
+ {c:[["(",8],["([",0.6]]},
+ {c:[["x",5.2],["n",3.1],["i",2.0],["v",1.4]]},
+ {c:[[" for",8],[" *",0.2]]},
+ {c:[[" x",9],[" n",0.4]]},
+ {c:[[" in",9.5]]},
+ {c:[[" xs",9],[" range",0.6]]},
+ {c:[[" if",8],[")",1.4]]},
+ {c:[[" x",9],[" not",0.8]]},
+ {c:[[" %",7],[" &",2.0],[" //",0.6]]},
+ {c:[[" 2",9.5]]},
+ {c:[[" ==",7.5],[" !=",0.8],[")",0.4]]},
+ {c:[[" 0",9.5]]},
+ {c:[[")",9],[" and",0.3]]}];
+let gi=0, written=[], sure=0, bits=0;
+function probs(c,T){const m=Math.max(...c.map(x=>x[1]));const e=c.map(x=>Math.exp((x[1]-m)/T));const s=e.reduce((a,b)=>a+b,0);return c.map((x,i)=>[x[0],e[i]/s]);}
+function renderGen(){
+  const box=$("#genCode");box.innerHTML="";
+  written.forEach(w=>{const s=document.createElement("span");s.className="t";s.textContent=w.t;s.style.background=w.p>=0.9?"transparent":w.p>=0.5?"var(--cool-soft)":"var(--accent-soft)";s.title=`вероятность ${(w.p*100).toFixed(0)}%`;box.appendChild(s);});
+  const car=document.createElement("span");car.className="caret";box.appendChild(car);
+  const T=+$("#temp").value;$("#tempV").textContent=T.toFixed(1);
+  const cb=$("#cands");cb.innerHTML="";
+  if(gi<steps.length){
+    const ps=probs(steps[gi].c,T).sort((a,b)=>b[1]-a[1]);
+    ps.forEach(([w,p],k)=>{const b=document.createElement("button");b.type="button";b.className="cand"+(k===0?" top":"");
+      b.innerHTML=`<span class="w">${w.replace(/\n/g,"⏎").replace(/ /g,"·")}</span><span class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></span><span class="num">${(p*100).toFixed(1)}%</span><span class="num">${(-Math.log2(p)).toFixed(2)} бит</span>`;
+      b.onclick=()=>pick(w,p);cb.appendChild(b);});
+  } else {cb.innerHTML=`<p class="small muted" style="margin:0">Готово. Модель поставила бы токен «конец ответа», и генерация остановилась бы.</p>`;}
+  $("#gTok").textContent=written.length;$("#gSure").textContent=written.length?Math.round(sure/written.length*100)+"%":"0%";$("#gBits").textContent=bits.toFixed(1);
+}
+function pick(w,p){written.push({t:w,p});if(p>=0.9)sure++;bits+=-Math.log2(p);gi++;renderGen();}
+function sample(){const T=+$("#temp").value;const ps=probs(steps[gi].c,T);let r=Math.random(),acc=0;for(const [w,p] of ps){acc+=p;if(r<=acc)return pick(w,p);}const l=ps[ps.length-1];pick(l[0],l[1]);}
+$("#genNext").onclick=()=>{if(gi<steps.length)sample();};
+$("#genAll").onclick=()=>{while(gi<steps.length)sample();};
+$("#genReset").onclick=()=>{gi=0;written=[];sure=0;bits=0;renderGen();};
+$("#temp").oninput=renderGen;
+renderGen();
+
+/* ---------- attention ---------- */
+const at=["def","·even_sum","(","xs","):","⏎","return","·sum","(","x","·for","·x","·in","·xs","·if","·x","·%","·2","·==","·0",")"];
+const att=$("#attToks");
+at.forEach((w,i)=>{const s=document.createElement("span");s.className="tok";s.textContent=w;s.tabIndex=0;s.dataset.i=i;
+  const go=()=>showAtt(i);s.onmouseenter=go;s.onfocus=go;s.onclick=go;att.appendChild(s);});
+function weights(i){const w=[];const me=at[i].replace("·","");
+  for(let j=0;j<i;j++){const o=at[j].replace("·","");let v=0.05;
+    if(o===me&&me.length>0)v=0.9; if(j===i-1)v=Math.max(v,0.5);
+    if(me==="xs"&&o==="xs")v=1; if((me==="x"||me==="in")&&(o==="xs"||o==="for"))v=Math.max(v,0.6);
+    if(me===")"&&o==="(")v=0.95; if(me==="%"||me==="2"||me==="0"){if(o==="even_sum")v=0.85;}
+    if(me==="sum"&&o==="even_sum")v=0.8; if(me==="return"&&o==="def")v=0.6;
+    w.push(v);}
+  return w;}
+const notes={"xs":"«xs» смотрит на первое упоминание xs в заголовке функции: так модель держит имя переменной.","%":"«%» сильнее всего смотрит на «even_sum»: в имени функции есть слово even (чётный), отсюда проверка на чётность.",")":"Закрывающая скобка ищет открывающую: так модель следит за парами скобок.","·sum":"«sum» смотрит на имя функции even_sum: задача про сумму.","·0":"«0» в «== 0» связан с even: остаток от деления на 2 должен быть нулём."};
+function showAtt(i){
+  const toks=[...att.children];toks.forEach(t=>t.classList.remove("src"));toks[i].classList.add("src");
+  const svg=$("#attSvg");const box=svg.getBoundingClientRect();const r0=toks[i].getBoundingClientRect();
+  const w=weights(i);let s="";
+  w.forEach((v,j)=>{if(v<0.3)return;const r=toks[j].getBoundingClientRect();
+    const x1=r0.left+r0.width/2-box.left,x2=r.left+r.width/2-box.left;const y=88;
+    s+=`<path d="M${x1} ${y} Q ${(x1+x2)/2} ${y-70*v-10} ${x2} ${y}" fill="none" stroke="var(--accent)" stroke-width="${1+v*3}" opacity="${v}"/>`;});
+  svg.innerHTML=s;
+  const key=at[i].replace(/^·/,"");
+  $("#attNote").textContent=notes[at[i]]||notes[key]||`Токен «${key}» смотрит в основном на соседний слева и на похожие токены выше по тексту.`;
+}
+setTimeout(()=>showAtt(15),50);
+window.addEventListener("resize",()=>{const s=att.querySelector(".src");if(s)showAtt(+s.dataset.i);});
+
+/* ---------- hardware ---------- */
+function fmtT(s){return s<1?(s*1000).toFixed(0)+" мс":s<120?s.toFixed(1)+" с":(s/60).toFixed(1)+" мин";}
+function renderHw(){
+  const P=+$("#hwP").value,B=+$("#hwB").value,G=+$("#hwG").value,T=+$("#hwT").value;
+  $("#hwPv").textContent=P+" млрд";$("#hwBv").textContent=B;$("#hwTv").textContent=T;
+  const gb=P*B/8;const tps=G/gb;
+  $("#hwSize").textContent=gb<10?gb.toFixed(1)+" ГБ":Math.round(gb)+" ГБ";
+  $("#hwTps").textContent=tps>=10?Math.round(tps):tps.toFixed(1);
+  $("#hwSec").textContent=fmtT(T/tps);
+  const vram={448:8,1008:24,3350:80,60:64}[G];
+  $("#hwFit").innerHTML=gb>vram?`<span style="color:var(--accent)">Модель не помещается в ${vram} ГБ памяти этой карты: её пришлось бы делить или держать частично в обычной памяти, и скорость упала бы в разы.</span>`:`Помещается в ${vram} ГБ. Каждый токен — это ${gb.toFixed(1)} ГБ, прочитанные из памяти.`;
+}
+["#hwP","#hwB","#hwG","#hwT"].forEach(id=>$(id).addEventListener("input",renderHw));renderHw();
+
+/* ---------- solve loop ---------- */
+const loop=[
+ ["Условие","Агент отправляет модели текст","СИСТЕМА → МОДЕЛЬ:\nОписание языка + «Посчитай сумму чётных чисел из строки ввода. Пример: 1 2 3 4 → 6»"],
+ ["Генерация","Модель пишет код токен за токеном","МОДЕЛЬ → СИСТЕМА (≈ 20 токенов, доли секунды):\nprint(sum(x for x in input().split() if x%2==0))"],
+ ["Запуск","Агент запускает код на тестах","$ python prog.py < test1.txt\nTypeError: not all arguments converted during string formatting"],
+ ["Ошибка → текст","Ошибка становится новым сообщением","СИСТЕМА → МОДЕЛЬ:\n«That failed: TypeError … Fix the program. Output only the code.»\nМодель заново читает всё: условие, свой код и ошибку."],
+ ["Исправление","Модель пишет новую версию","МОДЕЛЬ → СИСТЕМА:\nprint(sum(x for x in map(int,input().split()) if x%2==0))"],
+ ["Скрытые тесты","Проверка на входах, которых модель не видела","test1 ✓  test2 ✓  test3 ✓  test4 ✓\nЗадача решена со 2-й попытки. Цена: два ответа модели + ошибка во входе."]];
+let li=-1;
+function renderLoop(){
+  const box=$("#loop");box.innerHTML="";
+  loop.forEach((s,i)=>{const d=document.createElement("div");d.className="s"+(i===li?" on":i<li?" done":"");d.innerHTML=`<b>${i+1}. ${s[0]}</b>${s[1]}`;box.appendChild(d);});
+  $("#loopText").textContent=li<0?"Нажмите «Следующий шаг».":loop[li][2];
+  $("#loopNext").disabled=li>=loop.length-1;
+}
+$("#loopNext").onclick=()=>{if(li<loop.length-1){li++;renderLoop();}};
+$("#loopReset").onclick=()=>{li=-1;renderLoop();};
+renderLoop();
+})();
+</script>
+</body>
+</html>

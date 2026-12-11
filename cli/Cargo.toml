@@ -1,0 +1,15 @@
+[package]
+name = "deem-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "deem"
+path = "src/main.rs"
+
+[dependencies]
+deem_compiler = { path = "../compiler" }
+deem_runtime = { path = "../runtime" }
+deem_backend = { path = "../backend" }

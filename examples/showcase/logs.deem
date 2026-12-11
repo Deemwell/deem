@@ -1,0 +1,2 @@
+g=[:] l=read() @l!=""{a=split(l) g[a[0]]+=[a[1]] l=read()}
+@k:sort(keys(g)){print("{k} {len(g[k])}: {join(sort(unique(g[k])),",")}")}

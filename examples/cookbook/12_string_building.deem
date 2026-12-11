@@ -1,0 +1,6 @@
+// # Building strings
+// Interpolation `{expr}` and `join`; `s+=..` appends in place.
+label(w)="{w}:{len(w)}"
+//> label("ab")=="ab:2"
+out="" @w:["x","yy","zzz"]{out+=label(w)+";"}
+print(out, join(1..<6,"-"), upper("done"))

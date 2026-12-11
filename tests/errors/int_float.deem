@@ -1,0 +1,2 @@
+// expect: E0302
+x=[1] y=2.5 print(x+y)

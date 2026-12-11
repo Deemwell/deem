@@ -1,0 +1,2 @@
+// expect: E0201
+def f(x): return x

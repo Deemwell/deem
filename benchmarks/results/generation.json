@@ -1,0 +1,1298 @@
+{
+ "tokenizers": [
+  "GPT-4 (cl100k)",
+  "GPT-4o (o200k)",
+  "Qwen2.5-Coder",
+  "DeepSeek-V3",
+  "Phi-3.5 (Llama-2 SP)"
+ ],
+ "rows": [
+  {
+   "task": "fizzbuzz",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 182,
+    "Rust": 280,
+    "AIX compact": 72,
+    "AIX pretty": 76
+   },
+   "bytes": {
+    "Python": 182,
+    "Rust": 280,
+    "AIX compact": 72,
+    "AIX pretty": 76
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 63,
+     "GPT-4o (o200k)": 63,
+     "Qwen2.5-Coder": 65,
+     "DeepSeek-V3": 65,
+     "Phi-3.5 (Llama-2 SP)": 79
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 77,
+     "GPT-4o (o200k)": 77,
+     "Qwen2.5-Coder": 79,
+     "DeepSeek-V3": 81,
+     "Phi-3.5 (Llama-2 SP)": 98
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 37,
+     "GPT-4o (o200k)": 37,
+     "Qwen2.5-Coder": 39,
+     "DeepSeek-V3": 40,
+     "Phi-3.5 (Llama-2 SP)": 47
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 39,
+     "GPT-4o (o200k)": 39,
+     "Qwen2.5-Coder": 41,
+     "DeepSeek-V3": 41,
+     "Phi-3.5 (Llama-2 SP)": 50
+    }
+   }
+  },
+  {
+   "task": "reverse_words",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 114,
+    "Rust": 180,
+    "AIX compact": 71,
+    "AIX pretty": 71
+   },
+   "bytes": {
+    "Python": 114,
+    "Rust": 180,
+    "AIX compact": 71,
+    "AIX pretty": 71
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 25,
+     "GPT-4o (o200k)": 25,
+     "Qwen2.5-Coder": 25,
+     "DeepSeek-V3": 27,
+     "Phi-3.5 (Llama-2 SP)": 39
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 45,
+     "GPT-4o (o200k)": 46,
+     "Qwen2.5-Coder": 45,
+     "DeepSeek-V3": 51,
+     "Phi-3.5 (Llama-2 SP)": 65
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 23,
+     "GPT-4o (o200k)": 23,
+     "Qwen2.5-Coder": 23,
+     "DeepSeek-V3": 23,
+     "Phi-3.5 (Llama-2 SP)": 29
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 23,
+     "GPT-4o (o200k)": 23,
+     "Qwen2.5-Coder": 23,
+     "DeepSeek-V3": 23,
+     "Phi-3.5 (Llama-2 SP)": 30
+    }
+   }
+  },
+  {
+   "task": "palindromes",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 222,
+    "Rust": 388,
+    "AIX compact": 124,
+    "AIX pretty": 130
+   },
+   "bytes": {
+    "Python": 222,
+    "Rust": 388,
+    "AIX compact": 124,
+    "AIX pretty": 130
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 69,
+     "GPT-4o (o200k)": 70,
+     "Qwen2.5-Coder": 69,
+     "DeepSeek-V3": 73,
+     "Phi-3.5 (Llama-2 SP)": 91
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 119,
+     "GPT-4o (o200k)": 121,
+     "Qwen2.5-Coder": 119,
+     "DeepSeek-V3": 129,
+     "Phi-3.5 (Llama-2 SP)": 154
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 43,
+     "GPT-4o (o200k)": 43,
+     "Qwen2.5-Coder": 43,
+     "DeepSeek-V3": 43,
+     "Phi-3.5 (Llama-2 SP)": 50
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 46,
+     "GPT-4o (o200k)": 46,
+     "Qwen2.5-Coder": 46,
+     "DeepSeek-V3": 46,
+     "Phi-3.5 (Llama-2 SP)": 57
+    }
+   }
+  },
+  {
+   "task": "word_freq",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 217,
+    "Rust": 505,
+    "AIX compact": 136,
+    "AIX pretty": 144
+   },
+   "bytes": {
+    "Python": 217,
+    "Rust": 505,
+    "AIX compact": 136,
+    "AIX pretty": 144
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 73,
+     "GPT-4o (o200k)": 73,
+     "Qwen2.5-Coder": 73,
+     "DeepSeek-V3": 74,
+     "Phi-3.5 (Llama-2 SP)": 88
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 138,
+     "GPT-4o (o200k)": 142,
+     "Qwen2.5-Coder": 138,
+     "DeepSeek-V3": 146,
+     "Phi-3.5 (Llama-2 SP)": 181
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 58,
+     "GPT-4o (o200k)": 58,
+     "Qwen2.5-Coder": 58,
+     "DeepSeek-V3": 62,
+     "Phi-3.5 (Llama-2 SP)": 70
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 62,
+     "GPT-4o (o200k)": 63,
+     "Qwen2.5-Coder": 62,
+     "DeepSeek-V3": 66,
+     "Phi-3.5 (Llama-2 SP)": 78
+    }
+   }
+  },
+  {
+   "task": "two_sum",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 244,
+    "Rust": 417,
+    "AIX compact": 105,
+    "AIX pretty": 125
+   },
+   "bytes": {
+    "Python": 244,
+    "Rust": 417,
+    "AIX compact": 105,
+    "AIX pretty": 125
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 83,
+     "GPT-4o (o200k)": 81,
+     "Qwen2.5-Coder": 85,
+     "DeepSeek-V3": 84,
+     "Phi-3.5 (Llama-2 SP)": 103
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 138,
+     "GPT-4o (o200k)": 142,
+     "Qwen2.5-Coder": 142,
+     "DeepSeek-V3": 146,
+     "Phi-3.5 (Llama-2 SP)": 175
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 57,
+     "GPT-4o (o200k)": 57,
+     "Qwen2.5-Coder": 59,
+     "DeepSeek-V3": 62,
+     "Phi-3.5 (Llama-2 SP)": 73
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 64,
+     "GPT-4o (o200k)": 65,
+     "Qwen2.5-Coder": 66,
+     "DeepSeek-V3": 69,
+     "Phi-3.5 (Llama-2 SP)": 88
+    }
+   }
+  },
+  {
+   "task": "binary_search",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 360,
+    "Rust": 497,
+    "AIX compact": 130,
+    "AIX pretty": 181
+   },
+   "bytes": {
+    "Python": 360,
+    "Rust": 497,
+    "AIX compact": 130,
+    "AIX pretty": 181
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 122,
+     "GPT-4o (o200k)": 122,
+     "Qwen2.5-Coder": 124,
+     "DeepSeek-V3": 123,
+     "Phi-3.5 (Llama-2 SP)": 142
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 168,
+     "GPT-4o (o200k)": 168,
+     "Qwen2.5-Coder": 175,
+     "DeepSeek-V3": 169,
+     "Phi-3.5 (Llama-2 SP)": 204
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 78,
+     "GPT-4o (o200k)": 78,
+     "Qwen2.5-Coder": 80,
+     "DeepSeek-V3": 80,
+     "Phi-3.5 (Llama-2 SP)": 96
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 99,
+     "GPT-4o (o200k)": 99,
+     "Qwen2.5-Coder": 101,
+     "DeepSeek-V3": 101,
+     "Phi-3.5 (Llama-2 SP)": 123
+    }
+   }
+  },
+  {
+   "task": "gcd_lcm",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 154,
+    "Rust": 260,
+    "AIX compact": 86,
+    "AIX pretty": 86
+   },
+   "bytes": {
+    "Python": 154,
+    "Rust": 260,
+    "AIX compact": 86,
+    "AIX pretty": 86
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 66,
+     "GPT-4o (o200k)": 69,
+     "Qwen2.5-Coder": 69,
+     "DeepSeek-V3": 69,
+     "Phi-3.5 (Llama-2 SP)": 84
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 109,
+     "GPT-4o (o200k)": 112,
+     "Qwen2.5-Coder": 118,
+     "DeepSeek-V3": 113,
+     "Phi-3.5 (Llama-2 SP)": 142
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 48,
+     "GPT-4o (o200k)": 49,
+     "Qwen2.5-Coder": 51,
+     "DeepSeek-V3": 48,
+     "Phi-3.5 (Llama-2 SP)": 66
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 50,
+     "GPT-4o (o200k)": 50,
+     "Qwen2.5-Coder": 53,
+     "DeepSeek-V3": 49,
+     "Phi-3.5 (Llama-2 SP)": 68
+    }
+   }
+  },
+  {
+   "task": "transpose",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 101,
+    "Rust": 190,
+    "AIX compact": 66,
+    "AIX pretty": 72
+   },
+   "bytes": {
+    "Python": 101,
+    "Rust": 190,
+    "AIX compact": 66,
+    "AIX pretty": 72
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 48,
+     "GPT-4o (o200k)": 49,
+     "Qwen2.5-Coder": 48,
+     "DeepSeek-V3": 49,
+     "Phi-3.5 (Llama-2 SP)": 57
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 80,
+     "GPT-4o (o200k)": 80,
+     "Qwen2.5-Coder": 81,
+     "DeepSeek-V3": 82,
+     "Phi-3.5 (Llama-2 SP)": 91
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 39,
+     "GPT-4o (o200k)": 40,
+     "Qwen2.5-Coder": 39,
+     "DeepSeek-V3": 41,
+     "Phi-3.5 (Llama-2 SP)": 45
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 43,
+     "GPT-4o (o200k)": 43,
+     "Qwen2.5-Coder": 43,
+     "DeepSeek-V3": 43,
+     "Phi-3.5 (Llama-2 SP)": 50
+    }
+   }
+  },
+  {
+   "task": "temperature_table",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 77,
+    "Rust": 141,
+    "AIX compact": 58,
+    "AIX pretty": 64
+   },
+   "bytes": {
+    "Python": 77,
+    "Rust": 141,
+    "AIX compact": 58,
+    "AIX pretty": 64
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 40,
+     "GPT-4o (o200k)": 40,
+     "Qwen2.5-Coder": 44,
+     "DeepSeek-V3": 38,
+     "Phi-3.5 (Llama-2 SP)": 48
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 62,
+     "GPT-4o (o200k)": 61,
+     "Qwen2.5-Coder": 67,
+     "DeepSeek-V3": 62,
+     "Phi-3.5 (Llama-2 SP)": 73
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 36,
+     "GPT-4o (o200k)": 36,
+     "Qwen2.5-Coder": 38,
+     "DeepSeek-V3": 34,
+     "Phi-3.5 (Llama-2 SP)": 43
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 40,
+     "GPT-4o (o200k)": 40,
+     "Qwen2.5-Coder": 42,
+     "DeepSeek-V3": 38,
+     "Phi-3.5 (Llama-2 SP)": 48
+    }
+   }
+  },
+  {
+   "task": "count_vowels",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 159,
+    "Rust": 233,
+    "AIX compact": 107,
+    "AIX pretty": 111
+   },
+   "bytes": {
+    "Python": 159,
+    "Rust": 233,
+    "AIX compact": 107,
+    "AIX pretty": 111
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 51,
+     "GPT-4o (o200k)": 49,
+     "Qwen2.5-Coder": 51,
+     "DeepSeek-V3": 50,
+     "Phi-3.5 (Llama-2 SP)": 64
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 73,
+     "GPT-4o (o200k)": 72,
+     "Qwen2.5-Coder": 73,
+     "DeepSeek-V3": 73,
+     "Phi-3.5 (Llama-2 SP)": 93
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 36,
+     "GPT-4o (o200k)": 37,
+     "Qwen2.5-Coder": 36,
+     "DeepSeek-V3": 41,
+     "Phi-3.5 (Llama-2 SP)": 48
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 37,
+     "GPT-4o (o200k)": 38,
+     "Qwen2.5-Coder": 37,
+     "DeepSeek-V3": 41,
+     "Phi-3.5 (Llama-2 SP)": 52
+    }
+   }
+  },
+  {
+   "task": "moving_average",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 151,
+    "Rust": 231,
+    "AIX compact": 89,
+    "AIX pretty": 89
+   },
+   "bytes": {
+    "Python": 151,
+    "Rust": 231,
+    "AIX compact": 89,
+    "AIX pretty": 89
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 69,
+     "GPT-4o (o200k)": 69,
+     "Qwen2.5-Coder": 69,
+     "DeepSeek-V3": 74,
+     "Phi-3.5 (Llama-2 SP)": 84
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 103,
+     "GPT-4o (o200k)": 103,
+     "Qwen2.5-Coder": 107,
+     "DeepSeek-V3": 110,
+     "Phi-3.5 (Llama-2 SP)": 126
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 55,
+     "GPT-4o (o200k)": 54,
+     "Qwen2.5-Coder": 55,
+     "DeepSeek-V3": 59,
+     "Phi-3.5 (Llama-2 SP)": 61
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 55,
+     "GPT-4o (o200k)": 54,
+     "Qwen2.5-Coder": 55,
+     "DeepSeek-V3": 59,
+     "Phi-3.5 (Llama-2 SP)": 62
+    }
+   }
+  },
+  {
+   "task": "points_struct",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 275,
+    "Rust": 399,
+    "AIX compact": 103,
+    "AIX pretty": 107
+   },
+   "bytes": {
+    "Python": 275,
+    "Rust": 399,
+    "AIX compact": 103,
+    "AIX pretty": 107
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 104,
+     "GPT-4o (o200k)": 104,
+     "Qwen2.5-Coder": 104,
+     "DeepSeek-V3": 108,
+     "Phi-3.5 (Llama-2 SP)": 125
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 159,
+     "GPT-4o (o200k)": 158,
+     "Qwen2.5-Coder": 162,
+     "DeepSeek-V3": 165,
+     "Phi-3.5 (Llama-2 SP)": 199
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 55,
+     "GPT-4o (o200k)": 55,
+     "Qwen2.5-Coder": 55,
+     "DeepSeek-V3": 56,
+     "Phi-3.5 (Llama-2 SP)": 75
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 57,
+     "GPT-4o (o200k)": 57,
+     "Qwen2.5-Coder": 57,
+     "DeepSeek-V3": 56,
+     "Phi-3.5 (Llama-2 SP)": 80
+    }
+   }
+  },
+  {
+   "task": "json_users",
+   "equivalent": {
+    "py": true,
+    "aix": true
+   },
+   "chars": {
+    "Python": 234,
+    "AIX compact": 191,
+    "AIX pretty": 191
+   },
+   "bytes": {
+    "Python": 234,
+    "AIX compact": 191,
+    "AIX pretty": 191
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 85,
+     "GPT-4o (o200k)": 84,
+     "Qwen2.5-Coder": 88,
+     "DeepSeek-V3": 86,
+     "Phi-3.5 (Llama-2 SP)": 99
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 76,
+     "GPT-4o (o200k)": 75,
+     "Qwen2.5-Coder": 79,
+     "DeepSeek-V3": 80,
+     "Phi-3.5 (Llama-2 SP)": 97
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 76,
+     "GPT-4o (o200k)": 75,
+     "Qwen2.5-Coder": 79,
+     "DeepSeek-V3": 80,
+     "Phi-3.5 (Llama-2 SP)": 99
+    }
+   }
+  },
+  {
+   "task": "merge_sorted",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 288,
+    "Rust": 457,
+    "AIX compact": 148,
+    "AIX pretty": 204
+   },
+   "bytes": {
+    "Python": 288,
+    "Rust": 457,
+    "AIX compact": 148,
+    "AIX pretty": 204
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 102,
+     "GPT-4o (o200k)": 102,
+     "Qwen2.5-Coder": 104,
+     "DeepSeek-V3": 103,
+     "Phi-3.5 (Llama-2 SP)": 127
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 158,
+     "GPT-4o (o200k)": 158,
+     "Qwen2.5-Coder": 163,
+     "DeepSeek-V3": 164,
+     "Phi-3.5 (Llama-2 SP)": 207
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 82,
+     "GPT-4o (o200k)": 82,
+     "Qwen2.5-Coder": 84,
+     "DeepSeek-V3": 89,
+     "Phi-3.5 (Llama-2 SP)": 107
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 101,
+     "GPT-4o (o200k)": 101,
+     "Qwen2.5-Coder": 103,
+     "DeepSeek-V3": 106,
+     "Phi-3.5 (Llama-2 SP)": 136
+    }
+   }
+  },
+  {
+   "task": "dedupe",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 192,
+    "Rust": 236,
+    "AIX compact": 85,
+    "AIX pretty": 121
+   },
+   "bytes": {
+    "Python": 192,
+    "Rust": 236,
+    "AIX compact": 85,
+    "AIX pretty": 121
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 66,
+     "GPT-4o (o200k)": 66,
+     "Qwen2.5-Coder": 66,
+     "DeepSeek-V3": 68,
+     "Phi-3.5 (Llama-2 SP)": 81
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 84,
+     "GPT-4o (o200k)": 86,
+     "Qwen2.5-Coder": 86,
+     "DeepSeek-V3": 91,
+     "Phi-3.5 (Llama-2 SP)": 106
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 49,
+     "GPT-4o (o200k)": 49,
+     "Qwen2.5-Coder": 49,
+     "DeepSeek-V3": 53,
+     "Phi-3.5 (Llama-2 SP)": 57
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 61,
+     "GPT-4o (o200k)": 62,
+     "Qwen2.5-Coder": 61,
+     "DeepSeek-V3": 64,
+     "Phi-3.5 (Llama-2 SP)": 78
+    }
+   }
+  },
+  {
+   "task": "caesar",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 260,
+    "Rust": 292,
+    "AIX compact": 109,
+    "AIX pretty": 109
+   },
+   "bytes": {
+    "Python": 260,
+    "Rust": 292,
+    "AIX compact": 109,
+    "AIX pretty": 109
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 84,
+     "GPT-4o (o200k)": 84,
+     "Qwen2.5-Coder": 87,
+     "DeepSeek-V3": 88,
+     "Phi-3.5 (Llama-2 SP)": 108
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 103,
+     "GPT-4o (o200k)": 105,
+     "Qwen2.5-Coder": 108,
+     "DeepSeek-V3": 108,
+     "Phi-3.5 (Llama-2 SP)": 129
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 49,
+     "GPT-4o (o200k)": 49,
+     "Qwen2.5-Coder": 52,
+     "DeepSeek-V3": 52,
+     "Phi-3.5 (Llama-2 SP)": 65
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 49,
+     "GPT-4o (o200k)": 49,
+     "Qwen2.5-Coder": 52,
+     "DeepSeek-V3": 52,
+     "Phi-3.5 (Llama-2 SP)": 67
+    }
+   }
+  },
+  {
+   "task": "exec_array",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 131,
+    "Rust": 253,
+    "AIX compact": 85,
+    "AIX pretty": 85
+   },
+   "bytes": {
+    "Python": 131,
+    "Rust": 253,
+    "AIX compact": 85,
+    "AIX pretty": 85
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 55,
+     "GPT-4o (o200k)": 57,
+     "Qwen2.5-Coder": 64,
+     "DeepSeek-V3": 58,
+     "Phi-3.5 (Llama-2 SP)": 72
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 93,
+     "GPT-4o (o200k)": 93,
+     "Qwen2.5-Coder": 106,
+     "DeepSeek-V3": 95,
+     "Phi-3.5 (Llama-2 SP)": 120
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 41,
+     "GPT-4o (o200k)": 42,
+     "Qwen2.5-Coder": 50,
+     "DeepSeek-V3": 44,
+     "Phi-3.5 (Llama-2 SP)": 57
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 44,
+     "GPT-4o (o200k)": 45,
+     "Qwen2.5-Coder": 53,
+     "DeepSeek-V3": 47,
+     "Phi-3.5 (Llama-2 SP)": 60
+    }
+   }
+  },
+  {
+   "task": "exec_fib",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 79,
+    "Rust": 122,
+    "AIX compact": 46,
+    "AIX pretty": 46
+   },
+   "bytes": {
+    "Python": 79,
+    "Rust": 122,
+    "AIX compact": 46,
+    "AIX pretty": 46
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 32,
+     "GPT-4o (o200k)": 32,
+     "Qwen2.5-Coder": 33,
+     "DeepSeek-V3": 32,
+     "Phi-3.5 (Llama-2 SP)": 41
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 49,
+     "GPT-4o (o200k)": 49,
+     "Qwen2.5-Coder": 52,
+     "DeepSeek-V3": 51,
+     "Phi-3.5 (Llama-2 SP)": 64
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 25,
+     "GPT-4o (o200k)": 24,
+     "Qwen2.5-Coder": 26,
+     "DeepSeek-V3": 25,
+     "Phi-3.5 (Llama-2 SP)": 33
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 25,
+     "GPT-4o (o200k)": 24,
+     "Qwen2.5-Coder": 26,
+     "DeepSeek-V3": 25,
+     "Phi-3.5 (Llama-2 SP)": 34
+    }
+   }
+  },
+  {
+   "task": "exec_file",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 343,
+    "Rust": 646,
+    "AIX compact": 183,
+    "AIX pretty": 203
+   },
+   "bytes": {
+    "Python": 343,
+    "Rust": 646,
+    "AIX compact": 183,
+    "AIX pretty": 203
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 122,
+     "GPT-4o (o200k)": 123,
+     "Qwen2.5-Coder": 130,
+     "DeepSeek-V3": 129,
+     "Phi-3.5 (Llama-2 SP)": 159
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 203,
+     "GPT-4o (o200k)": 204,
+     "Qwen2.5-Coder": 214,
+     "DeepSeek-V3": 209,
+     "Phi-3.5 (Llama-2 SP)": 256
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 80,
+     "GPT-4o (o200k)": 82,
+     "Qwen2.5-Coder": 88,
+     "DeepSeek-V3": 88,
+     "Phi-3.5 (Llama-2 SP)": 106
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 92,
+     "GPT-4o (o200k)": 94,
+     "Qwen2.5-Coder": 100,
+     "DeepSeek-V3": 100,
+     "Phi-3.5 (Llama-2 SP)": 125
+    }
+   }
+  },
+  {
+   "task": "exec_json",
+   "equivalent": {
+    "py": true,
+    "aix": true
+   },
+   "chars": {
+    "Python": 306,
+    "AIX compact": 236,
+    "AIX pretty": 236
+   },
+   "bytes": {
+    "Python": 306,
+    "AIX compact": 236,
+    "AIX pretty": 236
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 116,
+     "GPT-4o (o200k)": 116,
+     "Qwen2.5-Coder": 123,
+     "DeepSeek-V3": 119,
+     "Phi-3.5 (Llama-2 SP)": 141
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 90,
+     "GPT-4o (o200k)": 92,
+     "Qwen2.5-Coder": 97,
+     "DeepSeek-V3": 104,
+     "Phi-3.5 (Llama-2 SP)": 120
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 92,
+     "GPT-4o (o200k)": 94,
+     "Qwen2.5-Coder": 99,
+     "DeepSeek-V3": 106,
+     "Phi-3.5 (Llama-2 SP)": 124
+    }
+   }
+  },
+  {
+   "task": "exec_matmul",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 429,
+    "Rust": 769,
+    "AIX compact": 240,
+    "AIX pretty": 294
+   },
+   "bytes": {
+    "Python": 429,
+    "Rust": 769,
+    "AIX compact": 240,
+    "AIX pretty": 294
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 174,
+     "GPT-4o (o200k)": 172,
+     "Qwen2.5-Coder": 177,
+     "DeepSeek-V3": 172,
+     "Phi-3.5 (Llama-2 SP)": 209
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 291,
+     "GPT-4o (o200k)": 289,
+     "Qwen2.5-Coder": 301,
+     "DeepSeek-V3": 297,
+     "Phi-3.5 (Llama-2 SP)": 350
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 149,
+     "GPT-4o (o200k)": 149,
+     "Qwen2.5-Coder": 152,
+     "DeepSeek-V3": 149,
+     "Phi-3.5 (Llama-2 SP)": 174
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 173,
+     "GPT-4o (o200k)": 172,
+     "Qwen2.5-Coder": 176,
+     "DeepSeek-V3": 172,
+     "Phi-3.5 (Llama-2 SP)": 217
+    }
+   }
+  },
+  {
+   "task": "exec_montecarlo",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 263,
+    "Rust": 423,
+    "AIX compact": 206,
+    "AIX pretty": 226
+   },
+   "bytes": {
+    "Python": 263,
+    "Rust": 423,
+    "AIX compact": 206,
+    "AIX pretty": 226
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 129,
+     "GPT-4o (o200k)": 129,
+     "Qwen2.5-Coder": 178,
+     "DeepSeek-V3": 130,
+     "Phi-3.5 (Llama-2 SP)": 183
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 174,
+     "GPT-4o (o200k)": 174,
+     "Qwen2.5-Coder": 230,
+     "DeepSeek-V3": 174,
+     "Phi-3.5 (Llama-2 SP)": 246
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 97,
+     "GPT-4o (o200k)": 98,
+     "Qwen2.5-Coder": 146,
+     "DeepSeek-V3": 101,
+     "Phi-3.5 (Llama-2 SP)": 160
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 114,
+     "GPT-4o (o200k)": 115,
+     "Qwen2.5-Coder": 163,
+     "DeepSeek-V3": 118,
+     "Phi-3.5 (Llama-2 SP)": 180
+    }
+   }
+  },
+  {
+   "task": "exec_parallel",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 155,
+    "Rust": 784,
+    "AIX compact": 85,
+    "AIX pretty": 101
+   },
+   "bytes": {
+    "Python": 155,
+    "Rust": 784,
+    "AIX compact": 85,
+    "AIX pretty": 101
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 62,
+     "GPT-4o (o200k)": 62,
+     "Qwen2.5-Coder": 69,
+     "DeepSeek-V3": 62,
+     "Phi-3.5 (Llama-2 SP)": 78
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 237,
+     "GPT-4o (o200k)": 239,
+     "Qwen2.5-Coder": 250,
+     "DeepSeek-V3": 248,
+     "Phi-3.5 (Llama-2 SP)": 295
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 46,
+     "GPT-4o (o200k)": 46,
+     "Qwen2.5-Coder": 53,
+     "DeepSeek-V3": 48,
+     "Phi-3.5 (Llama-2 SP)": 63
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 56,
+     "GPT-4o (o200k)": 56,
+     "Qwen2.5-Coder": 63,
+     "DeepSeek-V3": 57,
+     "Phi-3.5 (Llama-2 SP)": 76
+    }
+   }
+  },
+  {
+   "task": "exec_primes",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 283,
+    "Rust": 494,
+    "AIX compact": 158,
+    "AIX pretty": 210
+   },
+   "bytes": {
+    "Python": 283,
+    "Rust": 494,
+    "AIX compact": 158,
+    "AIX pretty": 210
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 119,
+     "GPT-4o (o200k)": 119,
+     "Qwen2.5-Coder": 123,
+     "DeepSeek-V3": 119,
+     "Phi-3.5 (Llama-2 SP)": 135
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 162,
+     "GPT-4o (o200k)": 162,
+     "Qwen2.5-Coder": 166,
+     "DeepSeek-V3": 163,
+     "Phi-3.5 (Llama-2 SP)": 196
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 85,
+     "GPT-4o (o200k)": 85,
+     "Qwen2.5-Coder": 89,
+     "DeepSeek-V3": 86,
+     "Phi-3.5 (Llama-2 SP)": 103
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 111,
+     "GPT-4o (o200k)": 111,
+     "Qwen2.5-Coder": 115,
+     "DeepSeek-V3": 115,
+     "Phi-3.5 (Llama-2 SP)": 140
+    }
+   }
+  },
+  {
+   "task": "exec_sort",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 174,
+    "Rust": 303,
+    "AIX compact": 123,
+    "AIX pretty": 129
+   },
+   "bytes": {
+    "Python": 174,
+    "Rust": 303,
+    "AIX compact": 123,
+    "AIX pretty": 129
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 78,
+     "GPT-4o (o200k)": 78,
+     "Qwen2.5-Coder": 102,
+     "DeepSeek-V3": 79,
+     "Phi-3.5 (Llama-2 SP)": 115
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 112,
+     "GPT-4o (o200k)": 112,
+     "Qwen2.5-Coder": 137,
+     "DeepSeek-V3": 114,
+     "Phi-3.5 (Llama-2 SP)": 160
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 63,
+     "GPT-4o (o200k)": 63,
+     "Qwen2.5-Coder": 87,
+     "DeepSeek-V3": 65,
+     "Phi-3.5 (Llama-2 SP)": 96
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 70,
+     "GPT-4o (o200k)": 70,
+     "Qwen2.5-Coder": 94,
+     "DeepSeek-V3": 71,
+     "Phi-3.5 (Llama-2 SP)": 107
+    }
+   }
+  },
+  {
+   "task": "exec_strings",
+   "equivalent": {
+    "py": true,
+    "aix": true,
+    "rs": true
+   },
+   "chars": {
+    "Python": 356,
+    "Rust": 881,
+    "AIX compact": 274,
+    "AIX pretty": 280
+   },
+   "bytes": {
+    "Python": 356,
+    "Rust": 881,
+    "AIX compact": 274,
+    "AIX pretty": 280
+   },
+   "tokens": {
+    "Python": {
+     "GPT-4 (cl100k)": 135,
+     "GPT-4o (o200k)": 135,
+     "Qwen2.5-Coder": 139,
+     "DeepSeek-V3": 135,
+     "Phi-3.5 (Llama-2 SP)": 167
+    },
+    "Rust": {
+     "GPT-4 (cl100k)": 264,
+     "GPT-4o (o200k)": 268,
+     "Qwen2.5-Coder": 269,
+     "DeepSeek-V3": 272,
+     "Phi-3.5 (Llama-2 SP)": 330
+    },
+    "AIX compact": {
+     "GPT-4 (cl100k)": 112,
+     "GPT-4o (o200k)": 113,
+     "Qwen2.5-Coder": 116,
+     "DeepSeek-V3": 115,
+     "Phi-3.5 (Llama-2 SP)": 133
+    },
+    "AIX pretty": {
+     "GPT-4 (cl100k)": 116,
+     "GPT-4o (o200k)": 118,
+     "Qwen2.5-Coder": 120,
+     "DeepSeek-V3": 119,
+     "Phi-3.5 (Llama-2 SP)": 142
+    }
+   }
+  }
+ ],
+ "prompt_pack_tokens": {
+  "GPT-4 (cl100k)": 1136,
+  "GPT-4o (o200k)": 1140,
+  "Qwen2.5-Coder": 1140,
+  "DeepSeek-V3": 1183,
+  "Phi-3.5 (Llama-2 SP)": 1294
+ }
+}

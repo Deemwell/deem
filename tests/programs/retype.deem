@@ -1,0 +1,27 @@
+s="3 1 2"
+print(s)
+s=split(s," ")|:int
+print(s, sum(s))
+s=sum(s)
+print(s*2)
+s="done"
+print(s)
+f(n)={
+  r=str(n)
+  r=r.len()
+  r*10
+}
+print(f(12345))
+x=5
+g(k)=k+x
+print(g(1))
+x=[1,2]
+print(x)
+n=30
+primes=n|primes
+print(primes|len)
+gcd=gcd(12,18)
+print(gcd)
+a,b=split("3 4"," ")
+a=int(a)
+print(a+int(b))

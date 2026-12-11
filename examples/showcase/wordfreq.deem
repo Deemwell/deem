@@ -1,0 +1,2 @@
+c=[:] l=read() @l!=""{@w:split(lower(l)){c[w]+=1} l=read()}
+[[k,c[k]] @k:top(c,3)]
