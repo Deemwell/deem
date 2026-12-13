@@ -9,6 +9,8 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-338ced)](#license)
 [![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-338ced)](CHANGELOG.md)
 
+**[Website](https://deemwell.ru/deem)** · **[Download v0.1.0](https://github.com/Deemwell/deem/releases/latest)** · **[Quickstart](docs/QUICKSTART.md)**
+
 </div>
 
 **Deem is a small, statically typed programming language designed for large language models to write.** Its syntax and standard library were shaped by measurements of what real LLM tokenizers and real LLMs produce, not by what humans find pleasant to type. A model writes a short Deem program, the compiler checks it before it runs, and an optimizing SSA backend (interpreter, Cranelift JIT/AOT, optional LLVM path) executes it at native-like speed. Version 1 targets **console programs and algorithms** (read text from stdin, compute, print); servers, web, GUI and foreign-library access are on the roadmap, not in v1.
@@ -129,6 +131,12 @@ No dates.
 * **Done (v0.1.0):** language, compiler, interpreter, JIT, LLVM builds, AI tools (`fix`, `check --json`, `prompt`), benchmarks with three Claude models.
 * **Now:** prebuilt binaries for Windows, Linux and macOS; measurements with GPT and Gemini; a suite of larger, realistic tasks.
 * **Next:** full speed without a Rust toolchain (Cranelift backend), `json` on the native path, Apple Silicon JIT, an editor extension, a package registry. Later goals (server runtime, web, GUI, FFI, application benchmark): [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Links
+
+- Website: [deemwell.ru/deem](https://deemwell.ru/deem)
+- Releases: [github.com/Deemwell/deem/releases](https://github.com/Deemwell/deem/releases)
+- Issues and feedback: [github.com/Deemwell/deem/issues](https://github.com/Deemwell/deem/issues)
 
 ## License
 
